@@ -1,0 +1,24 @@
+{
+  "preset": "mobile",
+  "fetchTime": "2026-12-05T21:34:05.180Z",
+  "lighthouseVersion": "12.8.2",
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "first-contentful-paint": "1.1 s",
+    "largest-contentful-paint": "1.5 s",
+    "cumulative-layout-shift": "0",
+    "total-blocking-time": "0 ms",
+    "speed-index": "1.1 s"
+  },
+  "failedAudits": [
+    "uses-text-compression: Enable text compression",
+    "is-crawlable: Page is blocked from indexing",
+    "document-latency-insight: Document request latency",
+    "network-dependency-tree-insight: Network dependency tree"
+  ]
+}

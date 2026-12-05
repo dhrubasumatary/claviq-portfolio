@@ -89,9 +89,11 @@
       animation-range: exit calc(68% - var(--i) * 4%) exit calc(69% - var(--i) * 4%);
     }
 
-    /* Section heads, method steps, close band: one quiet 12px rise each, staggered by column. */
+    /* Section heads, method steps, close band: one quiet rise each, staggered by column. */
+    /* Text reveals move but never fade, so a heading parked half in view is never low contrast. */
+    @keyframes rise { from { transform: translateY(24px); } to { transform: none; } }
     .showcase .head, .close h2, .close .btn, .method li {
-      animation-name: card-in; animation-timing-function: linear; animation-fill-mode: both;
+      animation-name: rise; animation-timing-function: linear; animation-fill-mode: both;
       animation-timeline: view(); animation-range: entry 10% entry 70%;
     }
     .method li:nth-child(2) { animation-range: entry 20% entry 80%; }

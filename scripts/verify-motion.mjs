@@ -35,7 +35,7 @@ async function scrollAll(p) { const h = await p.evaluate(() => document.document
 for (const mode of ['native', 'fallback']) {
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   if (mode === 'fallback') await c.addInitScript(() => { const o = CSS.supports.bind(CSS); CSS.supports = (...a) => (String(a[0]).includes('animation-timeline') || String(a[1]).includes('timeline')) ? false : o(...a); });
-  if (mode === 'fallback') await c.route('**/*.css', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replaceAll('animation-timeline', 'x-timeline') }); });
+  if (mode === 'fallback') await c.route(u => /\.css$|\/$/.test(u.pathname), async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replaceAll('animation-timeline', 'x-timeline') }); });
   const p = await c.newPage(); const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:4322/'); await p.waitForTimeout(100);
   const early = await p.evaluate(state);
