@@ -1,0 +1,6 @@
+[
+  { "id": "healthcare", "index": "01", "industry": "Healthcare", "name": "Healthcare", "valueProp": "Recall and enquiry follow-up for dental practices and clinics.", "url": "", "preview": "" },
+  { "id": "real-estate", "index": "02", "industry": "Real Estate", "name": "Real Estate", "valueProp": "Instant lead response for developers, brokerages and agents.", "url": "", "preview": "" },
+  { "id": "consumer-d2c", "index": "03", "industry": "Consumer / D2C", "name": "Consumer / D2C", "valueProp": "Reorder reminders that bring customers back.", "url": "", "preview": "" },
+  { "id": "financial-services", "index": "04", "industry": "Financial Services", "name": "Financial Services", "valueProp": "Enquiry follow-up for advisors, distributors and firms.", "url": "", "preview": "" }
+]
