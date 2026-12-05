@@ -1,0 +1,28 @@
+// Single source for motion tokens. CSS mirrors these in app/globals.css (:root).
+export const DITHER_CELL = 4;
+
+export const EASE = {
+  out: "cubic-bezier(.16,1,.3,1)",
+  ctl: "cubic-bezier(.25,1,.5,1)",
+  io: "cubic-bezier(.65,0,.35,1)",
+} as const;
+
+export const DUR = { press: 150, small: 250, arrow: 400, reveal: 700, hero: 900 } as const;
+
+export const TRANSITION = {
+  desktop: { cover: 320, reveal: 400 },
+  mobile: { cover: 260, reveal: 340 },
+  short: { cover: 240, reveal: 360 },
+  watchdog: 1200,
+  hardStop: 2600,
+} as const;
+
+export const MOBILE_MAX = 899;
+
+export type CoverName = "ink" | "paper" | "lime";
+
+export const COVER_COLORS: Record<CoverName, readonly [number, number, number]> = {
+  ink: [17, 19, 15],
+  paper: [234, 236, 227],
+  lime: [208, 236, 145],
+};
