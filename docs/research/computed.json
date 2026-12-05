@@ -1,0 +1,706 @@
+{
+ "flax-1440": {
+  "title": "Claviq | AI for Revenue Growth: AEO, Sales AI and Retention",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(22px, 4.1vw, 80px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "110.88px",
+   "weight": "400",
+   "ls": "-7.2072px",
+   "lh": "109.771px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(184, 188, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "25.6px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "40px",
+   "weight": "500",
+   "ls": "-2.6px",
+   "lh": "40px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Grow revenue\nwith AI, from\nfirst search to\nrepeat sale.",
+  "scrollW": 1425,
+  "headings": [
+   "Grow revenue\nwith AI, from\nfirst search to\nrepeat sale.",
+   "Nobody owns\nrevenue.",
+   "One journey.\nNo missing links.",
+   "Get Found.",
+   "Get Chosen.",
+   "Get Chosen Again.",
+   "Diagnose. Build. Prove.",
+   "Diagnose.",
+   "Build.",
+   "Prove.",
+   "Different businesses.\nOne revenue lens.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C"
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ },
+ "flax-390": {
+  "title": "Claviq | AI for Revenue Growth: AEO, Sales AI and Retention",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(24px, 6vw, 32px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "55px",
+   "weight": "400",
+   "ls": "-3.3px",
+   "lh": "55.55px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(184, 188, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "15px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24.75px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "35px",
+   "weight": "500",
+   "ls": "-2.275px",
+   "lh": "35px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Grow revenue\nwith AI, from\nfirst search to\nrepeat sale.",
+  "scrollW": 375,
+  "headings": [
+   "Grow revenue\nwith AI, from\nfirst search to\nrepeat sale.",
+   "Nobody owns\nrevenue.",
+   "One journey.\nNo missing links.",
+   "Get Found.",
+   "Get Chosen.",
+   "Get Chosen Again.",
+   "Diagnose. Build. Prove.",
+   "Diagnose.",
+   "Build.",
+   "Prove.",
+   "Different businesses.\nOne revenue lens.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C"
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ },
+ "prod-1440": {
+  "title": "Claviq | AI for Revenue Growth: AEO, Sales AI and Retention",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(22px, 4.1vw, 80px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "110.88px",
+   "weight": "400",
+   "ls": "-7.2072px",
+   "lh": "109.771px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(184, 188, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "25.6px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "40px",
+   "weight": "500",
+   "ls": "-2.6px",
+   "lh": "40px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Grow Revenue\nSmarter\nwith AI.",
+  "scrollW": 1425,
+  "headings": [
+   "Grow Revenue\nSmarter\nwith AI.",
+   "Nobody owns\nrevenue.",
+   "One journey.\nNo missing links.",
+   "Find.",
+   "Win.",
+   "Keep.",
+   "Diagnose. Build. Prove.",
+   "Diagnose.",
+   "Build.",
+   "Prove.",
+   "Different businesses.\nOne revenue lens.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C"
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ },
+ "prod-390": {
+  "title": "Claviq | AI for Revenue Growth: AEO, Sales AI and Retention",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(24px, 6vw, 32px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "55px",
+   "weight": "400",
+   "ls": "-3.3px",
+   "lh": "55.55px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(184, 188, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "15px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24.75px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "35px",
+   "weight": "500",
+   "ls": "-2.275px",
+   "lh": "35px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Grow Revenue\nSmarter\nwith AI.",
+  "scrollW": 375,
+  "headings": [
+   "Grow Revenue\nSmarter\nwith AI.",
+   "Nobody owns\nrevenue.",
+   "One journey.\nNo missing links.",
+   "Find.",
+   "Win.",
+   "Keep.",
+   "Diagnose. Build. Prove.",
+   "Diagnose.",
+   "Build.",
+   "Prove.",
+   "Different businesses.\nOne revenue lens.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C"
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ },
+ "ind-1440": {
+  "title": "Industries | AI for Healthcare, Real Estate, D2C and Finance — Claviq",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(22px, 4.1vw, 80px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "109.44px",
+   "weight": "400",
+   "ls": "-6.5664px",
+   "lh": "111.082px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(185, 191, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "24.48px",
+   "weight": "400",
+   "ls": "-0.4896px",
+   "lh": "37.944px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "40px",
+   "weight": "500",
+   "ls": "-2.6px",
+   "lh": "40px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Built for businesses where every enquiry counts.",
+  "scrollW": 1425,
+  "headings": [
+   "Built for businesses where every enquiry counts.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C",
+   "Financial Services",
+   "Not listed? Start with the leak.",
+   "Find the gap. Then build the right thing.",
+   "Talk aboutyour business.",
+   "A conversation.Not another ticket."
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ },
+ "ind-390": {
+  "title": "Industries | AI for Healthcare, Real Estate, D2C and Finance — Claviq",
+  "vars": [
+   [
+    "--ink",
+    "#11130f"
+   ],
+   [
+    "--surface",
+    "#191c16"
+   ],
+   [
+    "--paper",
+    "#eaece3"
+   ],
+   [
+    "--lime",
+    "#d0ec91"
+   ],
+   [
+    "--muted",
+    "#a4a79d"
+   ],
+   [
+    "--rule",
+    "#363a30"
+   ],
+   [
+    "--light-rule",
+    "#c9cdc1"
+   ],
+   [
+    "--ease",
+    "cubic-bezier(.16, 1, .3, 1)"
+   ],
+   [
+    "--gutter",
+    "clamp(24px, 6vw, 32px)"
+   ],
+   [
+    "--section-space",
+    "clamp(88px, 9vw, 148px)"
+   ]
+  ],
+  "body": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "47.58px",
+   "weight": "400",
+   "ls": "-2.6169px",
+   "lh": "48.7695px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "header": {
+   "bg": "rgb(17, 19, 15)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "16px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "24px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "p": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(185, 191, 175)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "19px",
+   "weight": "400",
+   "ls": "-0.38px",
+   "lh": "30.4px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "a": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(234, 236, 227)",
+   "font": "instrument, \"instrument Fallback\", Arial, sans-serif",
+   "size": "35px",
+   "weight": "500",
+   "ls": "-2.275px",
+   "lh": "35px",
+   "pad": "0px",
+   "radius": "0px"
+  },
+  "h1text": "Built for businesses where every enquiry counts.",
+  "scrollW": 375,
+  "headings": [
+   "Built for businesses where every enquiry counts.",
+   "Healthcare",
+   "Real Estate",
+   "Consumer / D2C",
+   "Financial Services",
+   "Not listed? Start with the leak.",
+   "Find the gap. Then build the right thing.",
+   "Talk aboutyour business.",
+   "A conversation.Not another ticket."
+  ],
+  "logoHTML": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 24V8h16M8 16h8v8M16 8v8h8\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg><span>claviq<span class=\"wordmark-dot\">.</span></span>"
+ }
+}
