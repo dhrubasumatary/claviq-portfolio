@@ -30,6 +30,7 @@ async function scrollThrough(p) {
 async function shotEl(p, sel, path) {
   const el = p.locator(sel).first();
   await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(1300);
+  await p.addStyleTag({ content: '.progress{visibility:hidden!important}' });
   await el.screenshot({ path });
 }
 

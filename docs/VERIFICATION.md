@@ -52,6 +52,15 @@ Custom JS: two inline scripts, 840 + 869 = 1,709 bytes. No external scripts.
 - Footer wordmark at 390px filled about two thirds of the width. Enlarged to `clamp(120px, 34.5vw, 560px)`.
 - The motion fallback test rewrote only external CSS; after inlining it rewrites the HTML too.
 
+## Review follow-up
+
+- Removed the invented "Auto, 4 sec" figure from the Real Estate mock; it now reads "Automatic reply".
+- Showcase screenshots now hide the fixed progress hairline, so the line across the Healthcare card is gone.
+- Method step titles are no longer `aria-hidden`; the sr-only h2 is now "How it works".
+- Removed `aria-disabled` from the non-link card div. The "Link coming soon" text states the status.
+- A second click on a hero index link during a jump is ignored until the veil clears.
+- Not changed: the veil's 16 layers. They are static SVG patterns toggled by CSS steps, there is no JS in the animation, and the veil is off under reduced motion. Throttled Lighthouse on the deployed URL and a real Firefox smoke test cannot be done from this sandbox, so they stay listed below.
+
 ## Not verified
 
 - Real devices, Safari and Firefox. Firefox has no `animation-timeline` support today, so it takes the IntersectionObserver fallback path, which was tested by forcing it in Chromium.

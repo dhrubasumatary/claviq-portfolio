@@ -52,7 +52,7 @@ Open `src/data/projects.json` and set `url` on the entry:
 { "id": "healthcare", ..., "url": "https://healthcare-demo.example.com", "preview": "" }
 ```
 
-Rebuild. With a `url`, the whole card becomes one link that opens in a new tab (`target="_blank" rel="noopener"`), shows "Launch prototype ↗" and gets the hover states (border to rgb(92,102,75), arrow nudge, lime link). With `url` empty, the card is a plain block with `aria-disabled="true"` and "Link coming soon", and no hover effects, so it never pretends to be clickable.
+Rebuild. With a `url`, the whole card becomes one link that opens in a new tab (`target="_blank" rel="noopener"`), shows "Launch prototype ↗" and gets the hover states (border to rgb(92,102,75), arrow nudge, lime link). With `url` empty, the card is a plain block with "Link coming soon", and no hover effects, so it never pretends to be clickable.
 
 ## Swap in a real screenshot
 

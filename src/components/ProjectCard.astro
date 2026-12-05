@@ -18,7 +18,7 @@ const live = url.length > 0;
 const Tag = live ? 'a' : 'div';
 const attrs = live
   ? { href: url, target: '_blank', rel: 'noopener', 'aria-label': `${name}: launch prototype` }
-  : { 'aria-disabled': 'true' };
+  : {};
 ---
 <Tag class:list={['card', { live }]} data-reveal {...attrs}>
   <div class="frame">
