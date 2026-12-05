@@ -1,0 +1,32 @@
+---
+---
+<section class="close" aria-labelledby="close-title">
+  <h2 id="close-title">Prepared exclusively for client review.</h2>
+  <a class="btn" href="mailto:sales@claviq.ai">
+    <span>Talk to Claviq</span>
+    <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a>
+</section>
+<style>
+  .close {
+    background: var(--lime); color: var(--ink);
+    padding: clamp(72px, 8vw, 128px) var(--gutter);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 40px;
+  }
+  h2 { font-size: clamp(36px, 5.2vw, 80px); line-height: 1; letter-spacing: -0.055em; max-width: 14ch; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: var(--ink); color: var(--lime);
+    padding: 18px 24px; font-size: 16px; line-height: 24px; font-weight: 500;
+    transition: background-color var(--dur-1) var(--ease);
+  }
+  .arrow { transition: transform var(--dur-3) var(--ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { background: var(--btn-dark-hover); }
+    .btn:hover .arrow { transform: translate(3px, -3px); }
+  }
+  .btn:focus-visible { outline-color: var(--ink); }
+  @media (min-width: 900px) {
+    .close { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  }
+</style>

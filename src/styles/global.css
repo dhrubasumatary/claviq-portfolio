@@ -36,9 +36,6 @@
   }
 }
 
-@import 'tailwindcss/theme' layer(theme);
-@import 'tailwindcss/utilities' layer(utilities);
-
 /* 2. Fonts */
 @font-face {
   font-family: 'Instrument Sans';

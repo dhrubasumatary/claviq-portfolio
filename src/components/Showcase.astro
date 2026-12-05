@@ -1,0 +1,31 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import projects from '../data/projects.json';
+---
+<section class="showcase" id="work" aria-labelledby="work-title">
+  <div class="head">
+    <p class="mono kicker">Selected prototypes / 04</p>
+    <h2 id="work-title">Four industries. Four working demos.</h2>
+  </div>
+  <div class="rule" aria-hidden="true"></div>
+  <ul class="grid">
+    {projects.map((p) => <li><ProjectCard {...p} /></li>)}
+  </ul>
+</section>
+<style>
+  .showcase { background: var(--paper); color: var(--ink); padding-block: clamp(64px, 7vw, 112px) var(--section-space); }
+  .head { padding-inline: var(--gutter); margin-bottom: clamp(40px, 5vw, 72px); display: grid; gap: 20px; }
+  .kicker { color: var(--mono-on-paper); }
+  h2 { font-size: clamp(32px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.05em; max-width: 16ch; }
+  .rule { height: 1px; background: var(--light-rule); }
+  .grid {
+    list-style: none; display: grid; grid-template-columns: 1fr; gap: 16px;
+    padding: clamp(32px, 4vw, 56px) var(--gutter) 0;
+    border-bottom: 0;
+  }
+  .grid > li { display: flex; }
+  .grid > li > :global(*) { flex: 1; }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+</style>

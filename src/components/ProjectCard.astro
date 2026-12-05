@@ -1,0 +1,64 @@
+---
+import Healthcare from './mocks/Healthcare.astro';
+import RealEstate from './mocks/RealEstate.astro';
+import Consumer from './mocks/Consumer.astro';
+import Financial from './mocks/Financial.astro';
+
+interface Props {
+  id: string; index: string; industry: string; name: string;
+  valueProp: string; url: string; preview: string;
+}
+const { id, index, industry, name, valueProp, url, preview } = Astro.props;
+const mocks: Record<string, any> = {
+  healthcare: Healthcare, 'real-estate': RealEstate, 'consumer-d2c': Consumer, 'financial-services': Financial,
+};
+const Mock = mocks[id];
+const live = url.length > 0;
+const Tag = live ? 'a' : 'div';
+const attrs = live
+  ? { href: url, target: '_blank', rel: 'noopener', 'aria-label': `${name}: launch prototype` }
+  : { 'aria-disabled': 'true' };
+---
+<Tag class:list={['card', { live }]} data-reveal {...attrs}>
+  <div class="frame">
+    {preview
+      ? <img src={preview} width="1280" height="800" alt={`${name} prototype preview`} loading="lazy" decoding="async" />
+      : <Mock />}
+  </div>
+  <p class="mono label">{index} / {industry.toUpperCase()}</p>
+  <h3 class="title">{name}</h3>
+  <p class="prop">{valueProp}</p>
+  {live
+    ? <p class="launch">Launch prototype <span class="arrow" aria-hidden="true">↗</span></p>
+    : <p class="mono soon">Link coming soon</p>}
+</Tag>
+<style>
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--rule);
+    padding: 16px 16px 28px;
+    color: var(--body-on-dark);
+    transition: border-color var(--dur-2) var(--ease);
+  }
+  @media (min-width: 900px) { .card { padding: 20px 20px 32px; } }
+  .frame {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    background: var(--ink); border: 1px solid var(--rule); margin-bottom: 32px; container-type: size;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .label { color: var(--muted); margin-bottom: 16px; padding-inline: 4px; }
+  .title {
+    color: var(--paper); font-size: clamp(42px, 3.8vw, 54px); line-height: 1.02;
+    letter-spacing: -0.045em; padding-inline: 4px; margin-bottom: 16px;
+  }
+  .prop { color: var(--muted); max-width: 36ch; padding-inline: 4px; margin-bottom: 32px; }
+  .launch, .soon { margin-top: auto; padding-inline: 4px; }
+  .launch { color: var(--link); font-weight: 500; display: inline-flex; gap: 6px; transition: color var(--dur-1) var(--ease); }
+  .arrow { display: inline-block; transition: transform var(--dur-2) var(--ease); }
+  .soon { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .card.live:hover { border-color: var(--card-hover-border); }
+    .card.live:hover .launch { color: var(--lime); }
+    .card.live:hover .arrow { transform: translate(3px, -3px); }
+  }
+</style>

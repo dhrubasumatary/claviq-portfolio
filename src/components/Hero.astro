@@ -1,0 +1,32 @@
+---
+---
+<section class="hero" aria-labelledby="hero-title">
+  <p class="mono eyebrow">Claviq / Prepared for client review</p>
+  <h1 id="hero-title">
+    <span class="line"><span class="line-in">Working prototypes,</span></span>
+    <span class="line"><span class="line-in">built for revenue.</span></span>
+  </h1>
+  <p class="lede">Four prototypes from the Claviq Revenue Engine, which helps companies find customers, win the sale and keep them coming back. Each one opens as a working demo with sample data.</p>
+</section>
+<style>
+  .hero {
+    padding: clamp(56px, 7vw, 112px) var(--gutter) var(--section-space);
+    background: var(--ink);
+  }
+  .eyebrow { color: var(--muted); margin-bottom: 32px; }
+  h1 {
+    color: var(--paper);
+    font-size: clamp(52px, 7.6vw, 110px);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    font-weight: 400;
+    margin-left: -0.04em;
+  }
+  .line { display: block; overflow: hidden; padding: 0 1px 0.08em; margin-bottom: -0.08em; }
+  .line-in { display: block; }
+  .lede { max-width: 465px; margin-top: clamp(32px, 4vw, 56px); color: var(--body-on-dark); }
+  @media (max-width: 480px) {
+    /* two lines must fit 342px: let the second wrap rather than overflow */
+    .line { overflow: visible; }
+  }
+</style>

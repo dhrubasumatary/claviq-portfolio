@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+---
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Claviq home"><Logo /></a>
+  <a class="mail" href="mailto:sales@claviq.ai">sales@claviq.ai</a>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<style>
+  .site-header {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--header-pad-y) var(--header-pad-x);
+    background: var(--ink);
+  }
+  .brand { display: inline-flex; }
+  .mail {
+    color: var(--link); font-size: 15px; line-height: 24px;
+    transition: color var(--dur-1) var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) { .mail:hover { color: var(--lime); } }
+  .progress { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--lime); transform-origin: 0 50%; }
+</style>
