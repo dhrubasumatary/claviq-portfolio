@@ -1,0 +1,250 @@
+
+===== PAGE 1 =====
+claviq portfolio — deep ui research and
+build plan
+1. The one correction that changes the brief
+2
+2. Typography
+3
+3. Logo and assets
+3
+4. Layout system
+4
+5. Components, measured
+4
+6. Motion
+5
+7. Page inventory and copy
+5
+8. Benchmarks
+6
+9. What is missing, and what it means
+7
+10. Plan for Kiro
+8
+Claviq portfolio — deep UI research and build plan
+1 / 8
+
+
+===== PAGE 2 =====
+Claviq home, 1440px
+Researched live, 4 December 2026, between 22:05 and 22:25 IST. Every token, size and colour below was
+read from the running DOM of the site, not from a description. Every claim has its source URL.
+Two sites carry the same design system and were both inspected: claviq.ai (production) and claviq-
+flax.vercel.app (the preview the Namaskar AI team sent as the colour reference on WhatsApp at 19:04, 4
+Dec). They are the same codebase; the tokens are identical, the copy differs slightly. Use claviq-
+flax.vercel.app as the reference build because it is the one the client pointed at.
+1. the one correction that changes the brief
+The brief says "extract the exact Dark Green color palette". There is no dark green on this site. There is a
+near-black olive ink and a lime accent.
+--ink #11130f — the background of every dark section. It reads as black with a green cast in it, not as
+forest green.
+--lime #d0ec91 — the only saturated colour. Used for the logo dot, primary buttons, and the closing
+CTA band.
+--paper #eaece3 — a warm off-white, not pure white, for the light sections.
+--surface #191c16 — card and panel fills, one step up from ink.
+--muted #a4a79d — secondary text.
+--rule #363a30 — hairlines on dark.
+--light-rule #c9cdc1 — hairlines on paper.
+Supporting values that appear in the compiled CSS but not as variables: #c8cbc0 (text links), #8b9976 ,
+#a1ad92 , #646c5c (mono label grey), #f0b19c (salmon, used only for form field errors), and the hover
+greens #4a6130 , #5a713e , #536f36 .
+If Kiro is told "dark green" it will produce emerald or forest gradients. Say "olive-black ink with a lime
+accent" and give it #11130f and #d0ec91, or the site will not look like Claviq.
+Source: computed styles on https://claviq-flax.vercel.app/ and https://claviq.ai/ .
+Claviq portfolio — deep UI research and build plan
+2 / 8
+
+
+===== PAGE 3 =====
+2. typography
+Two families, both self-hosted as woff2.
+Instrument Sans — variable, weights 400 to 700. Carries display and body. This is the unusual choice:
+most sites of this style pair a grotesque for display with something else for text. Claviq uses one family at
+two extremes of scale.
+IBM Plex Mono — weight 400 only. Used exclusively for the small uppercase eyebrows and index labels,
+e.g. 01 / THE DISCONNECT .
+Measured scale at 1440px viewport:
+H1: 109.7px, weight 400, letter-spacing -7.13px (-0.065em), line-height 108.6px (0.99).
+H2: same 109.7px on the home split sections; 85–116px elsewhere via clamp.
+H3: 54px.
+Body: 16px / 24px, and 16px / 25.6px for paragraphs, colour #b8bcaf , max-width 465px.
+Mono eyebrows: 10px, letter-spacing 0.75px, uppercase, colour #646c5c on paper.
+Nav: 12–13px.
+Wordmark: 40px, weight 500, letter-spacing -2.6px.
+The single most imitable detail is the tracking. At 110px the H1 is pulled tighter than -0.06em, which is what
+stops it reading like a default sans. Mobile drops to 55px with -3.3px tracking. Do not use tracking-tight
+(-0.025em); it is not enough.
+3. logo and assets
+The mark is a three-stroke key, drawn as one SVG path:
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <path d="M8 24V8h16M8 16h8v8M16 8v8h8" stroke="currentColor" stroke-width="3"/>
+</svg>
+It sits beside the wordmark claviq with a period in a separate span, .wordmark-dot , coloured lime. So the
+lockup is: key mark, lowercase claviq , lime full stop. The period is the accent — it is the only lime in the
+header.
+Assets available directly:
+/icon.svg — the mark alone.
+/opengraph-image.png — the social card.
+/images/clavis-key-ordered.png — the hero sculpture, 1080×1080, deliberately pixelated: an original
+milled key object photographed, "inspired by clavis".
+/images/grain.png — the noise texture, applied as an overlay at opacity .045 with screen blend on
+dark, .032 with multiply on paper.
+Claviq portfolio — deep UI research and build plan
+3 / 8
+
+
+===== PAGE 4 =====
+The hero art is worth studying. Most AI-company sites put a dashboard screenshot in the hero. Claviq put a
+photograph of a physical object — a milled key — because the name is Latin clavis, key. That is the level of
+intent the brief is asking for.
+Hero art: milled key sculpture
+OG card
+4. layout system
+Page gutter: clamp(24px, 6vw, 32px) . Tight. The content runs nearly edge to edge, which is what gives
+it the editorial feel.
+Vertical section rhythm: clamp(88px, 9vw, 148px) .
+Shell padding on the header: 34px 58px.
+Hairline rules: 1px solid #363a30 on dark, #c9cdc1 on paper. Full-bleed, not inset.
+Section backgrounds alternate dark ink → paper → dark → lime closing band. Three surfaces, not two.
+The footer ends with a giant claviq. wordmark and a lime square dot, above © 2026 CLAVIQ PRIVATE
+LIMITED .
+Full home page, top to bottom
+Single column of the home page at 1440
+5. components, measured
+Buttons. Square corners, border-radius: 0 . This is the strongest anti-slop decision on the site: every
+button in 2026 is rounded, and these are not.
+Accent button: lime #d0ec91 background, ink text, 14px weight 500, padding 16px 22px.
+Hover: background swaps to paper. The arrow SVG inside translates (3px, -3px) .
+Dark button variant hover: rgb(44, 50, 36) .
+Text links. #c8cbc0 at rest, lime on hover.
+Claviq portfolio — deep UI research and build plan
+4 / 8
+
+
+===== PAGE 5 =====
+Industries page: accordion rows, paper band, lime
+CTA band
+Engine nav rows (the Find / Win / Keep block). Each row: border-top hairline, min-height: 68px . The
+arrow is invisible at rest and fades in while sliding from (-8px, 8px) to 0 on hover, over .4s. So the arrow
+arrives from the bottom-left as if it has been pulled in.
+Industry rows. Native <details> accordions, 120px closed height, grid columns 65px / 1fr / 260px /
+24px — mono index, name, description, plus sign. On open the + rotates 45 degrees into an × . No
+JavaScript.
+Insight cards. Top hairline only, no box. H2 at weight 550, letter-spacing -0.045em, clamp 30–42px. Arrow
+translates (4px, -4px) on hover.
+Work cards. border-color shifts to rgb(92, 102, 75) on hover — a 1px border that lights up olive rather
+than shadowing. There are no shadows anywhere on the site.
+6. motion
+The whole site runs on one easing curve: cubic-bezier(.16, 1, .3, 1) , named --ease-editorial .
+Transitions are .25s by default, .4s on the engine rows. There are zero @keyframes on the page. Nothing
+loops, nothing bounces, nothing floats. Reveal-on-scroll is handled by [data-reveal] attributes.
+prefers-reduced-motion is respected.
+This matters for the brief's "magnetic cursor glow" idea. The reference site has no cursor effects at all. A
+magnetic glow would be the one thing that made the portfolio look like a different, cheaper site. The tasteful
+read of "micro-interactions" here is: border light-up, arrow slide, background swap, accordion rotation. All of
+them cheap, all of them 60fps, none of them a mouse-follow.
+7. page inventory and copy
+21 pages, no case studies, no client logos, no testimonials. The site sells method, not proof — which is
+exactly why the portfolio being built has to carry the proof instead.
+Claviq portfolio — deep UI research and build plan
+5 / 8
+
+
+===== PAGE 6 =====
+/ — Grow revenue with AI, from first search to repeat sale.
+/services — One engine for revenue: find, win, keep. Sub-pages: Find ("Find customers where they
+are already looking" — AEO, SEO, social, AI video and creative, websites), Win (AI call and WhatsApp
+answering, lead follow-up), Keep (retention), Consulting (Advisory / Prototype / Custom build).
+/industries — Built for businesses where every enquiry counts. Four: Healthcare (dental practices and
+clinics), Real Estate (developers, brokerages, agents), Consumer / D2C, Financial Services (advisors,
+distributors, firms).
+/how-we-work — Diagnose. Build. Prove.
+/audit — the paid AI Revenue Audit: find where revenue leaks, in writing.
+/insights — four notes, including AI search for dental clinics, real-estate lead response, D2C reorder
+reminders.
+/about — "From the Latin clavis, meaning key, plus IQ." Offices Guwahati, Assam and Orlando, Florida.
+"Namaskar AI is the academy of Claviq Private Limited."
+Two verticals in the brief do not exist on the site. E-commerce is their "Consumer / D2C". GovTech appears
+nowhere on claviq.ai, claviq-flax, or any inner page. The brief's optional 4th card should be Financial
+Services, and that is a correction worth making to Kiro rather than inventing a govtech project for a
+company that does not sell one.
+About page
+Services / Find page
+8. benchmarks
+Three references, all read live at 1440px.
+Linear (linear.app). Body #08090a on #f7f8f8 text, Inter Variable, H1 64px weight 510 with -1.408px
+tracking. Weights 300/400/510/590/680 — a five-step scale, not two. Berkeley Mono and Tiempos Headline
+as the accents. Hairlines at 0.5px, radii 4–32px, and every shadow is none . Hover is a flat
+rgba(255,255,255,.03–.05) wash. Easing cubic-bezier(.23,1,.32,1) . Its hero is a real product UI
+inside a framed window.
+Take from it: the sub-pixel hairline, the flat hover wash, the framed-product-window treatment for the
+prototype cards.
+Vercel (vercel.com). Light #fafafa , text #171717 , Geist Sans, H1 64px weight 400 at -0.06em tracking —
+the same tightness trick as Claviq. Geist Mono for labels. Spacing is a strict 4px scale:
+4/8/12/16/24/32/40/64/96/128/192/256.
+Claviq portfolio — deep UI research and build plan
+6 / 8
+
+
+===== PAGE 7 =====
+Linear
+Vercel
+basement.studio
+Take from it: the 4px spacing scale as a hard rule, and the
+confidence of a 400-weight headline at 64px with heavy
+negative tracking.
+basement.studio (basement.studio). Pure black #000 , white text, Geist 100–900, H1 87px weight 600 at
+-3.48px. Cards are border-radius: 0 and borderless. Hover states are animation-driven — an
+actionable-blink keyframe plus diagonal-line SVG backgrounds — and there is an orange brand accent
+rgb(255,77,0) .
+Take from it: square, borderless cards, and the idea that a hover can be a small piece of choreography rather
+than a colour change. Do not take the orange, the blink, or the diagonal lines.
+9. what is missing, and what it means
+Stated plainly so nothing gets invented downstream:
+No case studies, client logos, testimonials or metrics anywhere on claviq.ai. The portfolio is the first
+proof artefact. Its copy cannot cite results because none are published.
+No Claviq social accounts, press, Dribbble, Behance or Product Hunt presence found. The company
+was incorporated 10 November 2026 (CIN U85499AS2026PTC031651) and the domain was registered 9
+October 2026. There is no earlier design to compare against: the Wayback Machine holds a single 302
+capture from 22 October 2026.
+claviq.com is a different, unrelated Sri Lankan company. Do not pull references from it.
+Claviq portfolio — deep UI research and build plan
+7 / 8
+
+
+===== PAGE 8 =====
+The three prototype links Debjit mentioned have not been supplied yet, and the brief itself says to use
+dummy data in projects.json so real URLs swap in later. Build to that.
+10. plan for kiro
+Stack. Astro with Tailwind and a small amount of vanilla JS for reveal and hover is the honest fit — the
+reference site is static, ships almost no JS, and uses native <details> for its accordions. If you prefer
+React, Vite + Tailwind + Motion is fine, but keep the motion library to page-load and scroll reveals only.
+Tokens to paste in first, before any component.
+--ink:#11130f; --surface:#191c16; --paper:#eaece3;
+--lime:#d0ec91; --muted:#a4a79d;
+--rule:#363a30; --light-rule:#c9cdc1;
+--ease:cubic-bezier(.16,1,.3,1);
+--gutter:clamp(24px,6vw,32px);
+--section-space:clamp(88px,9vw,148px);
+Structure. Header (mark + claviq. + one text CTA, 34px 58px padding). Hero: one 110px headline at
+-0.065em, a single 465px paragraph, no second column of buttons. Then the showcase. Then a short
+method strip. Then footer with the giant wordmark and "Prepared exclusively for client review".
+The showcase is the whole site. Each card: 1px --rule border, radius 0, no shadow, --surface fill, a
+framed preview image at the top, a mono index label ( 01 / REAL ESTATE ), the industry name in Instrument
+at 42–54px, one line of value prop in --muted , and Launch prototype ↗ as a text link. On hover the border
+goes to rgb(92,102,75) and the arrow translates (3px,-3px) over .25s --ease .
+Grid. 2×2 at desktop with generous gaps, single column under 900px. Do not use a bento with mixed sizes
+— the reference site's grids are strictly regular, and a bento would read as a different designer.
+Motion. Page-load: one staggered fade-and-rise on the hero lines, 40ms apart, --ease , 700ms. Scroll:
+[data-reveal] opacity 0 → 1 with a 12px rise. Hover: as above. Nothing else. Wrap everything in prefers-
+reduced-motion .
+Anti-slop checklist to hold Kiro to. No gradients. No glassmorphism. No purple or blue. No rounded
+corners above 0. No drop shadows. No cursor-follow glow. No stock illustrations. No icon grid. No
+tracking-tight . No emerald green — #11130f only.
+One legitimate departure from the reference. The brief wants the cards to look like live product previews.
+Claviq's own site has a physical sculpture in its hero and no product screenshots anywhere. The portfolio
+should fill that gap with framed prototype previews — that is the addition, and it is the reason the page
+exists.
+Claviq portfolio — deep UI research and build plan
+8 / 8

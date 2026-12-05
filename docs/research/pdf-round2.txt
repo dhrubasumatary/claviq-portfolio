@@ -1,0 +1,486 @@
+
+===== PAGE 1 =====
+claviq portfolio — round 2: interaction
+and motion spec
+Hand this to Kiro together with the round 1 doc ("Claviq portfolio — deep UI research and build plan"). Round
+1 covers the tokens: colour, type, logo and components. This round covers how the page moves and
+responds, and how to get it a level above claviq.ai without breaking the brand or making the page heavier.
+Every number here was read off live code or measured in a browser on 4 Dec 2026, with the source next to
+it. Where something wasn't measured, it says so.
+note
+Two corrections to round 1
+1. Claviq doesn't really run on one easing curve. The brand curve is --ease: cubic-
+bezier(.16,1,.3,1) , but the live CSS uses it only on the arrow icons inside buttons and nav (.4s /
+.35s). Every other transition uses the browser's default ease (.2s or .25s) or Tailwind's default (.15s,
+cubic-bezier(.4,0,.2,1)). The portfolio page should actually enforce the curve. Source:
+claviq.ai/services, /services/find, live computed styles.
+2. The h1 is fluid. It measured 109.7px with −7.13px tracking (−0.065em) at a 1440px viewport on
+claviq.ai. The 136px figure is the top of its range, not a fixed size.
+1. the baseline we must not make worse
+Measured on claviq.ai home, Chrome at 1440×900, 4 Dec 2026:
+Metric
+claviq.ai home
+Scripts
+12 files, 590 KB decoded
+CSS
+2 files, 14 KB
+Font/preload links
+4, 110 KB
+HTML
+115 KB (includes the Next.js RSC payload)
+First contentful paint (FCP)
+1,512 ms (TTFB alone was 1,393 ms from our connection)
+Largest contentful paint (LCP)
+1,752 ms, on IMG.hero-object (the key sculpture)
+Layout shift (CLS)
+0
+Long tasks
+none
+DOM
+645 nodes, 1 canvas (the contact dither)
+Claviq portfolio — round 2: interaction and motion spec
+1 / 20
+
+
+===== PAGE 2 =====
+On /services/find: 11 JS files (563 KB), 76 KB CSS, 44 KB fonts, FCP 440 ms, load at 713 ms.
+Claviq's stack: Next.js client routing, Lenis smooth scroll ( html.lenis ), no GSAP, no @keyframes
+anywhere, prefers-reduced-motion handled. The only drawing-heavy piece is the dither canvas behind
+the contact modal.
+Budget for the portfolio page (acceptance checks for Kiro):
+CLS stays at 0. No long tasks over 50 ms.
+LCP no later than claviq's home page.
+No more than about 5 KB of new JS on top of what the site already ships. No new animation library.
+At most one canvas on the page, and only while it's animating.
+Every effect is off under prefers-reduced-motion: reduce . Hover-only effects are gated by (hover:
+hover) and (pointer: fine) .
+2. claviq's best moment, measured frame by frame: the contact
+open
+This is the bar. Clicking any [data-open-contact] ("Talk about your business", "Contact") doesn't open a
+page. It plays a timed sequence. It was sampled every animation frame on claviq.ai home. Times are from
+the click and carry about one frame of sampling error.
+Claviq contact modal fully open on /services: full-screen dialog, dither canvas behind
+Opening:
+Claviq portfolio — round 2: interaction and motion spec
+2 / 20
+
+
+===== PAGE 3 =====
+t (ms)
+What happens
+~160
+The native <dialog id="contact-dialog"> opens, data-phase="opening" , the URL gets
+#contact . The dither canvas resizes from 300×150 to 1440×900 (full viewport) and starts ( data-
+dither-running="true" ). Details, form and close button are all at opacity 0, blur 4px.
+160 →
+~600
+Only the dither runs. No content shows for about 450 ms.
+~600
+→ 792
+Details column: --contact-details goes 0 → 1, opacity follows, blur = (1 − v) × 4px. About 200 ms.
+~660
+→ 912
+Form column: same, about 40–60 ms behind the details. About 240 ms.
+~800
+→ 992
+Close button fades in. About 200 ms.
+1,032
+data-phase="open" , the dither stops.
+Closing (Esc): runs in reverse, close button first (about 160 ms), then the form, then the details. Everything
+is at 0 about 320 ms after Esc, and the dialog shuts at about 560 ms. The dither runs again during the close.
+What's genuinely good: the staged blur-in, one variable per part, exits faster than entries (about 560 ms
+out against about 1,030 ms in), native <dialog> , a hash URL, and the canvas stops when it's done.
+Where it falls short:
+1. Dead time. For about 450 ms after the click the person sees only the dither. The thing they asked for,
+the form, is readable at about 800–900 ms.
+2. It's a fixed film. It plays the same way whether you click "Contact" in the nav, the hero or the footer. The
+motion doesn't start from what was touched.
+3. It's used once. The site's strongest pattern lives only behind the contact button. Nothing else on the site
+uses it.
+4. Not tested: whether a second click or Esc midway through the open reverses smoothly.
+3. three directions (pick one with kiro)
+a — "same grammar, from the click" (the portfolio reuses claviq's own sequence)
+Clicking a project tile opens a full-screen project sheet built exactly like the contact dialog: native <dialog> ,
+the same dither, the same staged blur-in ( (1 − v) × 4px ), and the same order (details, then the media,
+then close). Inside are the project name, a 2-line blurb, the vertical tag in Plex Mono and a square "Open live
+site ↗" button.
+Going one step past claviq:
+The dither grows from the clicked tile's rectangle (the threshold is compared against distance from
+the click point), not uniformly across the screen.
+Claviq portfolio — round 2: interaction and motion spec
+3 / 20
+
+
+===== PAGE 4 =====
+Content beats start as soon as the dither has covered them, not after it finishes. The target is the first
+content visible by about 250 ms instead of about 600 ms.
+Exit stays shorter than entry, as it already is.
+Why it beats them: it's their own signature, made responsive and faster, and it spreads the pattern
+beyond the contact button.
+Cost: reuses the dither canvas code already on the site. About 1–2 KB of new logic (estimate). One
+canvas, only while animating.
+Risk: depends on how the existing dither module is written. Kiro has to read it first.
+b — "the page answers scroll" (css only)
+Scroll-driven reveals and masked type, with no JS:
+Tiles reveal on entry: scale .9 → 1 and opacity 0 → 1, with the title wiping in through clip-path: inset(0
+100% 0 0) → inset(0) , on animation-timeline: view() with animation-range: entry-crossing .
+This is Darkroom's pattern (section 4.1).
+The h1 lines rise inside masks (section 4.4).
+Tile images open from clip-path: inset(50%) to inset(0) (section 4.5).
+A 1px lime reading-progress hairline (section 4.8).
+Why it beats them: claviq already has [data-reveal] CSS but no element on 16 pages uses it. This
+turns the idea on, properly.
+Cost: about 0 KB of JS. Wrapped in @supports with a no-motion fallback, as Darkroom does.
+Risk: the lowest. It's also the least "wow" on its own.
+c — "the page answers the pointer"
+A 1px hairline that follows the cursor's height across the tile grid (Darkroom, section 4.10).
+Hovering a project name opens an inline thumbnail inside the headline line (Locomotive, section 4.3).
+The hovered tile resolves from dither to the real image (section 4.12).
+Why it beats them: it feels the most alive and the most "studio".
+Cost: the inline thumbnail and the hairline cost about 0–1 KB. A live WebGL dither resolve is a few KB as a
+raw WebGL quad (an estimate, not measured). Pre-dithered images with a crossfade cost 0 JS.
+Risk: touch screens get none of it. It's easy to overdo.
+My pick: B as the base, A for the click, and from C only the inline headline thumbnail and the pre-dithered
+hover resolve. That gives one signature moment (the tile click), quiet craft everywhere else, and almost
+nothing added to the page weight.
+Claviq portfolio — round 2: interaction and motion spec
+4 / 20
+
+
+===== PAGE 5 =====
+4. pattern library — each one: source, measured numbers, the
+claviq version, cost
+4.1 scroll-driven card reveal — darkroom
+Darkroom /work mid-scroll: card at scale .94, opacity .39, 160px title wiping in through clip-path
+Source: darkroom.engineering/work, live CSS.
+Numbers: view-timeline-name: --work-card-reveal , animation-range: entry-crossing . Media
+goes opacity 0 → 1 and scale 0.9 → 1. The 160px title (−8px tracking, −0.05em) wipes in with clip-path:
+inset(0 100% 0 0) → inset(0) . Gated by min-width 800px, (hover:hover), (pointer:fine) and
+prefers-reduced-motion: no-preference , inside @supports .
+Claviq version: the same, on Instrument Sans at round 1's display size and −0.065em tracking. Media on
+#191c16 surface, 1px #363a30 rule.
+Cost: 0 KB JS. Darkroom's whole /work page ships 12.3 KB of compressed JS, has 0 canvases, and
+showed no jank while scrolling.
+Claviq portfolio — round 2: interaction and motion spec
+5 / 20
+
+
+===== PAGE 6 =====
+4.2 list rows with 1px rules and a css hover preview — locomotive
+Locomotive /en/work: row hovered, preview thumbnail showing
+Source: locomotive.ca/en/work.
+Numbers: rows 41px tall with 1px rules. On hover the bottom border goes to currentColor and z-index
+rises to 10. The preview is pure CSS ( :hover → opacity 1), absolutely positioned at top:100%, with the
+image at translateY(−50%) and a 4px outline in the page background colour. Thumbnails use image-
+rendering: pixelated until they load. Only at min-width 700px with (hover:hover).
+Claviq version: if the three projects are shown as rows, not cards: the rule turns lime #d0ec91 on hover,
+with a 4px outline in ink #11130f. The pixelated loading state already matches claviq's dither grain.
+Cost: about 0 KB.
+Claviq portfolio — round 2: interaction and motion spec
+6 / 20
+
+
+===== PAGE 7 =====
+4.3 inline thumbnail that opens inside the headline — locomotive
+Locomotive home: featured project row hovered, thumbnail opened inside the headline
+Source: locomotive.ca/en (featured projects).
+Numbers: titles 146.67px. On hover a thumbnail opens inside the line, width 0em → 1.5em, 0.45s on enter
+and 0.2s on leave, cubic-bezier(0.23,1,0.32,1).
+Claviq version: the project names at display size. The thumbnail opens to 1.5em with square corners, on
+claviq's --ease, in 400 ms and out in 200 ms.
+Cost: about 0 KB (CSS width transition). Reserve no space, since width animates from 0. Check that CLS
+stays at 0, because it pushes text sideways inside the line, not down the page.
+Claviq portfolio — round 2: interaction and motion spec
+7 / 20
+
+
+===== PAGE 8 =====
+4.4 masked line reveal on display type — rauno.me, obys
+rauno.me hero: masked h1 lines
+Sources: rauno.me ( .clipReveal : each line overflow hidden plus translateY, alternate lines offset
++64px, one curve (.2,.8,.2,1)). obys.agency (spans at translateY(110%) inside overflow-hidden lines, some
+at 102% with 1px side padding so glyphs aren't clipped).
+Claviq version: the h1 split by line (by hand in markup, or GSAP SplitText, which has been free since 3.13
+in April 2025 per gsap.com/blog/3-13). Each line rises from 105–110% on --ease at about 60 ms stagger.
+Add 1px side padding to protect −0.065em tracking.
+Cost: CSS-only if the lines are split in markup. SplitText adds a library, which goes against the budget, so
+don't use it unless Kiro needs it.
+Claviq portfolio — round 2: interaction and motion spec
+8 / 20
+
+
+===== PAGE 9 =====
+4.5 clip-path image open — obys
+Obys vertical work index: active project in colour inside black brackets, the rest greyscale
+Source: obys.agency (Work index).
+Numbers: clip-path: inset(50%) → inset(0%) over 0.8s with cubic-bezier(0.16,1,0.3,1). That is exactly
+claviq's --ease. The image inside settles from scale 1.15 → 1 over 1.6s.
+Claviq version: use it once per tile image as it enters, or on the active tile. It's on-brand by curve already.
+Cost: CSS, about 0 KB. Don't copy Obys's 38 fixed figures, WebGL canvas or preloader (FCP 3.6 s).
+Claviq portfolio — round 2: interaction and motion spec
+9 / 20
+
+
+===== PAGE 10 =====
+4.6 clip-path tab or filter swap — emil kowalski
+emilkowal.ski: clip-path tab swap
+Source: emilkowal.ski. A duplicate layer in the active colour is revealed with clip-path: inset() over
+.25s ease. Exits are faster than entries (150 ms in, 100 ms out).
+Claviq version: if the portfolio filters by vertical (real estate / healthcare / D2C / finance), use square
+Plex Mono chips with a lime fill that clip-wipes to the active chip. This also fixes claviq's /insights filter,
+which uses round browser radios (section 6).
+Cost: about 0 KB.
+4.7 accordion that actually animates — darkroom
+Source: darkroom.engineering/work (list view). Each row is a <details> , opening with grid-template-
+rows 0fr → 1fr over 0.3s, cubic-bezier(0.23,1,0.32,1). On hover the row inverts (background becomes the
+text colour) and the year shifts 16px in .15s.
+Claviq version: for any "how it was built" detail under a project. On hover the row inverts to ink on lime
+with square corners.
+Cost: about 0 KB.
+Claviq portfolio — round 2: interaction and motion spec
+10 / 20
+
+
+===== PAGE 11 =====
+4.8 1px scroll-progress hairline — resend
+resend.com hero
+Source: resend.com. .scroll-shadow-line is a 1px line on animation-timeline: scroll() . The
+header's ::after (ink at 60%, blur 12) and the grain fade in over .15s. Base transition .15s on (.4,0,.2,1).
+Claviq version: a 1px lime line under the header, scaleX 0 → 1 on scroll().
+Cost: 0 KB.
+4.9 marquee — darkroom
+Source: darkroom.engineering. Pure CSS: translate(−50%) over 28s linear, infinite, with 2px repeating-
+linear-gradient rules. Only with prefers-reduced-motion: no-preference .
+Claviq version: one Plex Mono uppercase strip (the verticals, or "FIND / WIN / KEEP") between 1px
+hairlines. Use it once at most.
+Cost: 0 KB.
+4.10 pointer-follow hairline — darkroom
+Source: darkroom.engineering/work. JS writes --work-pointer-y on the grid. A ::after line at opacity
+0.25 follows with translateY(calc(var(--work-pointer-y) − 50%)). The hovered card's actions move to the
+cursor's height.
+Claviq version: a 1px #363a30 line across the tiles that follows the cursor and turns lime over a tile.
+Cost: one CSS variable from a tiny pointermove handler, under 1 KB.
+Claviq portfolio — round 2: interaction and motion spec
+11 / 20
+
+
+===== PAGE 12 =====
+4.11 next project at the end — locomotive
+Locomotive case page: Next Project block at scroll progress 0.79
+Source: locomotive.ca/en/work/the-drake-hotel. The block writes a --progress variable as you scroll.
+The next image slides up with it, and at progress 1 the page navigates.
+Claviq version: only relevant if projects get their own pages later. Build it as a CSS view() timeline plus a
+0.3 s view-transition crossfade, not a scroll library. Note that Locomotive's stack costs a 2.55 MB app.js
+and 1.6 s of long tasks on load (one of 647 ms), so take the idea and not the build.
+4.12 dither resolve on thumbnails — surma, maxime heckel, codrops
+Surma: Bayer dither levels compared
+Claviq portfolio — round 2: interaction and motion spec
+12 / 20
+
+
+===== PAGE 13 =====
+Maxime Heckel: interactive Bayer widget
+Sources: surma.dev/things/ditherpunk; blog.maximeheckel.com/posts/the-art-of-dithering-and-retro-
+shading-web; tympanus.net/codrops/2025/06/04/building-a-real-time-dithering-shader.
+Numbers:
+4×4 Bayer: (0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5) / 16.
+Bayer renders images lighter. On a dark background compare against 1 − threshold, so near-black
+stays black on ink #11130f (Surma).
+Early exits: brightness < 1/17 returns ink, > 16/17 returns lime. That keeps flat colour clean with no stray
+dots (Codrops).
+Surma found levels 1 (4×4) and 3 (8×8) the most pleasing.
+Claviq version:
+Each tile ships a small pre-dithered lime-on-ink image, upscaled with image-rendering: pixelated .
+On hover, or as it enters view, it crossfades or clip-wipes to the real image on --ease. 0 JS.
+Live alternative: animate pixelSize 8 → 1 over about 400 ms on the hovered tile only, with one shared
+canvas and a raw WebGL quad, not three.js (estimated a few KB against 100 KB+, not measured).
+Give the dither cell one size token (2–3 px) so the key mark, the thumbnails and the contact dither
+share one grain.
+Caution, from the sources: Bayer looks repetitive at low levels. Use it as a motif on hover and
+transitions, not on every image.
+Claviq portfolio — round 2: interaction and motion spec
+13 / 20
+
+
+===== PAGE 14 =====
+4.13 page-level and form details — resend, rauno.me
+rauno.me minimap
+Resend:
+Rejected input shakes in 7 steps from −6px to 1px.
+The success check draws with clip-path inset(0 100% 0 0) → inset(0).
+The CTA hover uses a stacked soft shadow over .2s.
+Root view-transition fade .3s.
+rauno.me minimap: 20 ticks, each 1px × 18px, 9px gap. The active tick turns #FFFF02 over .2s.
+Claviq version:
+A Plex Mono tick rail beside the three projects, active tick in lime. It echoes claviq's own sticky "engine"
+nav on /services, which sets aria-current as you scroll (Find at y=767, Win at 1942, Keep at 2817).
+The shake and check-draw go on the contact form.
+Cost: about 0 KB.
+Avoid: rauno's horizontal scroll-hijack.
+Claviq portfolio — round 2: interaction and motion spec
+14 / 20
+
+
+===== PAGE 15 =====
+resend.com CTA hover
+emilkowal.ski row hover: underline darkens rather than draws
+5. considered and left out (with why)
+Sticky stacking cards. None of the three studios checked (Locomotive, Obys, Darkroom) uses them,
+so they're not the mark of a good studio site.
+Scroll-jacking or snap loops (rauno's horizontal scroll, Obys's snap on an endless loop). They take
+control of the scroll away from the person.
+WebGL heroes and preloaders. Obys: FCP 3.6 s, load 5.7 s.
+Claviq portfolio — round 2: interaction and motion spec
+15 / 20
+
+
+===== PAGE 16 =====
+Locomotive's bundle and cursor trail. 2.55 MB app.js with GSAP and Three.js, and a 60-image trail. Too
+heavy, and it reads as Locomotive, not Claviq.
+Letter-shuffle hover. Acceptable only on Plex Mono labels, in 4 steps, if the JS stays under 1 KB.
+Magnetic buttons / cursor-follow. Not measured this round: the Cuberto job timed out. No sourced
+numbers, so it's not in the spec. If Kiro wants it: pointer:fine only, a small pull, and verify the cost first.
+New smooth-scroll library. Claviq already runs Lenis. Keep it for brand consistency, and don't add
+another. Darkroom, the team that makes Lenis, doesn't run it on its own /work page.
+6. upgrades that flow back to the rest of claviq.ai
+The brief wants this one page to make the rest of the site look dated. These are the specific gaps measured
+across all 16 inner pages, each with the pattern above that fixes it.
+/services sticky engine section, stage nav with Find active
+Claviq portfolio — round 2: interaction and motion spec
+16 / 20
+
+
+===== PAGE 17 =====
+/insights radio filter and cards
+Article sticky contents list
+Claviq portfolio — round 2: interaction and motion spec
+17 / 20
+
+
+===== PAGE 18 =====
+Mobile nav at 390px
+Gap on claviq.ai (measured)
+Fix
+--ease used only on arrow icons.
+Everything else uses default ease
+or .15s
+Duration scale 150/250/400 ms on --ease everywhere, exits about 0.6×
+entries (section 7)
+FAQ <details> and the mobile
+nav panel snap open. The +
+rotates instantly
+Section 4.7: grid-rows 0fr → 1fr or ::details-content block-size, 0.3s, with a
+0.25s rotate
+Text, ruled, footer and
+breadcrumb links change colour
+instantly
+1px lime underline that draws in (background-size 0 → 100%, 0.3s), or the
+colour change put on --ease
+/insights filter: round browser
+radios, cards removed with
+display:none instantly, no empty
+state
+Section 4.6 square chips, document.startViewTransition() around
+the filter so cards slide into place, plus an empty-state line
+Claviq portfolio — round 2: interaction and motion spec
+18 / 20
+
+
+===== PAGE 19 =====
+Gap on claviq.ai (measured)
+Fix
+Article contents list: no current-
+section highlight, no progress
+Scroll-spy setting aria-current with a lime 1px marker, plus section 4.8's
+hairline
+Next.js client routing but no view
+transition
+0.3s root crossfade plus view-transition-names on the h1 and breadcrumb.
+Same-document view transitions work in Chrome/Edge 111+, Safari 18+
+and Firefox 144+ (about 93%)
+[data-reveal] CSS exists, used
+by no element on 16 pages
+Section 4.1 and 4.4
+Keep as they are: the sticky engine with scroll-tied aria-current (the strongest pattern on the inner pages;
+just move its colour change onto --ease), the diagram route buttons, and the contact modal's staged blur.
+7. motion tokens (put these in before any effect)
+Token
+Value
+Why
+--ease
+cubic-bezier(.16,1,.3,1)
+claviq's own; also Obys's open curve
+--dur-1
+150 ms
+hovers and colour changes
+--dur-2
+250 ms
+chips, accordions, small moves
+--dur-3
+400 ms
+arrows, image opens, headline thumbnail
+exits
+about 0.6× the entry
+Locomotive 0.45s / 0.2s; Emil 150 / 100 ms; claviq's
+own modal
+blur-in
+(1 − v) × 4px
+claviq's contact modal
+--dither-
+cell
+2–3 px
+one grain shared by the key mark, thumbnails and
+transitions
+stagger
+about 40–60 ms
+claviq modal: the form trails the details by about that
+much
+motion
+gate
+prefers-reduced-motion: no-
+preference
+everything
+hover gate
+(hover: hover) and (pointer:
+fine)
+everything that needs a cursor
+8. build order for kiro
+1. Round 1 tokens, plus section 7. No effects until these are in.
+2. Static page: intro, then three tiles with an empty link slot each (the real links come after the build is
+shown to the team, per the client).
+Claviq portfolio — round 2: interaction and motion spec
+19 / 20
+
+
+===== PAGE 20 =====
+3. Direction B: tile reveal, masked h1, clip-path image open, progress hairline.
+4. Direction A: the tile → project sheet sequence on the dither canvas, starting from the clicked tile. Target:
+first content by about 250 ms, exit shorter than entry.
+5. From C: inline headline thumbnail plus the pre-dithered hover resolve.
+6. Check against the section 1 budget in Chrome DevTools: CLS 0, no long tasks, LCP ≤ claviq home, JS
+added ≤ about 5 KB, everything off under reduced motion, at 390px and 1440px.
+9. not verified this round
+Magnetic hover and cursor-follow numbers (cuberto.com timed out).
+A measured cost per browser API (that job timed out). Browser-support figures come from MDN and
+web.dev-style guides (section 10), not our own tests.
+Live dither shader frame times. Those costs are estimates.
+Whether claviq's contact sequence can be interrupted midway.
+Locomotive's Lenis settings and compressed JS size.
+Cross-document view transitions are not in Firefox stable. That only matters if the projects become
+separate pages. Claviq uses client routing, so same-document transitions cover it.
+10. sources
+claviq.ai — home, /services, /services/find, /win, /keep, /consulting, /industries and its 4 sub-pages,
+/how-we-work, /about, /audit, /insights, /insights/ai-search-dental-clinics, /sitemap
+https://darkroom.engineering/work
+https://locomotive.ca/en/work · https://locomotive.ca/en · https://locomotive.ca/en/work/the-drake-hotel
+https://obys.agency/ · https://obys.agency/work/grids
+https://resend.com · https://rauno.me · https://emilkowal.ski
+https://surma.dev/things/ditherpunk/
+https://blog.maximeheckel.com/posts/the-art-of-dithering-and-retro-shading-web/
+https://tympanus.net/codrops/2025/06/04/building-a-real-time-dithering-shader/
+https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition
+https://progressivewebapps.com/design/view-transitions
+https://github.com/GoogleChrome/modern-web-guidance (cross-document transitions guide)
+https://gsap.com/blog/3-13 (GSAP and SplitText free, including commercial use)
+Claviq portfolio — round 2: interaction and motion spec
+20 / 20
