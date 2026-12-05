@@ -104,7 +104,7 @@ for (const w of [1440, 390, 320]) {
 // ---------------- A13: H1 in server HTML, never below opacity 1, settled by 1000 ms ----------------
 {
   const html = await (await fetch(BASE)).text();
-  const inHtml = /Working prototypes/.test(html) && /<h1/.test(html);
+  const inHtml = /Four prototypes/.test(html) && /<h1/.test(html);
   const ctx = await browser.newContext({ viewport: VP[1440] });
   await ctx.addInitScript(() => {
     window.__h1 = { minOpacity: 1, settledAt: null };

@@ -24,6 +24,7 @@ const checks = [
   ['GovTech', /govtech/i],
   ['tailwind rounded utility', /className=["'`][^"'`]*\brounded(-|\b)/],
   ['drop-shadow', /drop-shadow/i],
+  ['overclaim phrase', /working (demo|prototype|claviq)|opens as a|fully functional|production[- ]ready|proven|guaranteed|exclusively/i],
   ['invented metric (percent or multiplier)', />\s*[^<>{}]*\b\d+(\.\d+)?\s?(%|x)\s*[^<>]*</],
 ];
 const hex = /#([0-9a-f]{6}|[0-9a-f]{3})\b/gi;

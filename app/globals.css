@@ -762,7 +762,17 @@ p {
 }
 
 .card-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--muted);
+}
+
+.card-soon-mark {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--lime);
+  flex: none;
 }
 
 .card-launch {

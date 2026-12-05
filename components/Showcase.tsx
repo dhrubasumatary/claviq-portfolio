@@ -9,10 +9,10 @@ export function Showcase() {
         <header className="grid12 section-head">
           <p className="mono section-label">02 / Prototypes</p>
           <h2 id="prototypes-title" className="h2" data-reveal="words">
-            <SplitWords text="Four prototypes." />
+            <SplitWords text="Four concepts." />
           </h2>
           <p className="section-note" data-reveal="up">
-            Sample data only. Links open when each prototype goes live.
+            Sample data only. Demo links are shared on request.
           </p>
         </header>
         <ul className="cards">

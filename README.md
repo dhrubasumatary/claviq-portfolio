@@ -1,6 +1,6 @@
 # Claviq prototype showcase
 
-A one-page, private pitch link for Claviq (claviq.ai): four working prototype cards, a method strip and a contact close. Contact is `sales@claviq.ai`.
+A one-page, private pitch link for Claviq (claviq.ai): four prototype concept cards, a method strip and a contact close. Contact is `sales@claviq.ai`.
 
 ## Stack
 

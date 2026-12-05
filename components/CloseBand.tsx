@@ -6,10 +6,10 @@ export function CloseBand() {
       <div className="wrap close-wrap">
         <p className="mono close-label">04 / Contact</p>
         <h2 id="contact-title" className="h2 close-title">
-          <SplitWords text={"Prepared exclusively\nfor client review."} />
+          <SplitWords text={"Want to see more?\nWrite to us."} />
         </h2>
         <a className="btn btn-ink" href="mailto:sales@claviq.ai">
-          <span>Talk to Claviq</span>
+          <span>Email sales@claviq.ai</span>
           <span className="arrow" aria-hidden="true">↗</span>
         </a>
       </div>

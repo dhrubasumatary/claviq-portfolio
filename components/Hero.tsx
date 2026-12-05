@@ -12,11 +12,11 @@ export function Hero() {
           <div className="hero-copy">
             <p className="mono hero-eyebrow">Claviq / Prepared for client review</p>
             <h1 id="hero-title" className="h1">
-              <SplitWords text={"Working prototypes,\nbuilt for revenue."} />
+              <SplitWords text={"Four prototypes,\nbuilt for revenue."} />
             </h1>
             <p className="lead hero-lead">
-              Four prototypes from the Claviq Revenue Engine, which helps companies find customers, win the sale and
-              keep them coming back. Each one opens as a working demo with sample data.
+              Early prototype concepts from the Claviq Revenue Engine, which helps companies find customers, win the
+              sale and keep them coming back. Shown with sample data.
             </p>
             <TransitionLink href="/#prototypes" className="btn btn-primary hero-cta">
               <span>See the prototypes</span>
