@@ -1,0 +1,18 @@
+---
+const rows = [
+  ['SIP enquiry', 'New', ''],
+  ['Insurance review', 'Replied', 'lime'],
+  ['Portfolio question', 'Call booked', 'fill'],
+];
+---
+<div class="mock" aria-hidden="true">
+  <div class="bar"><span class="t">Enquiries</span><span class="tag">Sample data</span></div>
+  {rows.map(([a, c, v], i) => (
+    <div class="row"><span class="n">0{i + 1}</span><span class="a">{a}</span><span class={`chip ${v}`}>{c}</span></div>
+  ))}
+</div>
+<style>
+  .row { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; padding: 0 clamp(10px, 2.4cqw, 20px); flex: 1; border-bottom: 1px solid var(--rule); font-size: clamp(11px, 2.4cqw, 15px); color: var(--paper); }
+  .row:last-child { border-bottom: 0; }
+  .n { color: var(--muted); font: 400 9px/12px var(--font-mono); letter-spacing: 0.75px; }
+</style>

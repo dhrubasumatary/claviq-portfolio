@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import '../styles/tailwind.css';
+import '../styles/mocks.css';
+import '../styles/motion.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11130f" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/claviq-logo.svg" />
+    <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (!window.IntersectionObserver || CSS.supports('animation-timeline', 'view()') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('io');
+        function go() {
+          var els = document.querySelectorAll('[data-reveal]');
+          var o = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+          els.forEach(function (el) { o.observe(el); });
+          setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 5000);
+        }
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+      })();
+    </script>
+    <script is:inline>
+      /* In-page jumps from the hero index: ink cells cover in Bayer order, the page moves, cells clear.
+         Plain anchors without JS or under reduced motion. */
+      var busy = 0;
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-veil]'), d = document.documentElement;
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('animation-timeline', 'view()')) return;
+        var t = document.querySelector(a.hash); if (!t) return;
+        e.preventDefault(); if (busy) return; busy = 1; d.classList.remove('veil-in'); d.classList.add('veil-out');
+        setTimeout(function () {
+          t.scrollIntoView(); history.replaceState(null, '', a.hash); t.focus({ preventScroll: true });
+          d.classList.replace('veil-out', 'veil-in'); setTimeout(function () { busy = 0; }, 500);
+        }, 420);
+      });
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

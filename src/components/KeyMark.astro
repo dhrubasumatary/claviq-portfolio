@@ -1,0 +1,35 @@
+---
+// The Claviq key mark, drawn large and ordered-dithered in lime: an extruded side in sparse cells,
+// then the face as fourteen Bayer levels stacked on an ink knockout. Each face level is its own layer,
+// so motion.css can dissolve the face in Bayer order as the hero scrolls away. SVG only, decorative.
+const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const cell = 5, tile = cell * 4;
+const pos = (n: number) => { const k = bayer.indexOf(n); return { x: (k % 4) * cell, y: Math.floor(k / 4) * cell }; };
+const levels = Array.from({ length: 14 }, (_, n) => n);
+const depth = Array.from({ length: 14 }, (_, k) => (k + 1) * 2);
+---
+<svg class="key" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="key-path" d="M96 384V96h264M96 240h144v144M240 96v144h144" fill="none" stroke-width="50" stroke-linecap="square" />
+    <pattern id="key-side" width={tile} height={tile} patternUnits="userSpaceOnUse">
+      {[0, 1, 2, 3, 4, 5].map((n) => <rect x={pos(n).x} y={pos(n).y} width={cell} height={cell} />)}
+    </pattern>
+    {levels.map((n) => (
+      <pattern id={`key-l${n}`} width={tile} height={tile} patternUnits="userSpaceOnUse">
+        <rect x={pos(n).x} y={pos(n).y} width={cell} height={cell} />
+      </pattern>
+    ))}
+  </defs>
+  <g class="key-side">
+    {depth.map((d) => <use href="#key-path" x={d} y={d} stroke="url(#key-side)" />)}
+  </g>
+  <use class="key-knock" href="#key-path" />
+  <g class="key-face">
+    {levels.map((n) => <use class="kl" href="#key-path" stroke={`url(#key-l${n})`} style={`--i:${n}`} />)}
+  </g>
+</svg>
+<style>
+  .key { width: 100%; height: auto; overflow: visible; }
+  .key pattern rect { fill: var(--lime); }
+  .key-knock { stroke: var(--ink); }
+</style>

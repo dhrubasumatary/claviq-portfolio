@@ -1,0 +1,17 @@
+---
+---
+<div class="mock" aria-hidden="true">
+  <div class="bar"><span class="t">Incoming enquiry</span><span class="tag">Sample data</span></div>
+  <div class="pane">
+    <div class="meta"><span>Website form</span><span>2 min ago</span></div>
+    <p class="in">Interested in a 3 BHK. Can I visit this weekend?</p>
+    <div class="meta reply-meta"><span class="chip lime">Reply sent</span><span>Automatic reply</span></div>
+    <p class="out">Saturday at 11:00 or 15:00?</p>
+  </div>
+</div>
+<style>
+  .pane { padding: clamp(10px, 2.4cqw, 20px); display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; gap: clamp(6px, 1.6cqw, 12px); }
+  .meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 400 9px/12px var(--font-mono); letter-spacing: 0.75px; text-transform: uppercase; }
+  .in { color: var(--paper); font-size: clamp(11px, 2.4cqw, 15px); line-height: 1.4; padding: clamp(6px, 1.3cqw, 12px) clamp(8px, 1.6cqw, 14px); border: 1px solid var(--rule); background: var(--surface); }
+  .out { color: var(--body-on-dark); font-size: clamp(11px, 2.4cqw, 15px); line-height: 1.4; padding: clamp(6px, 1.3cqw, 12px) clamp(8px, 1.6cqw, 14px); border: 1px solid var(--lime); }
+</style>

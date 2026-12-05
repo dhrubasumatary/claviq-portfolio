@@ -1,0 +1,160 @@
+{
+  "widths": {
+    "390": {
+      "sw": 390,
+      "iw": 390,
+      "h1": 1,
+      "hrefHash": 0,
+      "h1lines": 3
+    },
+    "1440": {
+      "sw": 1440,
+      "iw": 1440,
+      "h1": 1,
+      "hrefHash": 0,
+      "h1lines": 2
+    }
+  },
+  "reduced": {
+    "390": {
+      "hidden": 0,
+      "anims": 0,
+      "progress": "none"
+    },
+    "1440": {
+      "hidden": 0,
+      "anims": 0,
+      "progress": "none"
+    }
+  },
+  "keyboard": [
+    {
+      "width": 1440,
+      "seen": [
+        {
+          "tag": "A",
+          "text": "Claviq home",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "sales@claviq.ai",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "01Healthcare↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "02Real Estate↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "03Consumer / D2C↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "04Financial Services↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Talk to Claviq",
+          "outline": "2px solid rgb(17, 19, 15)",
+          "offset": "3px"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "seen": [
+        {
+          "tag": "A",
+          "text": "Claviq home",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "sales@claviq.ai",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "01Healthcare↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "02Real Estate↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "03Consumer / D2C↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "04Financial Services↓",
+          "outline": "2px solid rgb(208, 236, 145)",
+          "offset": "3px"
+        },
+        {
+          "tag": "A",
+          "text": "Talk to Claviq",
+          "outline": "2px solid rgb(17, 19, 15)",
+          "offset": "3px"
+        }
+      ]
+    }
+  ],
+  "hover": [
+    {
+      "card": 1,
+      "before": "rgb(54, 58, 48)",
+      "after": "rgb(54, 58, 48)"
+    },
+    {
+      "card": 2,
+      "before": "rgb(54, 58, 48)",
+      "after": "rgb(54, 58, 48)"
+    },
+    {
+      "card": 3,
+      "before": "rgb(54, 58, 48)",
+      "after": "rgb(54, 58, 48)"
+    },
+    {
+      "card": 4,
+      "before": "rgb(54, 58, 48)",
+      "after": "rgb(54, 58, 48)"
+    }
+  ],
+  "perf": {
+    "390": {
+      "cls": 0,
+      "lcp": 68,
+      "long": []
+    },
+    "1440": {
+      "cls": 0,
+      "lcp": 136,
+      "long": []
+    }
+  }
+}

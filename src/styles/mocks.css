@@ -1,0 +1,21 @@
+/* Shared by the four CSS product mocks. Square, flat, 1px rules. */
+.mock {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: var(--ink); color: var(--paper); overflow: hidden;
+}
+.mock .bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 32px; flex: none; padding: 0 12px; border-bottom: 1px solid var(--rule);
+}
+.mock .t, .mock .tag, .mock .chip {
+  font-family: var(--font-mono); font-size: 10px; line-height: 16px;
+  letter-spacing: 0.75px; text-transform: uppercase; font-weight: 400;
+}
+.mock .t { color: var(--paper); }
+.mock .tag { color: var(--muted); border: 1px solid var(--rule); padding: 0 6px; }
+.mock .chip {
+  display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap;
+}
+.mock .chip.lime { border-color: var(--lime); color: var(--lime); }
+.mock .chip.fill { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.mock .chip.warn { border-color: var(--muted); color: var(--paper); }

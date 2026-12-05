@@ -1,0 +1,77 @@
+---
+import projects from '../data/projects.json';
+import KeyMark from './KeyMark.astro';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="art" aria-hidden="true"><span class="plus p1">+</span><KeyMark /><span class="plus p2">+</span></div>
+  <p class="mono eyebrow">Claviq / Prepared for client review</p>
+  <h1 id="hero-title">
+    <span class="line"><span class="line-in">Working prototypes,</span></span>
+    <span class="line"><span class="line-in accent">built for revenue.</span></span>
+  </h1>
+  <p class="lede">Four prototypes from the Claviq Revenue Engine, which helps companies find customers, win the sale and keep them coming back. Each one opens as a working demo with sample data.</p>
+  <nav class="index" aria-label="Prototypes">
+    <ol>
+      {projects.map((p) => (
+        <li><a href={`#${p.id}`} data-veil><span class="mono n">{p.index}</span><span class="nm">{p.industry}</span><span class="go" aria-hidden="true">↓</span></a></li>
+      ))}
+    </ol>
+  </nav>
+</section>
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(56px, 7vw, 112px) var(--gutter) clamp(40px, 4vw, 64px);
+    background: var(--ink);
+  }
+  .eyebrow { color: var(--muted); margin-bottom: 32px; }
+  h1 {
+    color: var(--paper);
+    font-size: clamp(52px, 7.6vw, 110px);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    font-weight: 400;
+    margin-left: -0.04em;
+  }
+  .line { display: block; overflow-x: visible; overflow-y: clip; padding: 0 1px 0.08em; margin-bottom: -0.08em; }
+  .line-in { display: block; }
+  .accent { color: var(--lime); }
+  .art { display: none; }
+  @media (min-width: 900px) {
+    .art {
+      display: block; position: absolute; pointer-events: none;
+      top: clamp(48px, 5vw, 96px); right: var(--gutter); width: clamp(220px, 25vw, 400px);
+    }
+    .plus { position: absolute; color: var(--rule); font: 300 20px/1 var(--font-sans); }
+    .p1 { left: -12%; top: 2%; }
+    .p2 { right: -4%; bottom: -6%; }
+  }
+  .lede { max-width: 465px; margin-top: clamp(32px, 4vw, 56px); color: var(--body-on-dark); }
+  .index { margin-top: clamp(56px, 7vw, 112px); }
+  .index ol { list-style: none; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--rule); }
+  .index li { border-bottom: 1px solid var(--rule); }
+  .index a {
+    display: flex; align-items: baseline; gap: 16px; padding: 16px 0;
+    color: var(--link); font-size: 16px; line-height: 24px;
+    transition: color 90ms var(--ease);
+  }
+  .n { color: var(--muted); }
+  .go { margin-left: auto; color: var(--muted); display: inline-block; transition: transform 150ms var(--ease), color 90ms var(--ease); }
+  @media (min-width: 600px) {
+    .index ol { grid-template-columns: repeat(2, 1fr); }
+    .index li:nth-child(even) { border-left: 1px solid var(--rule); }
+    .index li:nth-child(even) a { padding-left: 24px; }
+    .index a { padding-right: 24px; }
+  }
+  @media (min-width: 1200px) {
+    .index ol { grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule); }
+    .index li { border-bottom: 0; border-left: 1px solid var(--rule); }
+    .index li:first-child { border-left: 0; }
+    .index a { padding: 20px 24px 22px; }
+    .index li:first-child a { padding-left: 0; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .index a:hover, .index a:hover .go { color: var(--lime); transition-duration: var(--dur-1); }
+    .index a:hover .go { transform: translateY(3px); transition-duration: var(--dur-2); }
+  }
+</style>

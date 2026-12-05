@@ -1,0 +1,33 @@
+---
+const steps = [
+  { n: '/01', t: 'Diagnose.', d: 'Find where revenue is lost.' },
+  { n: '/02', t: 'Build.', d: 'Connect the tools your team already uses.' },
+  { n: '/03', t: 'Prove.', d: 'Agree the starting numbers. Measure the change.' },
+];
+---
+<section class="method" aria-labelledby="method-title">
+  <h2 id="method-title" class="sr-only">How it works</h2>
+  <ol>
+    {steps.map((s) => (
+      <li>
+        <span class="mono idx">{s.n}</span>
+        <p class="t">{s.t}</p>
+        <p class="d">{s.d}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .method { background: var(--ink); padding: var(--section-space) var(--gutter); }
+  ol { list-style: none; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--rule); }
+  li { padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .idx { color: var(--muted); display: block; margin-bottom: 40px; }
+  .t { color: var(--paper); font-size: clamp(36px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 20px; }
+  .d { color: var(--body-on-dark); max-width: 28ch; }
+  @media (min-width: 900px) {
+    ol { grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+    li { padding: 32px 32px 48px; border-bottom: 0; border-left: 1px solid var(--rule); }
+    li:first-child { padding-left: 0; border-left: 0; }
+    .idx { margin-bottom: 96px; }
+  }
+</style>

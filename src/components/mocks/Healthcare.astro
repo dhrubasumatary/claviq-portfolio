@@ -1,0 +1,23 @@
+---
+const rows = [
+  ['Hygiene recall', '6 months', 'Sent', 'lime'],
+  ['Check-up', '12 months', 'Due', ''],
+  ['Whitening review', '3 weeks', 'Booked', 'fill'],
+  ['Hygiene recall', '9 months', 'Overdue', 'warn'],
+];
+---
+<div class="mock" aria-hidden="true">
+  <div class="bar"><span class="t">Recall due</span><span class="tag">Sample data</span></div>
+  <div class="cols"><span>Appointment</span><span>Last visit</span><span>Status</span></div>
+  {rows.map(([a, b, c, v]) => (
+    <div class="row"><span class="a">{a}</span><span class="b">{b}</span><span class={`chip ${v}`}>{c}</span></div>
+  ))}
+</div>
+<style>
+  .row, .cols { display: grid; grid-template-columns: 1.3fr 1fr 80px; align-items: center; gap: 8px; }
+  .cols { padding: 8px clamp(10px, 2.4cqw, 20px); color: var(--muted); font: 400 9px/12px var(--font-mono); letter-spacing: 0.75px; text-transform: uppercase; border-bottom: 1px solid var(--rule); }
+  .row { padding: 0 clamp(10px, 2.4cqw, 20px); flex: 1; border-bottom: 1px solid var(--rule); font-size: clamp(11px, 2.4cqw, 15px); color: var(--paper); }
+  .row:last-child { border-bottom: 0; }
+  .b { color: var(--muted); }
+  .chip { justify-self: start; }
+</style>

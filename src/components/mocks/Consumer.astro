@@ -1,0 +1,17 @@
+---
+---
+<div class="mock" aria-hidden="true">
+  <div class="bar"><span class="t">Reorder thread</span><span class="tag">Sample data</span></div>
+  <div class="thread">
+    <p class="bub in">Your coffee beans should be running low. Reorder the same 500g bag?</p>
+    <p class="bub out">Yes please, same as last time.</p>
+    <p class="stamp">Reorder confirmed</p>
+  </div>
+</div>
+<style>
+  .thread { flex: 1; padding: clamp(10px, 2.4cqw, 20px); display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .bub { font-size: clamp(11px, 2.4cqw, 15px); line-height: 1.4; padding: clamp(6px, 1.3cqw, 12px) clamp(8px, 1.6cqw, 14px); max-width: 78%; }
+  .in { align-self: flex-start; background: var(--surface); border: 1px solid var(--rule); color: var(--paper); }
+  .out { align-self: flex-end; background: var(--lime); color: var(--ink); border: 1px solid var(--lime); }
+  .stamp { align-self: center; color: var(--muted); font: 400 9px/12px var(--font-mono); letter-spacing: 0.75px; text-transform: uppercase; margin-top: 4px; }
+</style>
