@@ -1,42 +1,80 @@
-// Bayer 4x4 thresholds. A cell is on when its value is below density * 16.
+// Bayer 4x4 thresholds. A cell is on when its value is below the density (out of 16).
 const B4 = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
   [3, 11, 1, 9],
   [15, 7, 13, 5],
 ];
-const CELL = 6; // matches DITHER_CELL, the one grain used across the site
+const CELL = 8; // viewBox units; renders close to the site's 6 px grain at hero size
 
 function Bayer({ id, on }: { id: string; on: number }) {
   return (
     <pattern id={id} width={CELL * 4} height={CELL * 4} patternUnits="userSpaceOnUse">
       {B4.flatMap((row, y) =>
         row.map((v, x) =>
-          v < on ? <rect key={`${x}${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="var(--lime)" /> : null,
+          v < on ? <rect key={`${x}${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="var(--lime)" shapeRendering="crispEdges" /> : null,
         ),
       )}
     </pattern>
   );
 }
 
-const KEY = "M80 240V80h160M80 160h80v80M160 80v80h80";
+// Key drawn in local coordinates (bow left, bit right), then rotated 35 degrees about the viewBox centre.
+const ANGLE = (35 * Math.PI) / 180;
+const rot = (x: number, y: number) =>
+  [300 + x * Math.cos(ANGLE) - y * Math.sin(ANGLE), 300 + x * Math.sin(ANGLE) + y * Math.cos(ANGLE)] as const;
+const poly = (pts: ReadonlyArray<readonly [number, number]>) =>
+  "M" + pts.map(([x, y]) => rot(x, y).map((n) => n.toFixed(1)).join(" ")).join("L") + "z";
+const rect = (x1: number, y1: number, x2: number, y2: number) =>
+  poly([[x1, y1], [x2, y1], [x2, y2], [x1, y2]]);
+const ring = (cx: number, cy: number, r: number) => {
+  const [x, y] = rot(cx, cy);
+  return `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+};
 
-/** The key mark drawn large. Decorative. Stroke draws once, then the dither grain fades in. */
+const KEY = [
+  ring(-190, 0, 108),
+  ring(-190, 0, 46),
+  rect(-90, -32, 250, 32),
+  rect(128, 32, 170, 112),
+  rect(190, 32, 232, 82),
+].join("");
+
+// Diagonal light bands, perpendicular to (1,1). t is the x+y threshold.
+const band = (a: number, b: number) => `M${a} 0L${b} 0L${b - 900} 900L${a - 900} 900z`;
+const LEVELS = [14, 12, 10, 8, 6, 4, 3]; // Bayer densities, light to shadow
+const BANDS = [
+  { id: "k-b0", d: band(-2000, 360), fill: "var(--lime)", on: 16 },
+  ...LEVELS.map((on, i) => ({
+    id: `k-b${i + 1}`,
+    d: band(360 + i * 62, i === LEVELS.length - 1 ? 2400 : 360 + (i + 1) * 62),
+    fill: `url(#bayer-${on})`,
+    on,
+  })),
+];
+
+/** The key drawn large in light-to-shadow Bayer bands. Decorative. */
 export function HeroMark() {
   return (
     <div className="hero-mark" aria-hidden="true">
-      <p className="mono hero-mark-label">Key / 01</p>
-      <div className="hero-mark-frame">
-        <svg viewBox="0 0 320 320" role="presentation" focusable="false">
+      <div className="hero-mark-float">
+        <svg viewBox="0 0 600 600" role="presentation" focusable="false">
           <defs>
-            <Bayer id="bayer-halo" on={4} />
-            <Bayer id="bayer-fill" on={2} />
+            {LEVELS.map((on) => (
+              <Bayer key={on} id={`bayer-${on}`} on={on} />
+            ))}
+            <path id="key-shape" d={KEY} fillRule="evenodd" />
+            {BANDS.map((b) => (
+              <clipPath key={b.id} id={b.id}>
+                <path d={b.d} />
+              </clipPath>
+            ))}
           </defs>
-          <g className="mark-grain">
-            <rect x="80" y="80" width="160" height="160" fill="url(#bayer-fill)" />
-            <path d={KEY} stroke="url(#bayer-halo)" strokeWidth="50" fill="none" />
-          </g>
-          <path className="mark-stroke" d={KEY} pathLength={1} stroke="var(--lime)" strokeWidth="30" fill="none" />
+          {BANDS.map((b, i) => (
+            <g key={b.id} className="key-band" style={{ ["--b" as string]: i }} clipPath={`url(#${b.id})`}>
+              <use href="#key-shape" fill={b.fill} />
+            </g>
+          ))}
         </svg>
       </div>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
 import { TransitionLink } from "./TransitionLink";
 
 const ITEMS = [
@@ -15,30 +14,35 @@ const ITEMS = [
 export function HeaderIndex() {
   const nav = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const links = nav.current?.querySelectorAll<HTMLAnchorElement>("a");
-      if (!links?.length || !document.getElementById("intro")) return;
-      const setCurrent = (id: string) =>
-        links.forEach((a) => {
-          if (a.dataset.id === id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      ITEMS.forEach(({ id }) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 55%",
-          endTrigger: id === "contact" ? "footer" : el,
-          end: id === "contact" ? "bottom bottom" : "bottom 55%",
-          onToggle: (self) => self.isActive && setCurrent(id),
-        });
+  useEffect(() => {
+    const links = nav.current?.querySelectorAll<HTMLAnchorElement>("a");
+    if (!links?.length || !document.getElementById("intro")) return;
+    const setCurrent = (id: string) =>
+      links.forEach((a) => {
+        if (a.dataset.id === id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
-      setCurrent("intro");
-    },
-    { scope: nav },
-  );
+    const els = ITEMS.map(({ id }) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.55;
+      let current: string = ITEMS[0].id;
+      for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
+      setCurrent(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <nav ref={nav} className="header-index" aria-label="Page sections">

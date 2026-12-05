@@ -1,4 +1,4 @@
-import { gsap } from "./gsap";
+import type { gsap as GsapType } from "gsap";
 import { COVER_COLORS, MOBILE_MAX, TRANSITION, type CoverName } from "./motion";
 import { scrollToY } from "./scroll";
 import type { Dither } from "./dither";
@@ -17,6 +17,9 @@ interface Deps {
   push: (href: string) => void;
 }
 
+let gsap: typeof GsapType;
+type Tween = ReturnType<typeof GsapType.to>;
+
 type Phase = "idle" | "cover" | "wait" | "reveal";
 
 /**
@@ -28,7 +31,7 @@ export class TransitionEngine {
   private dither: Dither | null = null;
   private loading: Promise<void> | null = null;
   private state = { v: 0 };
-  private tween: gsap.core.Tween | null = null;
+  private tween: Tween | null = null;
   private phase: Phase = "idle";
   private req: GoRequest | null = null;
   private color = COVER_COLORS.ink;
@@ -56,8 +59,9 @@ export class TransitionEngine {
   /** Load the dither module ahead of the first click. */
   warm(): Promise<void> {
     if (this.dither) return Promise.resolve();
-    this.loading ??= import("./dither")
-      .then((m) => {
+    this.loading ??= Promise.all([import("./dither"), import("gsap")])
+      .then(([m, g]) => {
+        gsap = g.gsap;
         this.dither = m.createDither(this.canvas);
       })
       .catch(() => {

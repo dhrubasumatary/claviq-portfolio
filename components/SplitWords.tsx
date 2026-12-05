@@ -2,13 +2,13 @@
  * Splits text into per-word mask spans. Lines are separated by "\n".
  * The accessible name sits on the parent; the spans are hidden from assistive tech.
  */
-export function SplitWords({ text, start = 0 }: { text: string; start?: number }) {
+export function SplitWords({ text, start = 0, accentLine }: { text: string; start?: number; accentLine?: number }) {
   let i = start;
   return (
     <>
       <span className="sr-only">{text.replace(/\n/g, " ")}</span>
       {text.split("\n").map((line, l) => (
-        <span className="line" key={l} aria-hidden="true">
+        <span className={l === accentLine ? "line is-accent" : "line"} key={l} aria-hidden="true">
           {line.split(" ").map((word, w) => (
             <span key={w}>
               {w > 0 ? " " : null}
