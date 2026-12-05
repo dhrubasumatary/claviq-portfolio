@@ -21,6 +21,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm run start
 npm run verify     # lint + typecheck + antislop copy/style checks
+# Browser checks need Playwright (not a dependency): VERIFY_PW=/path/to/playwright/index.mjs npm run verify:browser
 ```
 
 ## Fill in a card

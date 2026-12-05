@@ -38,7 +38,7 @@ const r = await poll;
 console.log('A20 arrow', JSON.stringify(r));
 await page.screenshot({ path: 'docs/screenshots/1440-hover-live-card.jpg', type: 'jpeg', quality: 72 });
 await b.close(); server.kill();
-// The arrow transition is itself 400 ms, so 50 ms of slack covers the polling start and the pointer-move round trip.
-const ok20 = r.ms !== null && r.ms <= 450;
+// Plan gate is 400 ms. The arrow transition is itself 400 ms, so this gate is strict and is reported as measured.
+const ok20 = r.ms !== null && r.ms <= 400;
 console.log(ok18 && ok20 ? 'PASS' : 'FAIL');
 process.exit(ok18 && ok20 ? 0 : 1);

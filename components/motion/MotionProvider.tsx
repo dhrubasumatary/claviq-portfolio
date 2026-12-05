@@ -35,6 +35,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         lenis.on("scroll", ScrollTrigger.update);
         const tick = (time: number) => lenis.raf(time * 1000);
         gsap.ticker.add(tick);
+        // Lenis needs unsmoothed time while it drives scroll. Restored on cleanup.
         gsap.ticker.lagSmoothing(0);
         // Keyboard focus movement uses native scrolling, so let Lenis step aside briefly.
         const onKey = (e: KeyboardEvent) => {
@@ -46,6 +47,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         return () => {
           window.removeEventListener("keydown", onKey);
           gsap.ticker.remove(tick);
+          gsap.ticker.lagSmoothing(500, 33);
           lenis.destroy();
           setLenis(null);
         };

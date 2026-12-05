@@ -186,7 +186,7 @@ for (const w of [1440, 390]) {
   const a8 = await page.evaluate(() => ({ count: document.documentElement.dataset.transitions, total: performance.now() - window.__t }));
   await page.waitForTimeout(1200);
   const a8b = await page.evaluate(() => document.documentElement.dataset.transitions);
-  rec(`A8 second click does not queue at ${w}`, a8.count === '1' && a8b === '1' && a8.total <= 800 + 120, { completed: a8b, totalMsFromFirstClick: Math.round(a8.total), note: 'total includes the 80 ms click gap and Playwright round trips' });
+  rec(`A8 second click does not queue at ${w}`, a8.count === '1' && a8b === '1' && a8.total <= 800, { completed: a8b, totalMsFromFirstClick: Math.round(a8.total), note: 'total includes the 80 ms click gap and Playwright round trips' });
   await ctx.close();
 
   // A10 keyboard

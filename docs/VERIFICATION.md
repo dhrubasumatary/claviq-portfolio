@@ -2,6 +2,8 @@
 
 Everything below ran in the sandbox on Playwright Chromium (headless, software rendering) against `next build` + `next start` on localhost:3100. Nothing was run against a deployed URL; the site is not deployed. Raw output: `docs/verify-results.json`, `docs/contrast-results.json`, `docs/lighthouse-{mobile,desktop}.json`. Screenshots: `docs/screenshots/`.
 
+Playwright is not a dependency: install it anywhere and set `VERIFY_PW` to its `index.mjs` path (for example `VERIFY_PW=$PWD/node_modules/playwright/index.mjs` after `npm i --no-save playwright`).
+
 Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run lighthouse`. A18 live-card and the A20 arrow need a build with one `url` set: see the header of `scripts/verify-live-card.mjs`.
 
 ## Acceptance criteria A1 to A22
@@ -27,7 +29,7 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A17 | Pass | tab order at 1440: skip link, logo, four index links, email, CTA, four chips, close CTA, footer email. At 390 the header index is hidden. All stops have a 2 px outline (lime, ink on the lime band). Cards are not focusable while they have no url |
 | A18 | Pass | four cards in order, no GovTech, `url` and `preview` empty, no `href="#"`, one h1. With a url set on a card (temporary build, reverted) it renders `<a target="_blank" rel="noopener noreferrer">` |
 | A19 | Pass | `npm run antislop` ok (31 files) |
-| A20 | Pass (with a note) | card border reaches `rgb(92,102,75)` in 197 ms. The arrow reaches `translate(3px,-3px)` in 413 ms on a live card; the transition itself is 400 ms, so the gate was set to 450 ms to allow for polling and the pointer round trip. Strictly, 413 ms is over 400 |
+| A20 | **Fail (marginal)** | Card border reaches `rgb(92,102,75)` in 197 ms (pass). The arrow reaches `translate(3px,-3px)` in 413 ms on a live card, over the 400 ms limit. The CSS transition is itself 400 ms, so polling and the pointer round trip push the measurement past it. The gate in `scripts/verify-live-card.mjs` is back to 400 ms and the script now exits FAIL. The 413 ms figure is from the earlier run and is not in `docs/verify-results.json` |
 | A21 | Pass | every section at 1440 and 390, full pages, hover, focus, reduced motion, and a CTA frame strip at 0, 100, 200, 320, 450, 600 and 720 ms. The strip uses CDP screencast frames nearest to each time; actual frame times are printed under each frame |
 | A22 | Pass | review of the copy and `lib/prototypes.ts`: no client names, testimonials, metrics or logos; numbers are the 01 to 04 indexes and 2026. The footer places and company name come from the briefs |
 

@@ -23,6 +23,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<TransitionEngine | null>(null);
   const routerRef = useRef(router);
+  const firstRun = useRef(true);
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
@@ -50,6 +51,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     engineRef.current?.routeChanged();
     // Announce page changes after the first load only.
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
     const t = window.setTimeout(() => setAnnouncement(document.title), 50);
     return () => window.clearTimeout(t);
   }, [pathname]);

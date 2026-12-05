@@ -38,7 +38,12 @@ export class TransitionEngine {
   private skipped = false;
   private completed = 0;
   private readonly root = document.documentElement;
+  private instantNav = false;
   private readonly onSkip = () => this.skip();
+  private readonly onKeySkip = (e: KeyboardEvent) => {
+    if (e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Meta" || e.key === "Tab") return;
+    this.skip();
+  };
   private readonly onResize = () => this.dither?.resize();
 
   constructor(
@@ -73,7 +78,9 @@ export class TransitionEngine {
 
   /** Called once the new route has rendered. */
   routeChanged() {
-    if (this.phase === "wait") this.finishSwap();
+    if (this.phase !== "wait") return;
+    if (this.instantNav) this.finishInstant();
+    else this.finishSwap();
   }
 
   destroy() {
@@ -207,6 +214,7 @@ export class TransitionEngine {
     this.canvas.style.display = "none";
     delete this.root.dataset.transition;
     this.phase = "idle";
+    this.instantNav = false;
     this.req = null;
     this.state.v = 0;
     if (count) {
@@ -219,7 +227,8 @@ export class TransitionEngine {
     const fn = on ? "addEventListener" : "removeEventListener";
     window[fn]("wheel", this.onSkip, { passive: true });
     window[fn]("touchmove", this.onSkip, { passive: true });
-    window[fn]("keydown", this.onSkip);
+    if (on) window.addEventListener("keydown", this.onKeySkip);
+    else window.removeEventListener("keydown", this.onKeySkip);
   }
 
   /** Reduced motion, keyboard activation, or no canvas: jump now, fade the heading in. */
@@ -228,14 +237,22 @@ export class TransitionEngine {
       this.req = req;
       this.phase = "wait";
       this.deps.push(req.href);
-      this.watchdog = setTimeout(() => {
-        this.phase = "idle";
-        this.jump(req, true);
-        this.req = null;
-      }, TRANSITION.watchdog);
+      this.instantNav = true;
+      this.watchdog = setTimeout(() => this.finishInstant(), TRANSITION.watchdog);
       return;
     }
     this.jump(req, true);
+  }
+
+  /** Completes a cross-route instant jump: heading fade, no canvas, no transition count. */
+  private finishInstant() {
+    const req = this.req;
+    if (this.watchdog) clearTimeout(this.watchdog);
+    this.watchdog = null;
+    this.instantNav = false;
+    this.phase = "idle";
+    this.req = null;
+    if (req) this.jump(req, true);
   }
 
   /** The swap itself: scroll, history, focus. */
