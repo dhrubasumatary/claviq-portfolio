@@ -1,0 +1,1095 @@
+{
+ "linear": {
+  "url": "https://linear.app",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    232
+   ],
+   [
+    "0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    65
+   ],
+   [
+    "0.1s ease",
+    43
+   ],
+   [
+    "0.4s ease-out",
+    24
+   ],
+   [
+    "0.15s ease",
+    7
+   ]
+  ],
+  "fonts": [
+   "\"Inter Variable\"",
+   "\"Berkeley Mono\""
+  ],
+  "title": "Linear – The system for product development",
+  "h1": "The product development\nsystem for teams and agents\nThe product development system for teams and age",
+  "h1style": {
+   "size": "64px",
+   "weight": "510",
+   "ls": "-1.408px",
+   "lh": "64px"
+  },
+  "h": 9990,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "vercel": {
+  "url": "https://vercel.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 1,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.1s cubic-bezier(0.4, 0, 0.2, 1)",
+    80
+   ],
+   [
+    "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    49
+   ],
+   [
+    "0.2s cubic-bezier(0, 0, 0.2, 1)",
+    10
+   ],
+   [
+    "0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    5
+   ],
+   [
+    "0.5s cubic-bezier(0, 0, 0.2, 1)",
+    4
+   ]
+  ],
+  "fonts": [
+   "GeistSans"
+  ],
+  "title": "Agentic Infrastructure - Vercel",
+  "h1": "Agentic Infrastructure",
+  "h1style": {
+   "size": "64px",
+   "weight": "400",
+   "ls": "-3.84px",
+   "lh": "64px"
+  },
+  "h": 5389,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "stripe": {
+  "url": "https://stripe.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 2,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.3s cubic-bezier(0.25, 1, 0.5, 1)",
+    267
+   ],
+   [
+    "0.8s cubic-bezier(0.165, 0.84, 0.44, 1)",
+    52
+   ],
+   [
+    "0.15s linear",
+    36
+   ],
+   [
+    "0.4s cubic-bezier(0.3, 0, 0.2, 1)",
+    16
+   ],
+   [
+    "0.12s ease",
+    16
+   ]
+  ],
+  "fonts": [
+   "sohne-var"
+  ],
+  "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+  "h1": "Financial infrastructure to grow your revenue. Accept payments, handle business banking,1 and implem",
+  "h1style": {
+   "size": "48px",
+   "weight": "300",
+   "ls": "-0.96px",
+   "lh": "55.2px"
+  },
+  "h": 15043,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "basement": {
+  "url": "https://basement.studio",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 2,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    49
+   ],
+   [
+    "0.06s linear",
+    40
+   ],
+   [
+    "0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+    5
+   ],
+   [
+    "0.1s cubic-bezier(0.4, 0, 0.2, 1)",
+    4
+   ],
+   [
+    "0s ease",
+    1
+   ]
+  ],
+  "fonts": [
+   "Geist"
+  ],
+  "title": "basement.studio | We make cool shit that performs.",
+  "h1": "A digital studio & branding powerhouse making cool shit that performs",
+  "h1style": {
+   "size": "87px",
+   "weight": "600",
+   "ls": "-3.48px",
+   "lh": "78px"
+  },
+  "h": 6714,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "locomotive": {
+  "url": "https://locomotive.ca",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": true,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 2,
+   "video": 1,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.2s cubic-bezier(0.23, 1, 0.32, 1)",
+    5
+   ],
+   [
+    "0.3s cubic-bezier(0.215, 0.61, 0.355, 1)",
+    1
+   ],
+   [
+    "0.2s cubic-bezier(0.215, 0.61, 0.355, 1)",
+    1
+   ],
+   [
+    "0.25s cubic-bezier(0.215, 0.61, 0.355, 1)",
+    1
+   ]
+  ],
+  "fonts": [
+   "HelveticaNowDisplay",
+   "LocomotiveNew"
+  ],
+  "title": "Locomotive | Montreal web agency",
+  "h1": "🔶 Locomotive®\nDigital-first Design Agency🍺🔞",
+  "h1style": {
+   "size": "70px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "77px"
+  },
+  "h": 6629,
+  "libs": [
+   "vendors.js?v=1795546363267",
+   "app.js?v=1795546363267",
+   "matomo.js",
+   "main.js?ray=a6564a61a863c8b8",
+   "main.js?ray=a6564a61a863c8b8",
+   "a7e4a44b-4136-49f6-bfba-1e363917037d"
+  ],
+  "scrolledY": 2100
+ },
+ "resn": {
+  "url": "https://resn.co.nz",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": true,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 2,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [],
+  "fonts": [
+   "Fort-Medium"
+  ],
+  "title": "Resn - Creative Digital Agency | Ideation, Design, and Development",
+  "h1style": null,
+  "h": 900,
+  "libs": [],
+  "scrolledY": 0
+ },
+ "activetheory": {
+  "url": "https://activetheory.net",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [],
+  "fonts": [
+   "nbarchitekt"
+  ],
+  "title": "Not Supported",
+  "h1": "Your browser is not supported",
+  "h1style": {
+   "size": "18px",
+   "weight": "700",
+   "ls": "normal",
+   "lh": "normal"
+  },
+  "h": 900,
+  "libs": [],
+  "scrolledY": 0
+ },
+ "lusion": {
+  "url": "https://lusion.co",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 3,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.4s ease",
+    17
+   ],
+   [
+    "0.3s cubic-bezier(0.4, 0, 0.1, 1)",
+    8
+   ],
+   [
+    "0.4s cubic-bezier(0.35, 0, 0, 1)",
+    8
+   ],
+   [
+    "0.3s ease",
+    7
+   ],
+   [
+    "0.5s ease",
+    6
+   ]
+  ],
+  "fonts": [
+   "Aeonik"
+  ],
+  "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+  "h1": "We create 3D visual storytelling\nand interactive web experiences\nthat help brands stand out",
+  "h1style": {
+   "size": "36px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "39.6px"
+  },
+  "h": 900,
+  "libs": [],
+  "scrolledY": 0
+ },
+ "darkroom": {
+  "url": "https://darkroom.engineering",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 7,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.15s cubic-bezier(0.23, 1, 0.32, 1)",
+    72
+   ]
+  ],
+  "fonts": [
+   "\"Replica Mono\"",
+   "\"AS Therma\"",
+   "\"Times New Roman\""
+  ],
+  "title": "where things get developed - darkroom.engineering",
+  "h1": "WHERE\nTHINGS\nGET\nDEVELOPED",
+  "h1style": {
+   "size": "200px",
+   "weight": "700",
+   "ls": "-10px",
+   "lh": "160px"
+  },
+  "h": 8863,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "rauno": {
+  "url": "https://rauno.me",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.15s ease-in-out",
+    20
+   ],
+   [
+    "0.2s ease-in-out",
+    4
+   ]
+  ],
+  "fonts": [
+   "X"
+  ],
+  "title": "Rauno Freiberg",
+  "h1": "Rauno Freiberg\nis an Estonian\ninteraction\ndesigner\nworking with Vercel\nand Devouring Details",
+  "h1style": {
+   "size": "32px",
+   "weight": "500",
+   "ls": "normal",
+   "lh": "normal"
+  },
+  "h": 6108,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "emil": {
+  "url": "https://emilkowal.ski",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [],
+  "fonts": [
+   "Sans"
+  ],
+  "title": "Emil Kowalski",
+  "h1style": null,
+  "h": 1849,
+  "libs": [],
+  "scrolledY": 949
+ },
+ "paco": {
+  "url": "https://paco.me",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.24s ease",
+    13
+   ]
+  ],
+  "fonts": [
+   "Inter",
+   "Sohne"
+  ],
+  "title": "Paco Coursey",
+  "h1": "Paco Coursey",
+  "h1style": {
+   "size": "16px",
+   "weight": "500",
+   "ls": "normal",
+   "lh": "28px"
+  },
+  "h": 1424,
+  "libs": [],
+  "scrolledY": 524
+ },
+ "gsap": {
+  "url": "https://gsap.com/showcase/",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 6,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.2s cubic-bezier(0.08, 0.52, 0.52, 1)",
+    234
+   ],
+   [
+    "0.3s cubic-bezier(0.645, 0.045, 0.355, 1)",
+    52
+   ],
+   [
+    "0.05s cubic-bezier(0.645, 0.045, 0.355, 1)",
+    17
+   ],
+   [
+    "0.3s cubic-bezier(0.86, 0, 0.07, 1)",
+    10
+   ],
+   [
+    "0.7s cubic-bezier(0.23, 1, 0.32, 1)",
+    7
+   ]
+  ],
+  "fonts": [
+   "Mori"
+  ],
+  "title": "GSAP Showcase",
+  "h1style": null,
+  "h": 9713,
+  "libs": [
+   "runtime~main.1c44b1a6.js",
+   "main.18cbe30d.js",
+   "71485.06b198cc.js",
+   "5fc994c2.8a085ce3.js",
+   "a7456010.bd759205.js"
+  ],
+  "scrolledY": 2100
+ },
+ "awwwards": {
+  "url": "https://www.awwwards.com/websites/sites_of_the_day/",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 1,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.3s ease",
+    572
+   ],
+   [
+    "0.3s ease-in-out",
+    66
+   ],
+   [
+    "0.6s ease",
+    39
+   ],
+   [
+    "0.6s cubic-bezier(0, 1, 0.5, 1)",
+    1
+   ],
+   [
+    "0.4s ease",
+    1
+   ]
+  ],
+  "fonts": [
+   "\"Inter Tight\""
+  ],
+  "title": "Sites Of The Day - Awwwards",
+  "h1": "Sites Of The Day",
+  "h1style": {
+   "size": "14px",
+   "weight": "600",
+   "ls": "normal",
+   "lh": "18.2px"
+  },
+  "h": 5323,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "godly": {
+  "url": "https://godly.website",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 20,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.12s cubic-bezier(0.2, 0, 0, 1)",
+    71
+   ],
+   [
+    "0.18s cubic-bezier(0.2, 0, 0, 1)",
+    61
+   ],
+   [
+    "0.5s cubic-bezier(0.2, 0, 0, 1)",
+    1
+   ]
+  ],
+  "fonts": [
+   "Inter"
+  ],
+  "title": "Recent — Design Inspiration",
+  "h1": "Design",
+  "h1style": {
+   "size": "16px",
+   "weight": "500",
+   "ls": "normal",
+   "lh": "22.4px"
+  },
+  "h": 1871,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "ramp": {
+  "url": "https://ramp.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 9,
+   "video": 3,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    43
+   ],
+   [
+    "0.24s cubic-bezier(0.45, 0.05, 0.55, 0.95)",
+    9
+   ],
+   [
+    "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    7
+   ],
+   [
+    "0.25s cubic-bezier(0.6, 0, 0.2, 0.5)",
+    4
+   ],
+   [
+    "0.3s cubic-bezier(0, 0, 0.2, 1)",
+    4
+   ]
+  ],
+  "fonts": [
+   "Lausanne"
+  ],
+  "title": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp",
+  "h1": "Time is money. Save both.",
+  "h1style": {
+   "size": "64px",
+   "weight": "400",
+   "ls": "-0.01px",
+   "lh": "64px"
+  },
+  "h": 13801,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "resend": {
+  "url": "https://resend.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 1,
+   "video": 5,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+    67
+   ],
+   [
+    "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    64
+   ],
+   [
+    "0.2s cubic-bezier(0.4, 0, 1, 1)",
+    6
+   ],
+   [
+    "0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+    3
+   ],
+   [
+    "0.5s cubic-bezier(0.36, 0.66, 0.6, 1)",
+    2
+   ]
+  ],
+  "fonts": [
+   "\"Inter Website\"",
+   "domaine",
+   "aBCFavorit",
+   "\"Commit Mono Website\""
+  ],
+  "title": "Resend · Email for developers",
+  "h1": "Email for\ndevelopers",
+  "h1style": {
+   "size": "96px",
+   "weight": "400",
+   "ls": "-0.96px",
+   "lh": "96px"
+  },
+  "h": 13384,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "raycast": {
+  "url": "https://www.raycast.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 1,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.3s ease",
+    177
+   ],
+   [
+    "0.4s cubic-bezier(0.23, 1, 0.32, 1)",
+    159
+   ],
+   [
+    "0.2s ease",
+    60
+   ],
+   [
+    "0.2s ease-in-out",
+    12
+   ],
+   [
+    "0.3s ease-out",
+    12
+   ]
+  ],
+  "fonts": [
+   "Inter",
+   "GeistMono"
+  ],
+  "title": "Raycast - Your shortcut to everything",
+  "h1": "Your shortcut to everything.",
+  "h1style": {
+   "size": "64px",
+   "weight": "600",
+   "ls": "-1.28px",
+   "lh": "64px"
+  },
+  "h": 16075,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "cursor": {
+  "url": "https://cursor.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 2,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.14s cubic-bezier(0.25, 1, 0.5, 1)",
+    15
+   ],
+   [
+    "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    10
+   ],
+   [
+    "0.25s ease-out",
+    4
+   ],
+   [
+    "0.2s ease-in",
+    3
+   ],
+   [
+    "0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+    1
+   ]
+  ],
+  "fonts": [
+   "CursorGothic"
+  ],
+  "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+  "h1": "Grok Build",
+  "h1style": {
+   "size": "36px",
+   "weight": "400",
+   "ls": "0.08px",
+   "lh": "54px"
+  },
+  "h": 9047,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "anthropic": {
+  "url": "https://www.anthropic.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 1,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.15s ease-out",
+    15
+   ],
+   [
+    "0.2s ease",
+    14
+   ],
+   [
+    "0.25s ease",
+    14
+   ],
+   [
+    "0.2s ease-in-out",
+    11
+   ],
+   [
+    "0.1s ease-out",
+    11
+   ]
+  ],
+  "fonts": [
+   "anthropicSans",
+   "anthropicSerif"
+  ],
+  "title": "Home \\ Anthropic",
+  "h1": "AI research and products that put safety at the frontier. AI will have a vast impact on the world. A",
+  "h1style": {
+   "size": "40.7843px",
+   "weight": "400",
+   "ls": "-0.407843px",
+   "lh": "50.9804px"
+  },
+  "h": 3230,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "framer": {
+  "url": "https://www.framer.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 1,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.3s ease",
+    6
+   ],
+   [
+    "0.3s ease-in-out",
+    1
+   ]
+  ],
+  "fonts": [
+   "sans-serif",
+   "\"Inter Variable\"",
+   "\"GT Walsheim Medium\"",
+   "\"Stageshow Inter\""
+  ],
+  "title": "Framer: Free website builder and AI design agent",
+  "h1": "Framer is the pro website builder with a world-class design agent",
+  "h1style": {
+   "size": "54px",
+   "weight": "500",
+   "ls": "-2.16px",
+   "lh": "54px"
+  },
+  "h": 12411,
+  "libs": [
+   "script?v=2",
+   "rolldown-runtime.Bi-D_2cA.mjs",
+   "react.CRh4czJk.mjs",
+   "framer.DFQeQ0Hp.mjs",
+   "motion.DhvVQns-.mjs",
+   "toplevel-deps.DA8CTYQ0.mjs",
+   "jkjKfYnyCn7NKqytmqBhEg7_syvRUX2mdfP95hCRa-8.BG7cJCAa.mjs",
+   "D3zb3AjRu.qW3THI6f.mjs"
+  ],
+  "scrolledY": 2100
+ },
+ "clerk": {
+  "url": "https://clerk.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 1,
+   "video": 0,
+   "webgl": true
+  },
+  "top": [
+   [
+    "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+    102
+   ],
+   [
+    "0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+    70
+   ],
+   [
+    "0.3s cubic-bezier(0.4, 0.36, 0, 1)",
+    26
+   ],
+   [
+    "0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    18
+   ],
+   [
+    "0.2s cubic-bezier(0, 0, 0.2, 1)",
+    17
+   ]
+  ],
+  "fonts": [
+   "geistNumbers",
+   "ui-sans-serif"
+  ],
+  "title": "Clerk | Authentication and User Management",
+  "h1": "Everything you need for authentication",
+  "h1style": {
+   "size": "56px",
+   "weight": "700",
+   "ls": "-1.96px",
+   "lh": "64px"
+  },
+  "h": 7720,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "family": {
+  "url": "https://family.co",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": false,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": true,
+   "canvas": 0,
+   "video": 9,
+   "webgl": false
+  },
+  "top": [
+   [
+    "0.2s ease-out",
+    120
+   ],
+   [
+    "1s cubic-bezier(0.19, 1, 0.22, 1)",
+    56
+   ],
+   [
+    "0.1s ease-in-out",
+    44
+   ],
+   [
+    "0.1s ease",
+    42
+   ],
+   [
+    "0.22s cubic-bezier(0.19, 1, 0.22, 1)",
+    42
+   ]
+  ],
+  "fonts": [
+   "Inter",
+   "Family"
+  ],
+  "title": "Family",
+  "h1": "Your favorite\ncrypto wallet.",
+  "h1style": {
+   "size": "68px",
+   "weight": "500",
+   "ls": "-1.36px",
+   "lh": "74.8px"
+  },
+  "h": 11367,
+  "libs": [],
+  "scrolledY": 2100
+ },
+ "studiofreight": {
+  "url": "https://studiofreight.com",
+  "g": {
+   "gsap": false,
+   "ScrollTrigger": false,
+   "lenis": true,
+   "three": false,
+   "barba": false,
+   "locomotive": false,
+   "next": false,
+   "canvas": 0,
+   "video": 0,
+   "webgl": false
+  },
+  "top": [],
+  "fonts": [
+   "publico-text-mono-roman",
+   "\"Times New Roman\"",
+   "jjannon-regular"
+  ],
+  "title": "Studio Freight",
+  "h1": "Moving Missions Forward",
+  "h1style": {
+   "size": "42px",
+   "weight": "400",
+   "ls": "normal",
+   "lh": "48.72px"
+  },
+  "h": 900,
+  "libs": [],
+  "scrolledY": 0
+ }
+}
