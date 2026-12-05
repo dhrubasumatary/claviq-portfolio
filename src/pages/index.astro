@@ -6,8 +6,10 @@ import Showcase from '../components/Showcase.astro';
 import Method from '../components/Method.astro';
 import CloseBand from '../components/CloseBand.astro';
 import Footer from '../components/Footer.astro';
+import Dither from '../components/Dither.astro';
 ---
 <Base title="Claviq: working prototypes, built for revenue" description="Four working prototypes from the Claviq Revenue Engine, prepared for client review. Each opens as a demo with sample data.">
+  <Dither id="dither-load" kind="load" cell={8} />
   <Header />
   <main>
     <Hero />

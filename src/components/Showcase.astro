@@ -9,7 +9,7 @@ import projects from '../data/projects.json';
   </div>
   <div class="rule" aria-hidden="true"></div>
   <ul class="grid">
-    {projects.map((p) => <li><ProjectCard {...p} /></li>)}
+    {projects.map((p) => <li id={p.id} tabindex="-1"><ProjectCard {...p} /></li>)}
   </ul>
 </section>
 <style>
@@ -23,7 +23,7 @@ import projects from '../data/projects.json';
     padding: clamp(32px, 4vw, 56px) var(--gutter) 0;
     border-bottom: 0;
   }
-  .grid > li { display: flex; }
+  .grid > li { display: flex; scroll-margin-top: 24px; }
   .grid > li > :global(*) { flex: 1; }
   @media (min-width: 900px) {
     .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }

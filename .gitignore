@@ -4,3 +4,4 @@ dist
 .DS_Store
 .astro-cfg
 .scratch-*.png
+.scratch/

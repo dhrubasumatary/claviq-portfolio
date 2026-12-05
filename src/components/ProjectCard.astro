@@ -3,6 +3,7 @@ import Healthcare from './mocks/Healthcare.astro';
 import RealEstate from './mocks/RealEstate.astro';
 import Consumer from './mocks/Consumer.astro';
 import Financial from './mocks/Financial.astro';
+import Dither from './Dither.astro';
 
 interface Props {
   id: string; index: string; industry: string; name: string;
@@ -24,6 +25,7 @@ const attrs = live
     {preview
       ? <img src={preview} width="1280" height="800" alt={`${name} prototype preview`} loading="lazy" decoding="async" />
       : <Mock />}
+    <Dither id={`dither-${id}`} kind="frame" cell={6} />
   </div>
   <p class="mono label">{index} / {industry.toUpperCase()}</p>
   <h3 class="title">{name}</h3>

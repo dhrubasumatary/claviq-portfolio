@@ -16,7 +16,7 @@ const state = () => ({
   spans: [...document.querySelectorAll('.line-in')].map(e => getComputedStyle(e).transform),
   anims: document.getAnimations().filter(a => a.playState === 'running' && a.transitionProperty === undefined).length,
   prog: getComputedStyle(document.querySelector('.progress')).display,
-  clip: [...document.querySelectorAll('.frame > *')].map(e => getComputedStyle(e).clipPath),
+  clip: [...document.querySelectorAll('.frame > :not(.dither)')].map(e => getComputedStyle(e).clipPath),
 });
 async function scrollAll(p) { const h = await p.evaluate(() => document.documentElement.scrollHeight); for (let y = 0; y <= h; y += 300) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(60); } await p.waitForTimeout(1000); }
 

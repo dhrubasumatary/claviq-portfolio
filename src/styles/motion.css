@@ -1,6 +1,9 @@
 /* Motion. CSS first. Every moving rule sits inside prefers-reduced-motion: no-preference,
    so under reduce all content is visible and static. No looping animation anywhere. */
 
+/* The dither veils exist in the markup but stay off unless motion is allowed and supported. */
+.dither { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -21,12 +24,12 @@
       animation-name: card-in; animation-timing-function: linear; animation-fill-mode: both;
       view-timeline: --card block;
       animation-timeline: --card;
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 35%;
     }
-    .frame > * {
+    .frame > :not(.dither) {
       animation-name: frame-open; animation-timing-function: linear; animation-fill-mode: both;
       animation-timeline: --card;
-      animation-range: entry 15% entry 100%;
+      animation-range: entry 5% entry 55%;
     }
   }
 
@@ -38,6 +41,78 @@
   html.io [data-reveal].in { opacity: 1; transform: none; }
   html.io .frame > * { clip-path: inset(50%); transition: clip-path 800ms var(--ease); }
   html.io [data-reveal].in .frame > * { clip-path: inset(0); }
+
+  /* Bayer dither veil. Cells switch off one Bayer level at a time (steps, not fades), the same
+     ordered grain claviq uses between pages. Plays once; nothing loops. */
+  @keyframes cell-off { to { opacity: 0; } }
+  @keyframes veil-done { to { visibility: hidden; } }
+  .dither-load {
+    display: block; position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 30; pointer-events: none;
+    animation: veil-done 1ms linear 560ms both;
+  }
+  .dither pattern rect { fill: var(--ink); }
+  .dither-load .lv { animation: cell-off 1ms steps(1, end) calc(40ms + var(--i) * 30ms) both; }
+
+  /* Same veil, reused for in-page jumps (html.veil-out covers, html.veil-in clears). Own keyframe
+     names so the classes restart the animation instead of inheriting the finished load run. */
+  @keyframes cell-on2 { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cell-off2 { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes veil-done2 { to { visibility: hidden; } }
+  html.veil-out .dither-load { animation: none; visibility: visible; }
+  html.veil-out .dither-load .lv { animation: cell-on2 1ms steps(1, end) calc(var(--i) * 22ms) both; }
+  html.veil-in .dither-load { animation: veil-done2 1ms linear 420ms both; }
+  html.veil-in .dither-load .lv { animation: cell-off2 1ms steps(1, end) calc(40ms + var(--i) * 22ms) both; }
+
+  /* Lede and eyebrow arrive after the headline, so the eye reads top to bottom. */
+  @keyframes soft-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hero .eyebrow { animation: soft-in 600ms var(--ease) 80ms both; }
+  .hero .lede { animation: soft-in 700ms var(--ease) 380ms both; }
+  .hero .index li { animation: soft-in 700ms var(--ease) both; animation-delay: calc(480ms + var(--k, 0) * 60ms); }
+  .hero .index li:nth-child(2) { --k: 1; } .hero .index li:nth-child(3) { --k: 2; } .hero .index li:nth-child(4) { --k: 3; }
+  .site-header .mail { animation: soft-in 600ms var(--ease) 260ms both; }
+
+  @supports (animation-timeline: view()) {
+    /* Card previews resolve through the dither as the card enters, after the clip opens. */
+    .dither-frame { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .dither-frame .lv {
+      animation-name: cell-off; animation-timing-function: steps(1, end); animation-fill-mode: both;
+      animation-timeline: --card;
+      animation-range: entry calc(40% + var(--i) * 3.6%) entry calc(41% + var(--i) * 3.6%);
+    }
+
+    /* Hero key: the face dissolves in Bayer order as the hero scrolls out, so it leaves the way it came in. */
+    .hero { view-timeline: --hero block; }
+    .key .kl {
+      animation-name: cell-off; animation-timing-function: steps(1, end); animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit calc(68% - var(--i) * 4%) exit calc(69% - var(--i) * 4%);
+    }
+
+    /* Section heads, method steps, close band: one quiet 12px rise each, staggered by column. */
+    .showcase .head, .close h2, .close .btn, .method li {
+      animation-name: card-in; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 10% entry 70%;
+    }
+    .method li:nth-child(2) { animation-range: entry 20% entry 80%; }
+    .method li:nth-child(3) { animation-range: entry 30% entry 90%; }
+    .close .btn { animation-range: entry 30% entry 90%; }
+
+    /* Footer wordmark: letters rise out of their mask in turn, the lime square lands last. */
+    @keyframes glyph-rise { from { transform: translateY(102%); } to { transform: none; } }
+    @keyframes sq-land { from { transform: scale(0); } to { transform: none; } }
+    .foot .glyphs { view-timeline: --mark block; }
+    .foot .g {
+      animation-name: glyph-rise; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both;
+      animation-timeline: --mark;
+      animation-range: entry calc(var(--i) * 7%) entry calc(55% + var(--i) * 7%);
+    }
+    .foot .sq {
+      transform-origin: 0 100%;
+      animation-name: sq-land; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both;
+      animation-timeline: --mark; animation-range: entry 85% entry 100%;
+    }
+  }
 
   /* Reading progress hairline, fixed to the top edge of the viewport. */
   @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
