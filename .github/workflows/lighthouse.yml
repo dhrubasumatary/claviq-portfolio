@@ -1,0 +1,50 @@
+name: Lighthouse
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - run: npm ci
+      - run: npm run build
+      - name: Serve dist on localhost
+        run: |
+          npx --no-install serve dist -l 4321 &
+          npx --no-install wait-on http://127.0.0.1:4321
+      - name: Warm up
+        run: curl -s http://127.0.0.1:4321/ > /dev/null
+      - name: Run Lighthouse (mobile and desktop, 3 runs each)
+        run: |
+          for mode in mobile desktop; do
+            for i in 1 2 3; do
+              flag=""
+              [ "$mode" = desktop ] && flag="--preset=desktop"
+              npx --no-install lighthouse http://127.0.0.1:4321/ $flag \
+                --only-categories=performance,accessibility,best-practices \
+                --chrome-flags="--headless=new --no-sandbox" \
+                --output=json --output-path=lh-$mode-$i.json --quiet
+            done
+          done
+      - name: Summarise
+        run: |
+          node -e '
+          const fs=require("fs");
+          let md="| Run | Performance | Accessibility | Best practices | LCP | CLS | TBT |\n|---|---|---|---|---|---|---|\n";
+          for (const m of ["mobile","desktop"]) for (const i of [1,2,3]) {
+            const l=JSON.parse(fs.readFileSync(`lh-${m}-${i}.json`));
+            const s=k=>Math.round(l.categories[k].score*100);
+            const a=k=>l.audits[k].displayValue;
+            md+=`| ${m} ${i} | ${s("performance")} | ${s("accessibility")} | ${s("best-practices")} | ${a("largest-contentful-paint")} | ${a("cumulative-layout-shift")} | ${a("total-blocking-time")} |\n`;
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          console.log(md);'

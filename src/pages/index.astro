@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Method from "../components/Method.astro";
+import CloseBand from "../components/CloseBand.astro";
+import Footer from "../components/Footer.astro";
+import projects from "../data/projects.json";
+---
+<Base
+  title="Claviq | Working prototypes, built for revenue"
+  description="Four working prototypes from the Claviq Revenue Engine, prepared for client review."
+>
+  <Header />
+  <main>
+    <Hero />
+    <section class="showcase on-paper" aria-labelledby="showcase-h">
+      <div class="rule-bottom wrap" style="padding-block: 20px; display:flex; justify-content:space-between; gap:16px;">
+        <h2 id="showcase-h" class="mono label-paper" style="margin:0; font-weight:400;">Prototypes</h2>
+        <span class="mono label-paper">Four / Sample data</span>
+      </div>
+      <div class="wrap" style="padding-block: clamp(48px, 6vw, 96px) var(--section-space);">
+        <div class="grid-cards">
+          {projects.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </div>
+    </section>
+    <Method />
+    <CloseBand />
+  </main>
+  <Footer />
+</Base>

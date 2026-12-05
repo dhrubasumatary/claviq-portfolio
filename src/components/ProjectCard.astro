@@ -1,0 +1,76 @@
+---
+interface Project {
+  id: string;
+  index: string;
+  industry: string;
+  name: string;
+  valueProp: string;
+  url: string;
+  preview: string;
+}
+const { project } = Astro.props as { project: Project };
+const live = project.url !== "";
+const Tag = live ? "a" : "article";
+const linkProps = live
+  ? { href: project.url, target: "_blank", rel: "noopener" }
+  : { "aria-disabled": "true" };
+---
+<Tag class:list={["card", { "is-disabled": !live }]} data-reveal {...linkProps}>
+  <div class="frame" data-reveal>
+    {project.preview ? (
+      <img src={project.preview} width="1280" height="800" alt={`${project.name} prototype preview`} loading="lazy" decoding="async" />
+    ) : (
+      <div class="mock" aria-hidden="true">
+        {project.id === "healthcare" && (
+          <>
+            <div class="bar"><b>Recall due</b><span class="sample">Sample data</span></div>
+            <div class="rows">
+              <div class="row"><span>Patient 0142 / Cleaning</span><span class="chip on">Due</span></div>
+              <div class="row"><span>Patient 0087 / Check-up</span><span class="chip">Called</span></div>
+              <div class="row"><span>Patient 0210 / Review</span><span class="chip on">Due</span></div>
+              <div class="row"><span>Patient 0056 / Cleaning</span><span class="chip">Booked</span></div>
+            </div>
+          </>
+        )}
+        {project.id === "real-estate" && (
+          <>
+            <div class="bar"><b>Incoming enquiry</b><span class="sample">Sample data</span></div>
+            <div class="panel">
+              <div class="msg">“Is the 3 BHK still available this month?”</div>
+              <div class="row" style="border:1px solid var(--rule); flex:none; padding:8px 12px;"><span>Portal enquiry / 0:12</span><span class="chip on">Reply sent</span></div>
+            </div>
+          </>
+        )}
+        {project.id === "d2c" && (
+          <>
+            <div class="bar"><b>Reorder thread</b><span class="sample">Sample data</span></div>
+            <div class="thread">
+              <div class="bubble">Your 30-day pack is almost done. Reorder?</div>
+              <div class="bubble out">Yes, same as last time.</div>
+            </div>
+          </>
+        )}
+        {project.id === "financial-services" && (
+          <>
+            <div class="bar"><b>Enquiries</b><span class="sample">Sample data</span></div>
+            <div class="rows">
+              <div class="row"><span>SIP enquiry</span><span class="chip on">New</span></div>
+              <div class="row"><span>Renewal due</span><span class="chip">Reminded</span></div>
+              <div class="row"><span>Insurance review</span><span class="chip">Handed over</span></div>
+            </div>
+          </>
+        )}
+      </div>
+    )}
+  </div>
+  <div class="card-body">
+    <span class="mono tag">{project.index} / {project.industry}</span>
+    <h3>{project.name}</h3>
+    <p class="prop">{project.valueProp}</p>
+    {live ? (
+      <span class="launch">Launch prototype <span class="arrow" aria-hidden="true">↗</span></span>
+    ) : (
+      <span class="launch">Link coming soon</span>
+    )}
+  </div>
+</Tag>
