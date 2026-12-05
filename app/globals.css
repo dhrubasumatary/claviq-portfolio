@@ -484,8 +484,8 @@ p {
   position: absolute;
   z-index: -1;
   top: clamp(-8px, 1vw, 24px);
-  right: -3vw;
-  width: min(46vw, 680px);
+  right: var(--gutter);
+  width: min(42vw, 620px);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -563,6 +563,18 @@ p {
 .hero-sub {
   font-size: 15px;
   padding: 6px 0;
+}
+
+.hero-sub::after {
+  transform: scaleX(1);
+  opacity: 0.6;
+  transition: opacity var(--dur-1) var(--ease-ctl);
+}
+
+@media (hover: hover) {
+  .hero-sub:hover::after {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 899px) {

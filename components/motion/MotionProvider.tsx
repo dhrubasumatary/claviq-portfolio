@@ -73,7 +73,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue;
+          // Elements already scrolled past (restore, anchor jump) report not intersecting but sit above the root.
+          if (!e.isIntersecting && e.boundingClientRect.top >= (e.rootBounds?.top ?? 0)) continue;
           io.unobserve(e.target);
           batch.push(e.target as HTMLElement);
         }

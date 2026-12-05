@@ -9,7 +9,7 @@ export function Showcase() {
         <header className="grid12 section-head">
           <p className="mono section-label">02 / Prototypes</p>
           <h2 id="prototypes-title" className="h2" data-reveal="words">
-            <SplitWords text="Four concepts." />
+            <SplitWords text="Four prototypes." />
           </h2>
           <p className="section-note" data-reveal="up">
             Sample data only. Demo links are shared on request.

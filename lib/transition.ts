@@ -64,7 +64,9 @@ export class TransitionEngine {
         gsap = g.gsap;
         this.dither = m.createDither(this.canvas);
       })
-      .catch(() => {
+      .catch((err) => {
+        // Navigation falls back to instant jumps; surface the cause in development only.
+        if (process.env.NODE_ENV !== "production") console.warn("Dither transition unavailable", err);
         this.dither = null;
       });
     return this.loading;
