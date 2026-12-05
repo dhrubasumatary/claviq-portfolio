@@ -1,0 +1,33 @@
+{
+  "preset": "mobile",
+  "throttling": "devtools",
+  "fetchTime": "2026-12-05T23:34:48.039Z",
+  "lighthouseVersion": "12.8.2",
+  "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "first-contentful-paint": "1.6 s",
+    "largest-contentful-paint": "1.6 s",
+    "cumulative-layout-shift": "0",
+    "total-blocking-time": "60 ms",
+    "speed-index": "1.8 s"
+  },
+  "numeric": {
+    "lcpMs": 1577,
+    "observedLcpMs": 1577,
+    "cls": 0
+  },
+  "failedAudits": [
+    "render-blocking-resources: Eliminate render-blocking resources",
+    "unused-javascript: Reduce unused JavaScript",
+    "legacy-javascript: Avoid serving legacy JavaScript to modern browsers",
+    "is-crawlable: Page is blocked from indexing",
+    "legacy-javascript-insight: Legacy JavaScript",
+    "network-dependency-tree-insight: Network dependency tree",
+    "render-blocking-insight: Render blocking requests"
+  ]
+}

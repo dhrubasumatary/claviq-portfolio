@@ -1,6 +1,7 @@
 {
   "preset": "desktop",
-  "fetchTime": "2026-12-05T23:28:07.926Z",
+  "throttling": "simulate",
+  "fetchTime": "2026-12-05T23:34:36.317Z",
   "lighthouseVersion": "12.8.2",
   "scores": {
     "performance": 100,
@@ -16,7 +17,8 @@
     "speed-index": "0.2 s"
   },
   "numeric": {
-    "lcpMs": 512,
+    "lcpMs": 519,
+    "observedLcpMs": 105,
     "cls": 0
   },
   "failedAudits": [

@@ -6,7 +6,7 @@ A one-page, private pitch link for Claviq (claviq.ai): four prototype concept ca
 
 - Next.js (App Router, TypeScript strict), Turbopack
 - Tailwind CSS 4 (tokens in `app/globals.css`, plus hand-written component classes)
-- GSAP + ScrollTrigger, Lenis smooth scroll (fine pointers only, off under reduced motion)
+- GSAP (loaded on idle or first hover, for the dither transition) and Lenis smooth scroll (fine pointers only, off under reduced motion). Scroll reveals use IntersectionObserver and CSS, not ScrollTrigger
 - `next/font/google`: Instrument Sans and IBM Plex Mono, with size-adjusted fallbacks
 - No environment variables, no database, no API routes
 
@@ -22,6 +22,7 @@ npm run dev        # http://localhost:3000
 npm run build && npm run start
 npm run verify     # lint + typecheck + antislop copy/style checks
 # Browser checks need Playwright (not a dependency): VERIFY_PW=/path/to/playwright/index.mjs npm run verify:browser
+# Lighthouse: VERIFY_PW=/path/to/pw-dir npm run lighthouse  (add LH_THROTTLING=devtools for applied throttling)
 ```
 
 ## Fill in a card
@@ -45,3 +46,27 @@ The CTA, hero chips, header index and any internal link run through a Bayer-dith
 4. Deploy. Every push to the production branch redeploys, and every other branch or pull request gets a preview URL.
 
 The page sets `noindex`, so the link stays private unless shared.
+
+## Research, Vercel skills and open items
+
+Results: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Before, after and flax side by side: [`docs/COMPARISON.md`](docs/COMPARISON.md).
+
+Research sources:
+
+- Claviq: [claviq.ai](https://claviq.ai) and the flax concept at [claviq-flax.vercel.app](https://claviq-flax.vercel.app). Notes in `docs/research/notes-A-claviq.md`, captures in `docs/research/claviq/` and `docs/research/refs/ref-*`.
+- 24 reference sites (Linear, Vercel, Stripe, Basement, Locomotive, Darkroom, Rauno Freiberg, Emil Kowalski and others), with measured transition timings: `docs/research/notes-B-references.md`, screenshots in `docs/research/refs/`.
+- Motion and interface principles: `docs/research/notes-C-principles.md`.
+- Vercel and Kiro: [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [Introducing agent plugins](https://vercel.com/blog/introducing-agent-plugins), [Kiro powers support plugins](https://kiro.dev/blog/powers-supports-plugins/).
+
+Vercel skills applied as checklists (details in [`docs/research/vercel-skills-audit.md`](docs/research/vercel-skills-audit.md)):
+
+- `web-design-guidelines`: `text-wrap: balance` and `pretty`, tabular numerals on index labels, `touch-action: manipulation` and a tap highlight, safe-area insets on header and footer, focus outlines, reduced motion, metadata and copy review.
+- `react-best-practices`: GSAP, Lenis and the dither engine moved off the critical path (first-load JS 195.5 KB to 145.8 KB gzip), hero text rendered on the server, preloaded fonts and key image.
+- `composition-patterns`: reviewed with no changes needed. No `forwardRef`, server components by default, and `PrototypeCard` picks its live or "shared on request" state from the `url` in `lib/prototypes.ts` instead of a boolean prop. One boolean prop remains (`short` on `TransitionLink`).
+
+Open items:
+
+- Real-device frame pacing has not been tested. All timings come from headless Chromium with software rendering.
+- Dither transition paint: mean 1.7 ms passes, the worst frame (9.5 ms) is over the 6 ms gate.
+- Mobile LCP is 2.37 s under Lighthouse's simulated throttling (gate 1.7 s) and 1.58 s with applied throttling. The cause is explained in `docs/VERIFICATION.md`.
+- Client demo URLs are pending. Cards show "Demo link shared on request" until each `url` in `lib/prototypes.ts` is filled in.

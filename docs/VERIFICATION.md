@@ -1,6 +1,6 @@
 # Verification report
 
-Everything below ran in the sandbox on Playwright Chromium (headless, software rendering) against `next build` + `next start` on localhost:3100. Nothing was run against a deployed URL; the site is not deployed. Raw output: `docs/verify-results.json`, `docs/contrast-results.json`, `docs/lighthouse-{mobile,desktop}.json`. Screenshots: `docs/screenshots/`.
+Everything below ran in the sandbox on Playwright Chromium (headless, software rendering) against `next build` + `next start` on localhost:3100. Nothing was run against a deployed URL; the site is not deployed. Raw output: `docs/verify-results.json`, `docs/contrast-results.json`, `docs/lighthouse-{mobile,desktop}.json` (simulated throttling), `docs/lighthouse-{mobile,desktop}-devtools.json` (applied throttling). Screenshots: `docs/screenshots/`.
 
 Playwright is not a dependency: install it anywhere and set `VERIFY_PW` to its `index.mjs` path (for example `VERIFY_PW=$PWD/node_modules/playwright/index.mjs` after `npm i --no-save playwright`).
 
@@ -24,7 +24,7 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
 | A13 | Pass | H1 in server HTML, minimum opacity 1, hero settled at about 913 ms |
 | A14 | **Fail (SEO)** | Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 60. Desktop: 100, 100, 100, 60. SEO 60 is the `is-crawlable` audit: the page sets `noindex` on purpose because it is a private pitch link. Everything else is 95 or above |
-| A15 | **Fail (LCP)** | CLS 0 on both presets. Mobile LCP 2.36 s in Lighthouse simulated throttling, still over the 1.7 s limit (mobile performance score 98). Desktop LCP 0.51 s. Not resolved. Moving GSAP and Lenis off the critical path did not change it, which points at render-blocking CSS and font swap on the simulated slow connection |
+| A15 | **Fail (LCP, simulated only)** | CLS 0 on both presets. Mobile LCP 2.37 s with Lighthouse's default simulated throttling, over the 1.7 s limit (Performance 98). With `LH_THROTTLING=devtools` (same slow 4G and 4x CPU profile, applied for real) mobile LCP is 1.58 s and equals FCP (Performance 99). Desktop 0.52 s simulated, 0.09 s devtools. Cause: see "Mobile LCP investigation" below. The simulated number was not brought under the gate |
 | A16 | **Pass** | First-load JS for `/` is 145.8 KB gzip (was 195.5, limit 160). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
 | A17 | Pass | tab order at 1440: skip link, logo, four index links, email, CTA, four chips, close CTA, footer email. At 390 the header index is hidden. All stops have a 2 px outline (lime, ink on the lime band). Cards are not focusable while they have no url |
 | A18 | Pass | four cards in order, no GovTech, `url` and `preview` empty, no `href="#"`, one h1. With a url set on a card (temporary build, reverted) it renders `<a target="_blank" rel="noopener noreferrer">` |
@@ -40,6 +40,25 @@ Reviewed in screenshots at 1440 and 390 against `docs/research/refs/ref-flax-*`,
 Not adopted: the gradient glow on card previews failed `npm run antislop` (no gradients), so it was removed. `clip-path` is still used for the preview and close-band reveals. The page has no GSAP ScrollTrigger pinning: reveals are CSS driven.
 
 Results this run: `npm run verify` pass, `verify:browser` 31 of 32 (only A9 max), Lighthouse mobile 98 / 100 / 100 / 60, desktop 100 / 100 / 100 / 60 (SEO 60 is the intentional noindex). No horizontal overflow at 1440, 390 and 320. Reduced motion check passes. Timings are headless software rendering. Real-device pacing was not tested.
+
+## Mobile LCP investigation (FEAT-004)
+
+What Lighthouse reports for the committed build, mobile preset:
+
+| Run | FCP | LCP | Observed LCP (unthrottled trace) |
+| --- | --- | --- | --- |
+| Simulated (default, `npm run lighthouse`) | 0.8 to 1.2 s | 2.37 s | 115 ms |
+| Devtools (`LH_THROTTLING=devtools npm run lighthouse`) | 1.58 s | 1.58 s | 1.58 s |
+
+Checked and ruled out:
+
+- Render-blocking CSS. One stylesheet, 9.4 KB transfer. Lighthouse puts its cost at about 150 ms, and it delays FCP as much as LCP, so it does not explain the 1.2 s or more between them.
+- Fonts. Both families use `display: swap` with size-adjusted fallbacks, and the three woff2 subsets are preloaded in the head. Text paints in the fallback font before the font arrives.
+- Hero LCP element. In the trace the LCP element is the hero section or headline text, never the key image (`/key.svg` is preloaded and is not the largest element). Two changes were tried and measured, and both were reverted because neither moved simulated LCP: (1) the hero grain changed from an SVG `feTurbulence` data URI to a PNG tile and was turned off on phones; (2) on phones the headline words started 40% visible instead of fully clipped by their masks. With (2) the observed LCP moved to the first paint, but simulated LCP stayed at 2.4 s.
+
+Cause: observed LCP lands on the first paint (115 ms unthrottled). Lighthouse's simulation (Lantern) then estimates LCP by replaying the page's network and CPU graph on slow 4G. The estimate includes every request that started before the observed LCP time, and the Next.js script chunks (about 146 KB gzip) are requested from the head before first paint. On the simulated connection those scripts add about 1.5 s to LCP while FCP does not count them. When the throttle is actually applied, the browser paints the headline before the scripts finish, and LCP equals FCP at 1.58 s.
+
+So the 2.37 s is a modelling result, not something measured in a browser. To pass the simulated gate, the page would need less JS requested before first paint, for example by loading the client components that render the hero later or by making more of the hero a server component. That is a structural change and was not made in this pass. Neither number comes from a real phone.
 
 ## Fixes made during verification
 

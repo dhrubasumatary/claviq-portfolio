@@ -20,10 +20,14 @@ const lh = join(PWDIR, 'node_modules/.bin/lighthouse');
 await mkdir('.scratch/tmp', { recursive: true });
 const browser = await chromium.launch({ args: ['--remote-debugging-port=9333'] });
 
+// LH_THROTTLING=devtools applies the mobile network and CPU throttle for real instead of Lighthouse's simulation (Lantern).
+const THROTTLE = process.env.LH_THROTTLING === 'devtools' ? 'devtools' : 'simulate';
+const SUFFIX = THROTTLE === 'devtools' ? '-devtools' : '';
+
 const run = (preset) => new Promise((res) => {
-  const out = `.scratch/lh-${preset}.json`;
+  const out = `.scratch/lh-${preset}${SUFFIX}.json`;
   const args = [`http://localhost:${PORT}/`, '--output=json', `--output-path=${out}`, '--quiet',
-    '--only-categories=performance,accessibility,best-practices,seo', '--port=9333'];
+    '--only-categories=performance,accessibility,best-practices,seo', '--port=9333', `--throttling-method=${THROTTLE}`];
   if (preset === 'desktop') args.push('--preset=desktop');
   const p = spawn(lh, args, { env: { ...process.env, CHROME_PATH: chrome, TMPDIR: process.cwd() + '/.scratch/tmp' }, stdio: 'inherit' });
   p.on('close', (code) => res({ code, out }));
@@ -35,14 +39,14 @@ for (const preset of ['mobile', 'desktop']) {
   if (code) { console.log(preset, 'lighthouse exit', code); fail++; continue; }
   const r = JSON.parse(await readFile(out, 'utf8'));
   const sum = {
-    preset, fetchTime: r.fetchTime, lighthouseVersion: r.lighthouseVersion,
+    preset, throttling: THROTTLE, fetchTime: r.fetchTime, lighthouseVersion: r.lighthouseVersion,
     scores: Object.fromEntries(Object.entries(r.categories).map(([k, v]) => [k, Math.round(v.score * 100)])),
     metrics: Object.fromEntries(['first-contentful-paint', 'largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'speed-index'].map((k) => [k, r.audits[k].displayValue])),
-    numeric: { lcpMs: Math.round(r.audits['largest-contentful-paint'].numericValue), cls: r.audits['cumulative-layout-shift'].numericValue },
+    numeric: { lcpMs: Math.round(r.audits['largest-contentful-paint'].numericValue), observedLcpMs: r.audits.metrics.details.items[0].observedLargestContentfulPaint, cls: r.audits['cumulative-layout-shift'].numericValue },
     failedAudits: Object.values(r.audits).filter((a) => a.score !== null && a.score < 0.9 && !['informative', 'manual', 'notApplicable'].includes(a.scoreDisplayMode)).map((a) => `${a.id}: ${a.title}`),
   };
   console.log(JSON.stringify(sum, null, 2));
-  await writeFile(`docs/lighthouse-${preset}.json`, JSON.stringify(sum, null, 2) + '\n');
+  await writeFile(`docs/lighthouse-${preset}${SUFFIX}.json`, JSON.stringify(sum, null, 2) + '\n');
 }
 await browser.close();
 server.kill();
