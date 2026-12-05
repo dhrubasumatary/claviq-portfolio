@@ -6,7 +6,7 @@ import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 
-const PWDIR = process.env.VERIFY_PWDIR || '/projects/sandbox/.scratch/pw';
+const PWDIR = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw';
 const { chromium } = await import(join(PWDIR, 'node_modules/playwright/index.mjs'));
 const PORT = '3100';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
