@@ -483,6 +483,7 @@ body {
   font-weight: 500;
   letter-spacing: -0.065em;
   line-height: 0.82;
+  padding-bottom: 0.2em;
   white-space: nowrap;
 }
 .site-footer .big i {
@@ -520,7 +521,7 @@ body {
   .link:hover {
     color: var(--lime);
   }
-  a.card:hover {
+  .card:hover {
     border-color: var(--card-hover);
   }
   a.card:hover .launch {
