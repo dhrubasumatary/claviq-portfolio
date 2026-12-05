@@ -1,0 +1,19 @@
+﻿---
+const steps = [
+  { n: "/01", t: "Diagnose.", d: "Find where revenue is lost." },
+  { n: "/02", t: "Build.", d: "Connect the tools your team already uses." },
+  { n: "/03", t: "Prove.", d: "Agree the starting numbers. Measure the change." },
+];
+---
+<section class="method section wrap" aria-labelledby="method-h">
+  <h2 id="method-h" class="display">Diagnose. Build. Prove.</h2>
+  <div class="method-grid">
+    {steps.map((s) => (
+      <div class="method-col">
+        <span class="mono" style="color: var(--muted)">{s.n}</span>
+        <h3>{s.t}</h3>
+        <p>{s.d}</p>
+      </div>
+    ))}
+  </div>
+</section>
