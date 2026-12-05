@@ -1,6 +1,6 @@
 # Claviq client showcase
 
-A one-page static site that shows four Claviq prototypes to prospective clients. Private pitch link, not a public marketing page (it sends `noindex`).
+A one-page static site that shows four Claviq prototypes to prospective clients. It is a pitch link, not a marketing page. Anyone with the URL can open it, but it sends `noindex` so search engines leave it out.
 
 Stack: Astro + Tailwind CSS, static output, self-hosted fonts, under 1 KB of custom JS.
 
