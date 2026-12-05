@@ -27,7 +27,7 @@
   --dur-reveal: 700ms;
   --dur-hero: 900ms;
   --stagger-word: 45ms;
-  --cell: 4px;
+  --cell: 6px;
 
   --gutter: clamp(24px, 6vw, 32px);
   --section-space: clamp(88px, 9vw, 148px);
@@ -1307,10 +1307,11 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
     stroke-dasharray: none;
   }
   .js [data-reveal="up"]:not([data-in]) {
+    opacity: 1;
     transform: none;
   }
   [data-reveal="up"] {
-    transition: opacity 200ms linear;
+    transition: none;
   }
   .js [data-reveal="words"]:not([data-in]) .wi,
   .js [data-reveal="mask"]:not([data-in]) .footer-word-in {
@@ -1361,5 +1362,15 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   }
   .chip-link {
     min-height: 48px;
+  }
+}
+
+/* The recall mock is cropped by the 16:10 preview on narrow screens, so show three rows. */
+@media (max-width: 599px) {
+  .mock-recall .win-rows .row:nth-child(n + 4) {
+    display: none;
+  }
+  .mock-recall .win-rows .row:nth-child(3) {
+    border-bottom: 0;
   }
 }

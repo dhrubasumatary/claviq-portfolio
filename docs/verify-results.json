@@ -1,0 +1,299 @@
+[
+  {
+    "id": "A2 console and requests at 1440",
+    "pass": true,
+    "detail": "0 console errors, 0 failed requests, 0 http>=400"
+  },
+  {
+    "id": "A18 one h1 and no href=\"#\" at 1440",
+    "pass": true,
+    "detail": {
+      "h1s": 1,
+      "badHref": 0
+    }
+  },
+  {
+    "id": "A2 console and requests at 390",
+    "pass": true,
+    "detail": "0 console errors, 0 failed requests, 0 http>=400"
+  },
+  {
+    "id": "A18 one h1 and no href=\"#\" at 390",
+    "pass": true,
+    "detail": {
+      "h1s": 1,
+      "badHref": 0
+    }
+  },
+  {
+    "id": "A2 404 page renders and has no errors besides the 404 resource",
+    "pass": true,
+    "detail": {
+      "status": 404,
+      "probs": []
+    }
+  },
+  {
+    "id": "A3 no horizontal scroll at 1440",
+    "pass": true,
+    "detail": {
+      "sw": 1440,
+      "iw": 1440
+    }
+  },
+  {
+    "id": "A3 no horizontal scroll at 390",
+    "pass": true,
+    "detail": {
+      "sw": 390,
+      "iw": 390
+    }
+  },
+  {
+    "id": "A3 no horizontal scroll at 320",
+    "pass": true,
+    "detail": {
+      "sw": 320,
+      "iw": 320
+    }
+  },
+  {
+    "id": "A13 H1 in server HTML, opacity never below 1, settled by 1000 ms",
+    "pass": true,
+    "detail": {
+      "inHtml": true,
+      "minOpacity": 1,
+      "settledAt": 916.0999999996275
+    }
+  },
+  {
+    "id": "A4 first transition paint within 100 ms at 1440",
+    "pass": true,
+    "detail": "first non-transparent canvas frame 8 ms after click"
+  },
+  {
+    "id": "A5 transition total <= 800 ms at 1440",
+    "pass": true,
+    "detail": "click to canvas hidden 724 ms"
+  },
+  {
+    "id": "A6 html never overflow:hidden at 1440",
+    "pass": true,
+    "detail": "never seen"
+  },
+  {
+    "id": "A7 destination reached with focus on heading at 1440",
+    "pass": true,
+    "detail": {
+      "top": 88,
+      "margin": 88,
+      "focus": "prototypes-title",
+      "ok": true,
+      "scrollY": 813
+    }
+  },
+  {
+    "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
+    "pass": true,
+    "detail": "response 51 ms after wheel dispatch (includes Playwright round trip)"
+  },
+  {
+    "id": "A8 second click does not queue at 1440",
+    "pass": true,
+    "detail": {
+      "completed": "1",
+      "totalMsFromFirstClick": 673,
+      "note": "total includes the 80 ms click gap and Playwright round trips"
+    }
+  },
+  {
+    "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
+    "pass": true,
+    "detail": {
+      "ms": 7.199999999254942,
+      "shown": false
+    }
+  },
+  {
+    "id": "A11 reduced motion at 1440",
+    "pass": true,
+    "detail": {
+      "canvasEver": false,
+      "anims": 0,
+      "hidden": 0,
+      "y": 813,
+      "focus": "prototypes-title",
+      "top": 88
+    }
+  },
+  {
+    "id": "A4 first transition paint within 100 ms at 390",
+    "pass": true,
+    "detail": "first non-transparent canvas frame 7 ms after click"
+  },
+  {
+    "id": "A5 transition total <= 650 ms at 390",
+    "pass": true,
+    "detail": "click to canvas hidden 607 ms"
+  },
+  {
+    "id": "A6 html never overflow:hidden at 390",
+    "pass": true,
+    "detail": "never seen"
+  },
+  {
+    "id": "A7 destination reached with focus on heading at 390",
+    "pass": true,
+    "detail": {
+      "top": 68,
+      "margin": 68,
+      "focus": "prototypes-title",
+      "ok": true,
+      "scrollY": 911
+    }
+  },
+  {
+    "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
+    "pass": true,
+    "detail": "response 60 ms after wheel dispatch (includes Playwright round trip)"
+  },
+  {
+    "id": "A8 second click does not queue at 390",
+    "pass": true,
+    "detail": {
+      "completed": "1",
+      "totalMsFromFirstClick": 600,
+      "note": "total includes the 80 ms click gap and Playwright round trips"
+    }
+  },
+  {
+    "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
+    "pass": true,
+    "detail": {
+      "ms": 8.300000000745058,
+      "shown": false
+    }
+  },
+  {
+    "id": "A11 reduced motion at 390",
+    "pass": true,
+    "detail": {
+      "canvasEver": false,
+      "anims": 0,
+      "hidden": 0,
+      "y": 911,
+      "focus": "prototypes-title",
+      "top": 68
+    }
+  },
+  {
+    "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
+    "pass": false,
+    "detail": {
+      "frames": 42,
+      "mean_ms": 2.27,
+      "max_ms": 11.6,
+      "max_at_frame": 20,
+      "median_ms": 1.8,
+      "over_6ms": 1,
+      "swap_frame_ms": [
+        3.1,
+        8.8
+      ],
+      "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
+    }
+  },
+  {
+    "id": "A17 tab order and 2 px outlines at 1440",
+    "pass": true,
+    "detail": {
+      "count": 14,
+      "stops": [
+        "Skip to prototypes [2px solid (208, 236, 145)]",
+        "Claviq, back to the top [2px solid (208, 236, 145)]",
+        "01 Intro [2px solid (208, 236, 145)]",
+        "02 Prototypes [2px solid (208, 236, 145)]",
+        "03 Method [2px solid (208, 236, 145)]",
+        "04 Contact [2px solid (208, 236, 145)]",
+        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "See the prototypes [2px solid (208, 236, 145)]",
+        "01 Healthcare [2px solid (208, 236, 145)]",
+        "02 Real Estate [2px solid (208, 236, 145)]",
+        "03 Consumer / D2C [2px solid (208, 236, 145)]",
+        "04 Financial Services [2px solid (208, 236, 145)]",
+        "Talk to Claviq↗ [2px solid (17, 19, 15)]",
+        "sales@claviq.ai [2px solid (208, 236, 145)]"
+      ]
+    }
+  },
+  {
+    "id": "A17 tab order and 2 px outlines at 390",
+    "pass": true,
+    "detail": {
+      "count": 10,
+      "stops": [
+        "Skip to prototypes [2px solid (208, 236, 145)]",
+        "Claviq, back to the top [2px solid (208, 236, 145)]",
+        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "See the prototypes [2px solid (208, 236, 145)]",
+        "01 Healthcare [2px solid (208, 236, 145)]",
+        "02 Real Estate [2px solid (208, 236, 145)]",
+        "03 Consumer / D2C [2px solid (208, 236, 145)]",
+        "04 Financial Services [2px solid (208, 236, 145)]",
+        "Talk to Claviq↗ [2px solid (17, 19, 15)]",
+        "sales@claviq.ai [2px solid (208, 236, 145)]"
+      ]
+    }
+  },
+  {
+    "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
+    "pass": true,
+    "detail": {
+      "ms": 197.90000000037253,
+      "col": "rgb(92,102,75)"
+    }
+  },
+  {
+    "id": "A16 first-load JS for / (script tags in HTML, gzip)",
+    "pass": false,
+    "detail": {
+      "totalKB": 195.5,
+      "chunks": 7,
+      "containsGsap": [
+        "426_jc_4ap_44.js 49.1KB"
+      ]
+    }
+  },
+  {
+    "id": "A21 CTA frame strip at 1440",
+    "pass": true,
+    "detail": {
+      "screencastFrames": 88,
+      "picked": [
+        "0->75",
+        "100->92",
+        "200->192",
+        "320->325",
+        "450->458",
+        "600->608",
+        "720->725"
+      ]
+    }
+  },
+  {
+    "id": "A21 CTA frame strip at 390",
+    "pass": true,
+    "detail": {
+      "screencastFrames": 91,
+      "picked": [
+        "0->83",
+        "100->100",
+        "200->200",
+        "320->317",
+        "450->450",
+        "600->600",
+        "720->716"
+      ]
+    }
+  }
+]

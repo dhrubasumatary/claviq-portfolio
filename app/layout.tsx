@@ -19,7 +19,6 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
   display: "swap",
   adjustFontFallback: true,
-  preload: false,
 });
 
 export const metadata: Metadata = {

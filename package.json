@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "antislop": "node scripts/antislop.mjs",
-    "verify": "npm run lint && npm run typecheck && npm run antislop"
+    "contrast": "node scripts/contrast.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run antislop && npm run contrast",
+    "verify:browser": "node scripts/verify.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

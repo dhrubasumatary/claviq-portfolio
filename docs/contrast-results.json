@@ -1,0 +1,86 @@
+[
+  {
+    "text": "paper #eaece3",
+    "on": "ink #11130f",
+    "ratio": 15.67,
+    "pass": true,
+    "use": "headings and body on dark"
+  },
+  {
+    "text": "body-dark #b8bcaf",
+    "on": "ink #11130f",
+    "ratio": 9.65,
+    "pass": true,
+    "use": "body copy on dark"
+  },
+  {
+    "text": "muted #a4a79d",
+    "on": "ink #11130f",
+    "ratio": 7.65,
+    "pass": true,
+    "use": "secondary text on dark"
+  },
+  {
+    "text": "link #c8cbc0",
+    "on": "ink #11130f",
+    "ratio": 11.35,
+    "pass": true,
+    "use": "text links on dark"
+  },
+  {
+    "text": "lime #d0ec91",
+    "on": "ink #11130f",
+    "ratio": 14.32,
+    "pass": true,
+    "use": "accents, focus ring, mono labels on dark"
+  },
+  {
+    "text": "body-dark #b8bcaf",
+    "on": "surface #191c16",
+    "ratio": 8.9,
+    "pass": true,
+    "use": "body copy on cards"
+  },
+  {
+    "text": "muted #a4a79d",
+    "on": "surface #191c16",
+    "ratio": 7.05,
+    "pass": true,
+    "use": "secondary text on cards"
+  },
+  {
+    "text": "paper #eaece3",
+    "on": "surface #191c16",
+    "ratio": 14.44,
+    "pass": true,
+    "use": "card titles"
+  },
+  {
+    "text": "lime #d0ec91",
+    "on": "surface #191c16",
+    "ratio": 13.2,
+    "pass": true,
+    "use": "accents on cards"
+  },
+  {
+    "text": "ink #11130f",
+    "on": "paper #eaece3",
+    "ratio": 15.67,
+    "pass": true,
+    "use": "headings and body on paper"
+  },
+  {
+    "text": "mono-paper #646c5c",
+    "on": "paper #eaece3",
+    "ratio": 4.58,
+    "pass": true,
+    "use": "mono labels on paper"
+  },
+  {
+    "text": "ink #11130f",
+    "on": "lime #d0ec91",
+    "ratio": 14.32,
+    "pass": true,
+    "use": "close band text and primary button label"
+  }
+]

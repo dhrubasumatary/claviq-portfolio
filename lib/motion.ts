@@ -1,5 +1,5 @@
 // Single source for motion tokens. CSS mirrors these in app/globals.css (:root).
-export const DITHER_CELL = 4;
+export const DITHER_CELL = 6; // 4 failed the A9 2 ms mean gate at 4x CPU throttle, so the documented 6 px fallback is used
 
 export const EASE = {
   out: "cubic-bezier(.16,1,.3,1)",

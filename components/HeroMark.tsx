@@ -5,7 +5,7 @@ const B4 = [
   [3, 11, 1, 9],
   [15, 7, 13, 5],
 ];
-const CELL = 4; // matches DITHER_CELL, the one grain used across the site
+const CELL = 6; // matches DITHER_CELL, the one grain used across the site
 
 function Bayer({ id, on }: { id: string; on: number }) {
   return (

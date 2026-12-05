@@ -2,7 +2,8 @@ export function Footer() {
   return (
     <footer className="site-footer" data-cover="ink">
       <div className="wrap">
-        <p className="footer-word" data-reveal="mask" aria-label="claviq">
+        <p className="footer-word" data-reveal="mask">
+          <span className="sr-only">claviq</span>
           <span className="footer-mask" aria-hidden="true">
             <span className="footer-word-in">
               claviq<span className="footer-dot" />
