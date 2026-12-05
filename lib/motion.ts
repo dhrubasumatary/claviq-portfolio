@@ -7,7 +7,7 @@ export const EASE = {
   io: "cubic-bezier(.65,0,.35,1)",
 } as const;
 
-export const DUR = { press: 150, small: 250, arrow: 400, reveal: 700, hero: 900 } as const;
+export const DUR = { press: 150, small: 250, arrow: 300, reveal: 700, hero: 900 } as const;
 
 export const TRANSITION = {
   desktop: { cover: 320, reveal: 400 },
