@@ -18,7 +18,7 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A6 | Pass | wheel at 150 ms resolves in 44 to 55 ms (includes Playwright round trip); `html` and `body` never `overflow:hidden` |
 | A7 | Pass | `#prototypes` top equals its scroll margin (88 px at 1440, 68 px at 390); focus on `prototypes-title` |
 | A8 | Pass | second click does not queue: transitions completed = 1, total 606 to 667 ms from first click (includes the 80 ms gap) |
-| A9 | **Fail (partly)** | Polish pass run, 4x CPU throttle, 43 frames, 6 px cell: mean 1.7 ms (pass, gate 2 ms), median 1.1 ms, max 9.5 ms (gate 6 ms, fail). The max is the frame beside the page swap (one frame over 6 ms). Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key is now a pre-rendered `public/key.svg` (`scripts/gen-key.mjs`), which restored 43 frames. Headless software rendering, not a real GPU |
+| A9 | **Fail (partly)** | Latest run, 4x CPU throttle, 43 frames, 6 px cell: mean 1.69 ms (pass, gate 2 ms), median 1.1 ms, max 9.4 ms (gate 6 ms, fail). The max is the frame beside the page swap (one frame over 6 ms). Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key is now a pre-rendered `public/key.svg` (`scripts/gen-key.mjs`), which restored 43 frames. Headless software rendering, not a real GPU |
 | A10 | Pass | Enter on the CTA lands with focus on the heading in 6 to 8 ms, canvas never shown |
 | A11 | Pass | reduced motion: canvas never visible, 0 running animations, 0 hidden text (except the intentional "Due" state replaced by "Sent"), CTA lands on the showcase. Defect fixed: below-fold cards and text stayed at opacity 0 until scrolled; they are now fully visible |
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
@@ -40,6 +40,22 @@ Reviewed in screenshots at 1440 and 390 against `docs/research/refs/ref-flax-*`,
 Not adopted: the gradient glow on card previews failed `npm run antislop` (no gradients), so it was removed. `clip-path` is still used for the preview and close-band reveals. The page has no GSAP ScrollTrigger pinning: reveals are CSS driven.
 
 Results this run: `npm run verify` pass, `verify:browser` 31 of 32 (only A9 max), Lighthouse mobile 98 / 100 / 100 / 60, desktop 100 / 100 / 100 / 60 (SEO 60 is the intentional noindex). No horizontal overflow at 1440, 390 and 320. Reduced motion check passes. Timings are headless software rendering. Real-device pacing was not tested.
+
+## Review follow-up (2026-12-05 review)
+
+Fixed:
+
+- Reveals for elements already scrolled past. `MotionProvider` now also marks an observed element as in when it is not intersecting but its top is above the viewport (scroll restore, `/#contact` jump). Checked in Chromium: after loading `/#contact` at 1440, 0 reveal elements above the viewport were left without `data-in`.
+- Key at 1440. `.hero-mark` now sits at `right: var(--gutter)` with `width: min(42vw, 620px)`. Its box right edge measured 1381 px at 1440 and 1055 px at 1100, equal to the chip rule edge in both, so the tip no longer crosses the content column. At 390 the key still bleeds right on purpose (`scrollWidth` stays 390).
+- Secondary hero link. "How we would work" has a resting underline at 60% opacity on all devices; on hover it goes to full opacity and lime.
+- One term. The showcase heading is now "Four prototypes." to match the hero, nav and CTA.
+- `@gsap/react` removed from `package.json`; no source file imported it.
+- The dither engine import failure now logs a warning in development. Production still falls back to instant navigation silently.
+
+Not fixed, with reasons:
+
+- A9 dither max frame (9.4 ms this run, gate 6 ms). Mean 1.69 ms and median 1.1 ms pass, and only 1 of 43 frames is over 6 ms: frame 22, the one where the page content is swapped and scrolled under the cover. Pre-warming the first frame would not help because the slow frame is mid-transition, not the first. Moving the swap off that frame would need a different transition design. Measured with headless software rendering at 4x CPU throttle, so a real GPU should do better, but that is untested.
+- A15 mobile LCP under simulated throttling (2.37 s, gate 1.7 s). With the same throttle applied for real (`LH_THROTTLING=devtools`) LCP is 1.58 s and equals FCP, so a user on that profile sees the headline within the gate. Two hero changes were tried and reverted (see below) because the simulated number did not move. Turning the hero into a fully server-rendered block would not remove the shared Next.js chunks that the simulation counts. This gate needs the client's sign-off to be measured with devtools throttling, or stays a recorded failure.
 
 ## Mobile LCP investigation (FEAT-004)
 

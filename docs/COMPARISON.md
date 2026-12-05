@@ -18,7 +18,7 @@ Screenshots are first-viewport captures from Playwright Chromium (headless) afte
 
 - Copy. The headline went from "Working prototypes, built for revenue." to "Four prototypes, built for revenue.", and the lead no longer says each card "opens as a working demo". It now says the concepts are early and shown with sample data. `npm run antislop` checks for these overclaim phrases.
 - Hero mark. The small boxed "FF" tile (360 px, labelled "KEY / 01") was replaced by a large Bayer-banded key that fills the right half at 1440. At 390 it sits above the headline.
-- Hierarchy. The second headline line is in the lime accent, and a secondary "How we would work" link sits next to the main CTA.
+- Hierarchy. The second headline line is in the lime accent, and a secondary "How we would work" link with a resting underline sits next to the main CTA.
 - Header. The header now has its own surface tone and a bottom edge, so it reads as a bar, not floating text.
 - Below the fold (not in these crops): larger section heads with rules, card hover lift and mock parallax, an intentional "Demo link shared on request" state for cards without a URL, and safe-area padding. See `docs/screenshots/1440-*.jpg` and `390-*.jpg`.
 
@@ -39,9 +39,8 @@ Screenshots are first-viewport captures from Playwright Chromium (headless) afte
 
 ## Remaining weaknesses in the after build
 
-- The hero key at 1440 is close to the right edge, and its lower teeth run past the column. It works as a crop, but it is not as resolved as the flax mark.
-- At 390 the secondary link "How we would work" sits under the button on its own line and looks like loose body text.
+- The hero key at 1440 now ends at the content column edge, but it is still flat and less resolved than the flax mark.
 - Lighthouse mobile LCP is 2.37 s under simulated throttling (gate 1.7 s). With throttling actually applied (`LH_THROTTLING=devtools`) it is 1.58 s. See A15 in `docs/VERIFICATION.md` for why the two differ.
 - All motion timing is headless software rendering. Frame pacing on real phones and laptops has not been tested.
-- Dither transition paint: the mean passes (1.7 ms), the worst frame (9.5 ms) does not.
+- Dither transition paint: the mean passes (1.69 ms), the worst frame (9.4 ms) does not.
 - Cards have no live links yet. They show "Demo link shared on request" until the client sends URLs.
