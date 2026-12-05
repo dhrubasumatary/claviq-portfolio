@@ -16,8 +16,8 @@ import Logo from './Logo.astro';
   .brand { display: inline-flex; }
   .mail {
     color: var(--link); font-size: 15px; line-height: 24px;
-    transition: color var(--dur-1) var(--ease);
+    transition: color 90ms var(--ease);
   }
-  @media (hover: hover) and (pointer: fine) { .mail:hover { color: var(--lime); } }
+  @media (hover: hover) and (pointer: fine) { .mail:hover { color: var(--lime); transition-duration: var(--dur-1); } }
   .progress { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--lime); transform-origin: 0 50%; }
 </style>

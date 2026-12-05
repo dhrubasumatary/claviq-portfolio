@@ -1,0 +1,51 @@
+/* Motion. CSS first. Every moving rule sits inside prefers-reduced-motion: no-preference,
+   so under reduce all content is visible and static. No looping animation anywhere. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero H1: line masks, inner span rises, 60ms stagger. Fill both, so no JS can leave it hidden. */
+  @keyframes line-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
+  .line-in { animation: line-rise 700ms var(--ease) both; }
+  .line:nth-child(2) .line-in { animation-delay: 60ms; }
+
+  /* Showcase reveal and preview open, scroll driven. Longhands on purpose: the minifier would fold
+     them into the animation shorthand, which this Chromium drops when it carries view(). */
+  @keyframes card-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes frame-open { from { clip-path: inset(50%); } to { clip-path: inset(0); } }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation-name: card-in; animation-timing-function: linear; animation-fill-mode: both;
+      view-timeline: --card block;
+      animation-timeline: --card;
+      animation-range: entry 0% entry 60%;
+    }
+    .frame > * {
+      animation-name: frame-open; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --card;
+      animation-range: entry 15% entry 100%;
+    }
+  }
+
+  /* Fallback: only when the inline head script found no view() support. Without JS nothing is hidden. */
+  html.io [data-reveal] {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 600ms var(--ease), transform 600ms var(--ease), border-color var(--dur-2) var(--ease);
+  }
+  html.io [data-reveal].in { opacity: 1; transform: none; }
+  html.io .frame > * { clip-path: inset(50%); transition: clip-path 800ms var(--ease); }
+  html.io [data-reveal].in .frame > * { clip-path: inset(0); }
+
+  /* Reading progress hairline, fixed to the top edge of the viewport. */
+  @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @supports (animation-timeline: scroll()) {
+    html .site-header .progress {
+      display: block; position: fixed; top: 0; bottom: auto; z-index: 10;
+      animation-name: progress-grow; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}

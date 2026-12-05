@@ -38,7 +38,7 @@ const attrs = live
     background: var(--surface); border: 1px solid var(--rule);
     padding: 16px 16px 28px;
     color: var(--body-on-dark);
-    transition: border-color var(--dur-2) var(--ease);
+    transition: border-color 150ms var(--ease); /* exit about 0.6x of the .25s entry */
   }
   @media (min-width: 900px) { .card { padding: 20px 20px 32px; } }
   .frame {
@@ -53,12 +53,14 @@ const attrs = live
   }
   .prop { color: var(--muted); max-width: 36ch; padding-inline: 4px; margin-bottom: 32px; }
   .launch, .soon { margin-top: auto; padding-inline: 4px; }
-  .launch { color: var(--link); font-weight: 500; display: inline-flex; gap: 6px; transition: color var(--dur-1) var(--ease); }
-  .arrow { display: inline-block; transition: transform var(--dur-2) var(--ease); }
+  .launch { color: var(--link); font-weight: 500; display: inline-flex; gap: 6px; transition: color 90ms var(--ease); }
+  .arrow { display: inline-block; transition: transform 150ms var(--ease); }
   .soon { color: var(--muted); }
+  /* cards sit on paper, so the lime ring would vanish: use ink there */
+  .card:focus-visible { outline-color: var(--ink); }
   @media (hover: hover) and (pointer: fine) {
-    .card.live:hover { border-color: var(--card-hover-border); }
-    .card.live:hover .launch { color: var(--lime); }
-    .card.live:hover .arrow { transform: translate(3px, -3px); }
+    .card.live:hover { border-color: var(--card-hover-border); transition-duration: var(--dur-2); }
+    .card.live:hover .launch { color: var(--lime); transition-duration: var(--dur-1); }
+    .card.live:hover .arrow { transform: translate(3px, -3px); transition-duration: var(--dur-2); }
   }
 </style>

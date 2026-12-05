@@ -22,11 +22,7 @@
     font-weight: 400;
     margin-left: -0.04em;
   }
-  .line { display: block; overflow: hidden; padding: 0 1px 0.08em; margin-bottom: -0.08em; }
+  .line { display: block; overflow-x: visible; overflow-y: clip; padding: 0 1px 0.08em; margin-bottom: -0.08em; }
   .line-in { display: block; }
   .lede { max-width: 465px; margin-top: clamp(32px, 4vw, 56px); color: var(--body-on-dark); }
-  @media (max-width: 480px) {
-    /* two lines must fit 342px: let the second wrap rather than overflow */
-    .line { overflow: visible; }
-  }
 </style>

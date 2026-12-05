@@ -18,12 +18,12 @@
     display: inline-flex; align-items: center; gap: 16px;
     background: var(--ink); color: var(--lime);
     padding: 18px 24px; font-size: 16px; line-height: 24px; font-weight: 500;
-    transition: background-color var(--dur-1) var(--ease);
+    transition: background-color 90ms var(--ease);
   }
-  .arrow { transition: transform var(--dur-3) var(--ease); }
+  .arrow { transition: transform 240ms var(--ease); }
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover { background: var(--btn-dark-hover); }
-    .btn:hover .arrow { transform: translate(3px, -3px); }
+    .btn:hover { background: var(--btn-dark-hover); transition-duration: var(--dur-1); }
+    .btn:hover .arrow { transform: translate(3px, -3px); transition-duration: var(--dur-3); }
   }
   .btn:focus-visible { outline-color: var(--ink); }
   @media (min-width: 900px) {
