@@ -1,9 +1,9 @@
 import { SplitWords } from "./SplitWords";
 
 const STEPS = [
-  { n: "01", w: "Find", h: "AEO, SEO and content that earns the enquiry.", a: "Is the dentist open Saturday?", b: "Your clinic comes up as the answer." },
-  { n: "02", w: "Win", h: "AI that answers, follows up and books.", a: "Is the flat still available?", b: "A reply goes out with two viewing times." },
-  { n: "03", w: "Keep", h: "Reminders, reorders and a reason to return.", a: "Last visit was in March.", b: "A reminder goes out with a slot held." },
+  { w: "Find", h: "AEO, SEO and content that earns the enquiry.", a: 'Someone searches "dentist open Saturday"', b: "Your clinic is the answer they get." },
+  { w: "Win", h: "AI that answers, follows up and books.", a: "\u201CIs the flat still available?\u201D", b: "A reply in a minute, with two viewing times." },
+  { w: "Keep", h: "Reminders, reorders and a reason to return.", a: "Last visit was in March.", b: "A reminder goes out with a slot held." },
 ];
 
 export function Method() {
@@ -17,13 +17,13 @@ export function Method() {
         </header>
         <ol className="steps">
           {STEPS.map((s) => (
-            <li key={s.n} className="step" data-reveal="up">
+            <li key={s.w} className="step" data-reveal="up">
               <p className="step-n">
-                <span className="step-num">{s.n}</span> {s.w}
+                {s.w}
               </p>
               <h3 className="step-h">{s.h}</h3>
               <dl className="step-ex">
-                <dt>A customer asks</dt>
+                <dt>It starts with</dt>
                 <dd>{s.a}</dd>
                 <dt>What happens</dt>
                 <dd className="step-out">{s.b}</dd>
