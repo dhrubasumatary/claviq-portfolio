@@ -13,16 +13,16 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A1 | Pass | `npm run lint`, `npm run typecheck`, `npm run build` exit 0 |
 | A2 | Pass | 0 console errors, 0 failed requests, 0 responses >= 400 at 1440 and 390; 404 page renders with no errors |
 | A3 | Pass | scrollWidth equals innerWidth at 1440, 390 and 320 |
-| A4 | Pass | first non-transparent canvas frame 8 ms (1440) and 7 ms (390) after click |
-| A5 | Pass | click to canvas hidden 724 ms at 1440 (limit 800), 607 ms at 390 (limit 650) |
+| A4 | Pass | first non-transparent canvas frame 30 ms (1440) and 24 ms (390) after click |
+| A5 | Pass | click to canvas hidden 742 ms at 1440 (limit 800), 641 ms at 390 (limit 650) |
 | A6 | Pass | wheel at 150 ms resolves in 44 to 55 ms (includes Playwright round trip); `html` and `body` never `overflow:hidden` |
 | A7 | Pass | `#prototypes` top equals its scroll margin (88 px at 1440, 68 px at 390); focus on `prototypes-title` |
 | A8 | Pass | second click does not queue: transitions completed = 1, total 606 to 667 ms from first click (includes the 80 ms gap) |
-| A9 | **Fail (partly)** | Latest run (depth and opening pass), 4x CPU throttle, 44 frames, 6 px cell: mean 1.72 ms (pass, gate 2 ms), median 1.1 ms, max 9.7 ms (gate 6 ms, fail). One frame is over 6 ms (frame 23 of 44 in the latest run); the page-swap frame is reported separately at 6.7 ms. Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key became a pre-rendered asset (an SVG then, a lit PNG now, `npm run gen:key`), which restored the frame count. Headless software rendering, not a real GPU |
+| A9 | Pass | Final-push run, 4x CPU throttle, 44 paint frames, 6 px cell: mean 1.76 ms (gate 2 ms), median 1.8 ms, max 5.7 ms (gate 6 ms), none over 6 ms. The reveal no longer paints the lime sprinkle, which removed the earlier 9.7 ms spike. The gate covers paint frames only: the one swap frame (8.1 ms) also runs scroll, history and focus work and is reported apart as `swap_frame_ms`. Headless software rendering, not a real GPU |
 | A10 | Pass | Enter on the CTA lands with focus on the heading in 6 to 8 ms, canvas never shown |
 | A11 | Pass | reduced motion: canvas never visible, 0 running animations, 0 hidden text (except the intentional "Due" state replaced by "Sent"), CTA lands on the showcase. Defect fixed: below-fold cards and text stayed at opacity 0 until scrolled; they are now fully visible |
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
-| A13 | Pass | H1 in server HTML, minimum opacity 1, hero settled at about 913 ms |
+| A13 | Pass | H1 in server HTML, minimum opacity 1, hero settled at about 977 ms |
 | A14 | **Fail (SEO)** | Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 60 (latest run). Desktop: 100, 100, 100, 60. SEO 60 is the `is-crawlable` audit: the page sets `noindex` on purpose because it is a private pitch link. Everything else is 95 or above |
 | A15 | **Fail (LCP, simulated only)** | CLS 0 on both presets. Mobile LCP 2.11 s with Lighthouse's default simulated throttling in the latest run, over the 1.7 s limit (Performance 99). With `LH_THROTTLING=devtools` (same slow 4G and 4x CPU profile, applied for real) mobile LCP is 1.60 s and equals FCP (Performance 99). Desktop 0.54 s simulated, 0.09 s devtools. The 2.37 s quoted in the investigation section below is from the earlier pass. Cause: see "Mobile LCP investigation" below. The simulated number was not brought under the gate |
 | A16 | **Pass** | First-load JS for `/` is 147.6 KB gzip in the latest run (145.8 before the opening pass) (was 195.5, limit 160). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
@@ -61,7 +61,7 @@ Not fixed, with reasons:
 
 What Lighthouse reports for the committed build, mobile preset:
 
-| Run | FCP | LCP | Observed LCP (unthrottled trace) |
+| Run | FCP | LCP | Observed LCP (trace of that run) |
 | --- | --- | --- | --- |
 | Simulated (default, `npm run lighthouse`) | 0.8 to 1.2 s | 2.37 s | 115 ms |
 | Devtools (`LH_THROTTLING=devtools npm run lighthouse`) | 1.58 s | 1.58 s | 1.58 s |

@@ -1,6 +1,6 @@
 # Claviq prototype showcase
 
-A one-page, private pitch link for Claviq (claviq.ai): four prototype concept cards, a method strip and a contact close. Contact is `sales@claviq.ai`.
+A one-page, private pitch link for Claviq (claviq.ai): prototype concept cards with sample data, a method strip and a contact close. Contact is `sales@claviq.ai`.
 
 ## Stack
 
@@ -36,7 +36,7 @@ The build fails if there are not exactly four cards, if the order changes, if a 
 
 ## Motion
 
-The CTA, hero chips, header index and any internal link run through a Bayer-dithered canvas transition (`lib/transition.ts`, `lib/dither.ts`). It never locks input, retargets on a second click, skips on wheel, touch or key press, and is replaced by an instant jump plus a short heading fade for keyboard activation and `prefers-reduced-motion`. Tokens live in `lib/motion.ts` and `app/globals.css`. Headless software rendering understates real GPU cost, so treat timing numbers as lab figures.
+The CTA, hero chips, header index, footer links and other route links run through a Bayer-dithered canvas transition (`lib/transition.ts`, `lib/dither.ts`). It never locks input, retargets on a second click, skips on wheel, touch or any non-modifier key press, and is replaced by an instant jump plus a short heading fade for keyboard activation and `prefers-reduced-motion`. Tokens live in `lib/motion.ts` and `app/globals.css`. The skip link is a native anchor and does not use the transition. Headless software rendering understates real GPU cost, so treat timing numbers as lab figures.
 
 ## Deploy on Vercel (GitHub integration)
 
@@ -45,7 +45,7 @@ The CTA, hero chips, header index and any internal link run through a Bayer-dith
 3. Framework preset is detected as Next.js. Leave the root directory at the repository root and the defaults for build and output. No environment variables are needed.
 4. Deploy. Every push to the production branch redeploys, and every other branch or pull request gets a preview URL.
 
-The page sets `noindex`, so the link stays private unless shared.
+The page sets `noindex`, which only asks search engines not to index it. There is no access control: anyone with the URL can open it.
 
 ## Research, Vercel skills and open items
 
@@ -61,12 +61,12 @@ Research sources:
 Vercel skills applied as checklists (details in [`docs/research/vercel-skills-audit.md`](docs/research/vercel-skills-audit.md)):
 
 - `web-design-guidelines`: `text-wrap: balance` and `pretty`, tabular numerals on index labels, `touch-action: manipulation` and a tap highlight, safe-area insets on header and footer, focus outlines, reduced motion, metadata and copy review.
-- `react-best-practices`: GSAP, Lenis and the dither engine moved off the critical path (first-load JS 195.5 KB to 145.8 KB gzip), hero text rendered on the server, preloaded fonts and key image.
+- `react-best-practices`: GSAP, Lenis and the dither engine moved off the critical path (first-load JS 195.5 KB to 148.5 KB gzip in the latest `verify-results.json`), hero text rendered on the server, preloaded fonts and key image.
 - `composition-patterns`: reviewed with no changes needed. No `forwardRef`, server components by default, and `PrototypeCard` picks its live or "shared on request" state from the `url` in `lib/prototypes.ts` instead of a boolean prop. One boolean prop remains (`short` on `TransitionLink`).
 
 Open items:
 
 - Real-device frame pacing has not been tested. All timings come from headless Chromium with software rendering.
 - Dither transition paint: mean 1.7 ms passes, the worst frame (9.5 ms) is over the 6 ms gate.
-- Mobile LCP is 2.37 s under Lighthouse's simulated throttling (gate 1.7 s) and 1.58 s with applied throttling. The cause is explained in `docs/VERIFICATION.md`.
+- Mobile LCP is 2.5 s (latest run, `docs/lighthouse-mobile.json`) under Lighthouse's simulated throttling (gate 1.7 s) and 1.60 s with applied throttling (`docs/lighthouse-mobile-devtools.json`). The cause is explained in `docs/VERIFICATION.md`.
 - Client demo URLs are pending. Cards show "Demo link shared on request" until each `url` in `lib/prototypes.ts` is filled in.

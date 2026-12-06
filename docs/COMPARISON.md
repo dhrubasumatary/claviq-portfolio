@@ -40,7 +40,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 ![Cards and mocks at 390, ours then flax](screenshots/compare-cards-390.jpg)
 
-**Verdict: BETTER at 1440, BETTER at 390.** Each industry gets a product screen that matches its category, in 500px wells with titles aligned across rows. Flax shows four text rows in that slot. Cost: the card section is about 3077px tall at 390 against flax's 802px. The four cards still end in the honest label 'Demo link to follow'. We kept it because no demo URLs exist yet, and the hover state still changes the border and the marker.
+**Verdict: BETTER at 1440, BETTER at 390.** Each industry gets a product screen that matches its category, in 500px wells with titles aligned across rows. Flax shows four text rows in that slot. Cost: the card section is about 3077px tall at 390 against flax's 802px. The four cards still end in the label 'Demo on request'. We kept it because no demo URLs exist yet, and the hover state still changes the border and the marker.
 
 ## Method
 

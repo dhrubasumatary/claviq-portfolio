@@ -41,7 +41,7 @@ export function HeroMark() {
           <div className="key-stage" ref={stage}>
           <picture>
             <source media="(max-width: 899px)" srcSet="/key-m.png" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- pre-rendered palette PNG, picture swaps the 620 px asset on mobile */}
+            {/* pre-rendered palette PNG, picture swaps the 620 px asset on mobile */}
             <img
               ref={img}
               src="/key.png"

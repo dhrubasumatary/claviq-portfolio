@@ -107,7 +107,9 @@ for (const w of [1440, 390, 320]) {
 // ---------------- A13: H1 in server HTML, never below opacity 1, settled by 1000 ms ----------------
 {
   const html = await (await fetch(BASE)).text();
-  const inHtml = /One prototype per industry/.test(html) && /<h1/.test(html);
+  // The H1's accessible text (its sr-only span) must be in server HTML. Read the copy from Hero.tsx so a copy edit does not break the gate.
+  const heroText = (await readFile('components/Hero.tsx', 'utf8')).match(/SplitWords text=\{"([^"]+)"/)?.[1]?.replace(/\\n/g, ' ');
+  const inHtml = !!heroText && new RegExp(`<h1[^>]*><span class="sr-only">${heroText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span>`).test(html);
   const ctx = await browser.newContext({ viewport: VP[1440] });
   await ctx.addInitScript(() => {
     window.__h1 = { minOpacity: 1, settledAt: null };

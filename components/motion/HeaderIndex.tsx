@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { TransitionLink } from "./TransitionLink";
 
 const ITEMS = [
@@ -13,6 +14,7 @@ const ITEMS = [
 /** Scroll-spy index. The current section gets aria-current. */
 export function HeaderIndex() {
   const nav = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const links = nav.current?.querySelectorAll<HTMLAnchorElement>("a");
@@ -23,6 +25,7 @@ export function HeaderIndex() {
         else a.removeAttribute("aria-current");
       });
     const els = ITEMS.map(({ id }) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    if (process.env.NODE_ENV !== "production" && els.length !== ITEMS.length) console.warn("HeaderIndex: a section id in ITEMS is missing from the page");
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -42,7 +45,7 @@ export function HeaderIndex() {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [pathname]); // re-binds after a client navigation back from the 404 page
 
   return (
     <nav ref={nav} className="header-index" aria-label="Page sections">
