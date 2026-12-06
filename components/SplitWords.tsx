@@ -1,6 +1,6 @@
 /**
  * Splits text into per-word mask spans. Lines are separated by "\n".
- * The accessible name sits on the parent; the spans are hidden from assistive tech.
+ * The accessible text is the sr-only span rendered here; the visual word spans are aria-hidden.
  */
 export function SplitWords({ text, start = 0, accentLine }: { text: string; start?: number; accentLine?: number }) {
   let i = start;

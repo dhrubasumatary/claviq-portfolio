@@ -13,7 +13,7 @@ export function ScrollProgress() {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const y = window.scrollY;
-      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, y / max)) : 0})`;
       if (header) header.dataset.scrolled = y > 4 ? "true" : "false";
     };
     const onScroll = () => {

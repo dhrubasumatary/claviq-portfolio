@@ -74,7 +74,13 @@ export class TransitionEngine {
 
   go(req: GoRequest) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || req.keyboard || !this.dither) {
+    const plain = reduced || req.keyboard || !this.dither;
+    // A new request replaces a pending route wait, and an instant jump replaces a running cover, so phase, tween and flags never disagree.
+    if (this.phase === "wait" || (plain && this.phase !== "idle")) {
+      this.tween?.kill();
+      this.end(false);
+    }
+    if (plain) {
       if (!this.dither && !reduced && !req.keyboard) void this.warm();
       this.instant(req);
       return;
@@ -181,7 +187,8 @@ export class TransitionEngine {
     const req = this.req;
     if (!req) return;
     if (this.watchdog) clearTimeout(this.watchdog);
-    this.jump(req);
+    // If the route has not arrived yet, jumping would focus the old page. Reveal only.
+    if (this.isSamePage(req)) this.jump(req);
     this.phase = "reveal";
     const reveal = this.durations(req).reveal / 1000;
     this.tween?.kill();
@@ -205,7 +212,14 @@ export class TransitionEngine {
 
   private forceEnd() {
     if (this.phase === "idle") return;
-    if (this.req && this.phase !== "reveal") this.jump(this.req);
+    if (this.phase === "cover" && this.req) {
+      // The cover stalled before swap(), so run the swap now: it still pushes the route and keeps the watchdog.
+      this.tween?.kill();
+      this.state.v = 1;
+      this.swap();
+      return;
+    }
+    if (this.req && this.phase !== "reveal" && this.isSamePage(this.req)) this.jump(this.req);
     this.tween?.kill();
     this.state.v = 0;
     this.end(true);
@@ -258,7 +272,7 @@ export class TransitionEngine {
     this.instantNav = false;
     this.phase = "idle";
     this.req = null;
-    if (req) this.jump(req, true);
+    if (req && this.isSamePage(req)) this.jump(req, true);
   }
 
   /** The swap itself: scroll, history, focus. */

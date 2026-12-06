@@ -379,7 +379,9 @@ p {
   letter-spacing: 0.75px;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 12px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   transition: color var(--dur-1) var(--ease-ctl);
 }
 
@@ -774,7 +776,7 @@ html[data-intro] .hero-mark::after {
 /* Opening timeline from first paint: eyebrow 0, words 120, key 150 to 1050, CTA 700, chips 850 to 1170. Mirrors HERO in lib/motion.ts. */
 .hero .wi {
   animation: rise 600ms var(--ease) both;
-  animation-delay: calc(100ms + var(--i) * 35ms);
+  animation-delay: calc(120ms + var(--i) * 35ms); /* HERO.words */
 }
 
 .hero-eyebrow {
@@ -898,6 +900,7 @@ html[data-intro] .hero-mark::after {
 
 .card:active.card-live {
   transform: scale(0.97);
+  transition: transform var(--dur-1) var(--ease-ctl), border-color var(--dur-2) var(--ease-ctl); /* no reveal stagger delay */
 }
 
 .preview {
@@ -1337,6 +1340,9 @@ html[data-intro] .hero-mark::after {
     height: 500px;
     min-height: 0;
   }
+}
+
+@media (min-width: 1280px) {
   .win {
     zoom: 1.16;
   }
@@ -1917,6 +1923,7 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .card:hover {
     border-color: var(--card-hover);
     transform: translateY(-4px);
+    transition: transform var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease-ctl); /* no reveal stagger delay */
   }
   .card:hover .card-soon-mark {
     background: var(--lime);

@@ -38,7 +38,7 @@ export function PrototypeCard({ p }: { p: Prototype }) {
         ) : (
           <span className="mono-ui card-soon">
             <span className="card-soon-mark" aria-hidden="true" />
-            Demo link to follow
+            Demo on request
           </span>
         )}
       </div>
@@ -54,7 +54,7 @@ export function PrototypeCard({ p }: { p: Prototype }) {
             target="_blank"
             rel="noopener noreferrer"
             className="card-link"
-            aria-label={`Launch ${p.industry} prototype, opens in a new tab`}
+            aria-label={`Launch prototype, ${p.industry}, opens in a new tab`}
           >
             {body}
           </a>

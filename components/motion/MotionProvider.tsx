@@ -22,7 +22,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     let destroy: (() => void) | null = null;
     const boot = () => {
-      void import("lenis").then(({ default: Lenis }) => {
+      import("lenis").then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
           duration: 0.9,
@@ -45,7 +45,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           lenis.destroy();
           setLenis(null);
         };
-      });
+      }).catch(() => undefined); // smooth scroll is optional, native scrolling stays
     };
     const hasIdle = "requestIdleCallback" in window;
     const idle = hasIdle ? window.requestIdleCallback(boot, { timeout: 1500 }) : window.setTimeout(boot, 800);
