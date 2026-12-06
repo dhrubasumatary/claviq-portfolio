@@ -497,11 +497,11 @@ p {
   animation: float 9s var(--ease-io) 1.6s infinite alternate;
 }
 
-.hero-mark svg {
-  display: block;
+.hero-mark-tilt {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  transform: translate3d(calc(var(--tx, 0) * 10px), calc(var(--ty, 0) * 8px), 0) rotate(calc(var(--tx, 0) * 6deg));
+  transition: transform 400ms var(--ease);
 }
 
 @keyframes float {
@@ -1405,6 +1405,7 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .key-img,
   .hero-mark,
   .hero-mark-float,
+  .hero-mark-tilt,
   .hero-eyebrow,
   .hero-lead,
   .chips li {

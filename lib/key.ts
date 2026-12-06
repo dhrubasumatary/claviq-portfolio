@@ -30,6 +30,19 @@ const ring = (cx: number, cy: number, r: number) => {
   return `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
 };
 
+/** Key geometry in local coordinates (bow left, bit right) for the raster generator. Shapes are unions; holes are subtracted. */
+export const KEY_GEOMETRY = {
+  viewBox: 600,
+  angleDeg: 35,
+  rings: [{ cx: -190, cy: 0, r: 108 }],
+  holes: [{ cx: -190, cy: 0, r: 46 }],
+  rects: [
+    { x1: -90, y1: -32, x2: 250, y2: 32 },
+    { x1: 128, y1: 32, x2: 170, y2: 112 },
+    { x1: 190, y1: 32, x2: 232, y2: 82 },
+  ],
+} as const;
+
 const KEY = [
   ring(-190, 0, 108),
   ring(-190, 0, 46),
