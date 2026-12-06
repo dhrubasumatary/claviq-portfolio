@@ -12,7 +12,7 @@ export function Showcase() {
             <SplitWords text="One prototype per industry." />
           </h2>
           <p className="section-note" data-reveal="up">
-            Sample data. Demo links follow.
+            Demo links to follow.
           </p>
         </header>
         <ul className="cards">

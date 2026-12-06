@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { TransitionLink } from "./motion/TransitionLink";
 import { Arrow } from "./Arrow";
 import { Logo } from "./Logo";
@@ -12,7 +11,6 @@ export function Footer() {
           <div className="footer-brand">
             <Logo />
             <p className="footer-line">AI for revenue growth.</p>
-            <p className="mono">Find. Win. Keep.</p>
           </div>
           <nav className="footer-col" aria-label="Prototypes">
             <p className="mono footer-h">Prototypes</p>
@@ -34,9 +32,8 @@ export function Footer() {
             </ul>
           </div>
           <div className="footer-col footer-cta">
-            <p className="mono footer-h">A better conversation</p>
+            <p className="mono footer-h">Contact</p>
             <a className="footer-cta-link" href="mailto:sales@claviq.ai">
-              <span className="footer-cta-line">Ask for a walkthrough</span>
               <span className="footer-cta-mail">
                 sales@claviq.ai <Arrow />
               </span>
@@ -47,7 +44,6 @@ export function Footer() {
           </TransitionLink>
         </div>
         <div className="footer-stage">
-        <Image className="footer-key" src="/key.png" alt="" width={1240} height={1240} sizes="(max-width: 899px) 240px, 400px" aria-hidden="true" />
         <p className="footer-word" data-reveal="mask">
           <span className="sr-only">claviq</span>
           <span className="footer-mask" aria-hidden="true">
@@ -59,7 +55,6 @@ export function Footer() {
         </div>
         <div className="footer-meta">
           <p className="mono">© 2026 Claviq Private Limited</p>
-          <p className="mono">Prepared for client review</p>
         </div>
       </div>
     </footer>

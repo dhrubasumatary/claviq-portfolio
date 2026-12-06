@@ -12,7 +12,7 @@ export function CloseBand() {
           </h2>
           <div className="close-side">
             <p className="close-line">
-              Tell us how customers reach you today. We will walk you through the prototype closest to your business.
+              Tell us how customers reach you. We will show the closest prototype.
             </p>
             <a className="btn btn-ink" href="mailto:sales@claviq.ai">
               <span>Email sales@claviq.ai</span>

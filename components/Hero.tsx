@@ -9,14 +9,13 @@ export function Hero() {
       <div className="wrap hero-wrap">
         <div className="grid12 hero-grid">
           <div className="hero-copy">
-            <p className="mono hero-eyebrow">Prepared for client review / Sample data</p>
+            <p className="mono hero-eyebrow">Early builds / Sample data</p>
             <h1 id="hero-title" className="h1">
               <SplitWords text={"AI that finds,\nwins and keeps\ncustomers."} accentLine={2} />
             </h1>
             <HeroMark />
             <p className="lead hero-lead">
-              Five early builds of the Claviq Revenue Engine, one per industry. Each one answers, follows up or brings a
-              customer back. Shown with sample data.
+              Five prototypes of the Revenue Engine, one per industry.
             </p>
             <div className="hero-actions">
             <TransitionLink href="/#prototypes" className="btn btn-primary hero-cta">
@@ -24,9 +23,6 @@ export function Hero() {
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2v11M3 8.5l5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
               </svg>
-            </TransitionLink>
-            <TransitionLink href="/#method" className="text-link hero-sub" short>
-              How the Revenue Engine works
             </TransitionLink>
             </div>
           </div>

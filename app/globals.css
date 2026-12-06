@@ -637,23 +637,6 @@ html[data-intro] .hero-mark::after {
   gap: 20px 32px;
 }
 
-.hero-sub {
-  font-size: 15px;
-  padding: 6px 0;
-}
-
-.hero-sub::after {
-  transform: scaleX(1);
-  opacity: 0.6;
-  transition: opacity var(--dur-1) var(--ease-ctl);
-}
-
-@media (hover: hover) {
-  .hero-sub:hover::after {
-    opacity: 1;
-  }
-}
-
 @media (max-width: 899px) {
   .hero-mark {
     position: relative;
@@ -796,10 +779,6 @@ html[data-intro] .hero-mark::after {
 
 .hero-cta {
   animation: lift 400ms var(--ease) 700ms both;
-}
-
-.hero-sub {
-  animation: fade 300ms var(--ease-ctl) 780ms both;
 }
 
 .chips li {
@@ -1718,12 +1697,6 @@ html[data-intro] .hero-mark::after {
   transition: border-color var(--dur-2) var(--ease-ctl);
 }
 
-.footer-cta-line {
-  font-size: 20px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
 .footer-cta-mail {
   display: inline-flex;
   align-items: center;
@@ -1921,7 +1894,6 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero-mark-tilt,
   .hero-eyebrow,
   .hero-lead,
-  .hero-sub,
   .chips li {
     animation: none;
   }
@@ -2150,40 +2122,6 @@ html[data-transition] .hero-mark-float {
   padding-bottom: clamp(56px, 6vw, 88px);
 }
 
-.method-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 40px;
-  margin-top: clamp(32px, 4vw, 56px);
-}
-
-.method-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding-bottom: 4px;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-  color: var(--paper);
-  border-bottom: 1px solid var(--rule);
-  transition: border-color var(--dur-2) var(--ease-ctl);
-}
-
-.method-link .arrow {
-  color: var(--lime);
-  transition: transform var(--dur-2) var(--ease);
-}
-
-@media (hover: hover) {
-  .method-link:hover {
-    border-color: var(--lime);
-  }
-  .method-link:hover .arrow {
-    transform: translate(3px, -3px);
-  }
-}
-
 @media (max-width: 599px) {
   .step {
     padding: 22px 0 24px;
@@ -2193,12 +2131,6 @@ html[data-transition] .hero-mark-float {
   }
   .step-h {
     font-size: 34px;
-  }
-  .method-actions {
-    flex-direction: column;
-  }
-  .method-link {
-    justify-content: space-between;
   }
   .close-title {
     font-size: 52px;
@@ -2213,18 +2145,10 @@ html[data-transition] .hero-mark-float {
   position: relative;
 }
 
-.footer-key {
-  display: none;
-}
 
-@media (min-width: 900px) {
-  .footer-key {
-    display: block;
-    position: absolute;
-    right: 0;
-    bottom: 6%;
-    width: min(32vw, 400px);
-    height: auto;
-    pointer-events: none;
+/* Keep "wins and keeps" on one line down to 360 px. */
+@media (max-width: 599px) {
+  .hero .h1 {
+    font-size: clamp(46px, 13.8vw, 54px);
   }
 }
