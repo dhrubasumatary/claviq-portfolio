@@ -59,19 +59,34 @@ export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => voi
     };
 
     // Arm only when the mock is about to scroll in, so page load pays nothing and the hidden state is
-    // already painted before the mock is visible. Then play once at 55% visible.
+    // already painted before the mock is visible. Then play once at 55% visible. If the mock leaves the
+    // near zone before it played (an anchor jump past it), disarm so it is never left blank.
     let play: IntersectionObserver | undefined;
+    let armed = false;
+    let started = false;
     const near = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        near.disconnect();
+        if (started) return;
+        const inside = entries[entries.length - 1].isIntersecting;
+        if (!inside) {
+          if (!armed) return;
+          armed = false;
+          play?.disconnect();
+          reset();
+          return;
+        }
+        if (armed) return;
+        armed = true;
         root.querySelectorAll<HTMLElement>("[data-chip]").forEach((c) => setChip(root, c.dataset.chip ?? "", 0));
         arm?.(root);
         root.setAttribute("data-demo", "run");
+        play?.disconnect();
         play = new IntersectionObserver(
           (hits) => {
             if (!hits.some((e) => e.isIntersecting)) return;
             play?.disconnect();
+            near.disconnect();
+            started = true;
             let last = 0;
             for (const [ms, run] of beats) {
               last = Math.max(last, ms);
@@ -81,7 +96,8 @@ export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => voi
           },
           { threshold: 0.55 },
         );
-        play.observe(root);
+        // On phones the well crops tall mocks, so the mock itself may never be 55% visible. Watch the well.
+        play.observe(root.closest<HTMLElement>("[data-preview]") ?? root);
       },
       { rootMargin: "60% 0px" },
     );
