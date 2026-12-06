@@ -141,16 +141,17 @@ p {
 
 .skip-link {
   position: fixed;
-  top: -80px;
+  top: 12px;
   left: var(--gutter);
   z-index: 100;
+  transform: translateY(-200%);
   padding: 14px 20px;
   background: var(--lime);
   color: var(--ink);
 }
 
 .skip-link:focus {
-  top: 12px;
+  transform: none;
 }
 
 .wrap {
@@ -301,12 +302,7 @@ p {
   top: 0;
   z-index: 50;
   background: var(--ink);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-2) var(--ease-ctl);
-}
-
-.site-header[data-scrolled="true"] {
-  border-bottom-color: var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .header-inner {
@@ -340,6 +336,7 @@ p {
 .logo svg {
   width: 28px;
   height: 28px;
+  color: var(--lime);
 }
 
 .logo-word {
@@ -455,7 +452,7 @@ p {
 
 .hero .h1 {
   margin-bottom: 32px;
-  font-size: clamp(54px, 8.4vw, 132px);
+  font-size: clamp(54px, 7.6vw, 110px);
 }
 
 .hero-lead {
@@ -485,9 +482,9 @@ p {
 .hero-mark {
   position: absolute;
   z-index: -1;
-  top: clamp(-8px, 1vw, 24px);
+  top: clamp(8px, 2vw, 32px);
   right: var(--gutter);
-  width: min(42vw, 620px);
+  width: min(36vw, 500px);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -554,29 +551,6 @@ html[data-intro] .hero-mark::after {
   image-rendering: pixelated;
 }
 
-/* Registration marks: one inline SVG, drawn in with stroke-dashoffset. */
-.hero-marks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.hero-marks use {
-  stroke: var(--rule);
-  stroke-width: 1;
-  fill: none;
-  stroke-dasharray: 1;
-  animation: draw 600ms var(--ease) 200ms both;
-}
-
-.hero-marks .is-muted {
-  stroke: var(--muted);
-  opacity: 0.7;
-}
-
 @keyframes parallax-out {
   to {
     transform: translate3d(0, 120px, 0);
@@ -595,6 +569,7 @@ html[data-intro] .hero-mark::after {
   display: block;
   width: 100%;
   height: 100%;
+  image-rendering: pixelated;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -606,7 +581,7 @@ html[data-intro] .hero-mark::after {
 }
 
 .hero-copy .h1 {
-  max-width: 8.2em;
+  max-width: none;
 }
 
 .h1 .is-accent {
@@ -643,10 +618,9 @@ html[data-intro] .hero-mark::after {
     z-index: 0;
     top: auto;
     right: auto;
-    width: 84vw;
-    margin: -16px -12vw -56px auto;
-    max-width: 460px;
-    opacity: 0.95;
+    align-self: flex-end;
+    width: min(54vw, 220px);
+    margin: -8px 0 8px;
   }
   .hero-wrap {
     min-height: calc(100svh - var(--header-h));
@@ -691,15 +665,30 @@ html[data-intro] .hero-mark::after {
     border-color var(--dur-1) var(--ease-ctl);
 }
 
-.chip-link span {
+.chip-link .chip-index {
+  color: var(--muted);
+}
+
+.chip-name {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  transition: color var(--dur-1) var(--ease-ctl);
+}
+
+.chip-arrow {
+  margin-left: auto;
+  color: var(--lime);
+  flex: none;
+}
+
+.chip-link:hover .chip-name {
   color: var(--lime);
 }
 
 @media (max-width: 899px) {
   .chip-link {
-    flex-wrap: wrap;
-    gap: 0 8px;
-    align-content: center;
+    gap: 0 12px;
   }
 }
 
@@ -745,7 +734,7 @@ html[data-intro] .hero-mark::after {
 /* Opening timeline from first paint: eyebrow 0, words 120, key 150 to 1050, CTA 700, chips 850 to 1170. Mirrors HERO in lib/motion.ts. */
 .hero .wi {
   animation: rise 600ms var(--ease) both;
-  animation-delay: calc(120ms + var(--i) * var(--stagger-word));
+  animation-delay: calc(100ms + var(--i) * 35ms);
 }
 
 .hero-eyebrow {
@@ -1478,7 +1467,6 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero-eyebrow,
   .hero-lead,
   .hero-sub,
-  .hero-marks use,
   .chips li {
     animation: none;
   }
@@ -1674,7 +1662,6 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
 /* Keep the main thread free while the dither transition runs. */
 html[data-transition] .hero-mark,
 html[data-transition] .hero-mark::after,
-html[data-transition] .hero-marks use,
 html[data-transition] .key-img,
 html[data-transition] .key-stage,
 html[data-transition] .hero-mark-float,
