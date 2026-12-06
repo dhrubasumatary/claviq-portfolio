@@ -23,7 +23,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Claviq | Find. Win. Keep.",
-  description: "Early Claviq Revenue Engine prototypes for five industries, shown with sample data. AI for revenue growth.",
+  description: "Claviq prototypes for five industries, built on sample data. AI for revenue growth.",
   robots: { index: false, follow: false },
 };
 
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <MotionProvider>
           <TransitionProvider>
-            <a className="skip-link mono-ui" href="#prototypes">
+            <a className="skip-link" href="#prototypes">
               Skip to prototypes
             </a>
             <Header />

@@ -23,11 +23,11 @@ export function PrototypeCard({ p }: { p: Prototype }) {
         )}
       </div>
       <div className="card-body">
-        <p className="mono card-label">{p.index}</p>
         <h3 className="card-title" id={`title-${p.id}`}>
           {p.industry}
         </h3>
         <p className="card-copy">{p.valueProp}</p>
+        {!live && <p className="card-status">Demo coming</p>}
       </div>
       {live && (
         <div className="card-action">

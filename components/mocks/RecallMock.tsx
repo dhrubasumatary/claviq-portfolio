@@ -55,6 +55,10 @@ export function RecallMock() {
           <span className="draft-k">Draft to Tom</span>
           Hi Tom, it is time for your check-up. Tue 14 at 09:30 or Wed 15 at 16:00?
         </p>
+        <div className="board-foot">
+          <span className="board-foot-k">Next free slot</span>
+          <span className="board-foot-v">Tue 14, 09:30</span>
+        </div>
       </MockWindow>
     </div>
   );

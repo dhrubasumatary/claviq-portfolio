@@ -10,7 +10,6 @@ export type MockKind = "recall" | "enquiry" | "reorder" | "pipeline" | "desk";
 
 export interface Prototype {
   id: PrototypeId;
-  index: "01" | "02" | "03" | "04" | "05";
   industry: string;
   valueProp: string;
   url: string;
@@ -23,45 +22,40 @@ export interface Prototype {
 export const prototypes: Prototype[] = [
   {
     id: "healthcare",
-    index: "01",
     industry: "Healthcare",
-    valueProp: "Recall reminders with the next free slot.",
+    valueProp: "Recall reminders that offer the next free slot.",
     url: "",
     preview: "",
     mock: "recall",
   },
   {
     id: "real-estate",
-    index: "02",
     industry: "Real Estate",
-    valueProp: "Instant replies with viewing times.",
+    valueProp: "Instant replies that offer viewing times.",
     url: "",
     preview: "",
     mock: "enquiry",
   },
   {
     id: "consumer-d2c",
-    index: "03",
     industry: "Consumer / D2C",
-    valueProp: "A reorder nudge before stock runs out.",
+    valueProp: "A reorder message before the customer runs out.",
     url: "",
     preview: "",
     mock: "reorder",
   },
   {
     id: "financial-services",
-    index: "04",
     industry: "Financial Services",
-    valueProp: "Follow-up that books the advisor meeting.",
+    valueProp: "Follow-ups that book the advisor meeting.",
     url: "",
     preview: "",
     mock: "pipeline",
   },
   {
     id: "government",
-    index: "05",
     industry: "Government Services",
-    valueProp: "Answers with the documents needed.",
+    valueProp: "Answers that list the documents people need.",
     url: "",
     preview: "",
     mock: "desk",
@@ -75,7 +69,6 @@ function validate(list: Prototype[]) {
   if (list.length !== 5) throw new Error(`Expected exactly 5 prototypes, got ${list.length}`);
   list.forEach((p, i) => {
     if (p.id !== IDS[i]) throw new Error(`Prototype ${i + 1} must be "${IDS[i]}", got "${p.id}"`);
-    if (p.index !== String(i + 1).padStart(2, "0")) throw new Error(`${p.id}: index must match position, expected "${String(i + 1).padStart(2, "0")}"`);
     if (p.url !== "" && !/^https:\/\/[^/\s]+/.test(p.url)) throw new Error(`${p.id}: url must be empty or an absolute https:// URL with a host`);
     if (p.preview !== "" && !p.preview.startsWith("/previews/")) throw new Error(`${p.id}: preview must be empty or start with /previews/`);
     if (p.preview !== "" && !p.previewSize) throw new Error(`${p.id}: previewSize is required when preview is set`);

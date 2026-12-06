@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 import { TransitionLink } from "./TransitionLink";
 
 const ITEMS = [
-  { id: "intro", label: "01 Intro" },
-  { id: "prototypes", label: "02 Prototypes" },
-  { id: "method", label: "03 Method" },
-  { id: "contact", label: "04 Contact" },
+  { id: "prototypes", label: "Prototypes" },
+  { id: "method", label: "How it works" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
 /** Scroll-spy index. The current section gets aria-current. */
@@ -30,7 +29,7 @@ export function HeaderIndex() {
     const update = () => {
       raf = 0;
       const line = window.innerHeight * 0.55;
-      let current: string = ITEMS[0].id;
+      let current = "";
       for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
       setCurrent(current);
     };

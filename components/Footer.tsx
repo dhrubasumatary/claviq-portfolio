@@ -12,14 +12,14 @@ export function Footer() {
             <p className="footer-line">AI for revenue growth.</p>
           </div>
           <div className="footer-col">
-            <p className="mono footer-h">Offices</p>
+            <p className="footer-h">Offices</p>
             <ul>
               <li>Guwahati, Assam</li>
               <li>Orlando, Florida</li>
             </ul>
           </div>
           <div className="footer-col footer-cta">
-            <p className="mono footer-h">Contact</p>
+            <p className="footer-h">Contact</p>
             <a className="footer-cta-link" href="mailto:sales@claviq.ai">
               <span className="footer-cta-mail">
                 sales@claviq.ai <Arrow />
@@ -38,8 +38,8 @@ export function Footer() {
         </p>
         </div>
         <div className="footer-meta">
-          <p className="mono">© 2026 Claviq Private Limited</p>
-          <TransitionLink className="mono footer-top" href="/#intro" short>
+          <p className="footer-copy">© 2026 Claviq Private Limited</p>
+          <TransitionLink className="footer-top" href="/#intro" short>
             Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
           </TransitionLink>
         </div>

@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { TransitionLink } from "./TransitionLink";
 
 const LINKS = [
-  { href: "/#intro", label: "01 Intro" },
-  { href: "/#prototypes", label: "02 Prototypes" },
-  { href: "/#method", label: "03 Method" },
-  { href: "/#contact", label: "04 Contact" },
+  { href: "/#prototypes", label: "Prototypes" },
+  { href: "/#method", label: "How it works" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-/** Menu toggle for widths below 900px. Same four anchors as the desktop index, plus the email. */
+/** Menu toggle for widths below 900px. Same anchors as the desktop nav, plus the email. */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -39,7 +38,7 @@ export function MobileMenu() {
       <button
         ref={btn}
         type="button"
-        className="menu-btn mono"
+        className="menu-btn"
         aria-expanded={open}
         aria-controls="mobile-menu-panel"
         onClick={() => setOpen((v) => !v)}

@@ -8,12 +8,11 @@ export function Showcase() {
     <section id="prototypes" tabIndex={-1} className="showcase" data-section data-cover="paper" aria-labelledby="prototypes-title">
       <div className="wrap">
         <header className="grid12 section-head">
-          <p className="mono section-label">02 / Prototypes</p>
           <h2 id="prototypes-title" className="h2" data-reveal="words">
-            <SplitWords text="One prototype per industry." />
+            <SplitWords text="Pick your industry." />
           </h2>
           <p className="section-note" data-reveal="up">
-            Demo links to follow.
+            Live demos are coming. For now, these run on sample data.
           </p>
         </header>
         <CardsRow>

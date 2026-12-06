@@ -41,6 +41,16 @@ export function EnquiryMock() {
             <span className="chip" data-s="4">Replied</span>
             <span className="chip chip-live" data-s="5">Viewing requested</span>
           </div>
+          <div className="who who-earlier">
+            <span className="who-name">Anita M.</span>
+            <span className="chip">Phone call</span>
+            <span className="who-time">Fri 17:20</span>
+            <span className="chip chip-live">Viewing booked</span>
+          </div>
+        </div>
+        <div className="board-foot">
+          <span className="board-foot-k">Next viewing</span>
+          <span className="board-foot-v">Sat 11:00, Beltola</span>
         </div>
       </MockWindow>
     </div>
