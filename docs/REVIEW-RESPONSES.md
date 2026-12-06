@@ -64,7 +64,7 @@ One row per inline comment from cubic-dev-ai on [PR #3](https://github.com/dhrub
 | 58 | `lib/key.ts:36` | The shaft starts inside the bow's solid ring, and `fill-rule="evenodd"` cancels that overlap. | Outdated. The key is a pre-rendered 3D PNG from `scripts/gen-key-3d.mjs`; no `evenodd` path ships. |
 | 59 | `docs/VERIFICATION.md:75` | This paragraph contradicts itself: it says the 40%-visible headline change moved observed LCP to first paint, then says that change was reverted, yet the committed build's observed LCP is reported as . | Fixed (a202f12). VERIFICATION.md states both changes were reverted and that the committed build reaches observed LCP at first paint without them. |
 | 60 | `components/motion/HeaderIndex.tsx:45` | The effect runs once with `[]` deps and bails out when `#intro` is missing. | Fixed (0a00637). HeaderIndex re-binds on pathname change, so returning from the 404 page restores the scroll-spy. |
-| 61 | `docs/research/vercel-skills-audit.md:38` | The empty-url card text is "Demo link shared on request" (components/PrototypeCard.tsx), not "Link coming soon". | Deferred. Audit notes under `docs/research/`; the card copy is now 'Demo on request'. |
+| 61 | `docs/research/vercel-skills-audit.md:38` | The empty-url card text is "Demo link shared on request" (components/PrototypeCard.tsx), not "Link coming soon". | Deferred. Audit notes under `docs/research/`; the empty-url label was removed from the card in the final-push copy pass, so the section note carries the message. |
 | 62 | `scripts/verify.mjs:107` | This regex no longer proves the H1 contains the heading text. | Fixed (0a00637). The A13 check reads the H1 text from `Hero.tsx` and requires it in the H1's sr-only span in server HTML. |
 | 63 | `lib/motion.ts:10` | `DUR.arrow` is now 300 but nothing reads it, and the CSS arrow timing is a hardcoded `300ms` literal. | Fixed (a202f12). `lib/motion.ts` comment ties `DUR.arrow` to the 300 ms CSS literal; PLAN.md drift is covered by its header note. |
 | 64 | `components/CloseBand.tsx:12` | The new close-band copy no longer matches the spec in `PLAN.md` (line 128 still lists "Prepared exclusively for client review." and "Talk to Claviq"). | Fixed (a202f12). Covered by the PLAN.md header note; the shipped copy is in `CloseBand.tsx`. |
@@ -109,7 +109,47 @@ One row per inline comment from cubic-dev-ai on [PR #3](https://github.com/dhrub
 | 103 | `docs/research/ELEVATE.md:9` | The measured tables cite probe scripts that are not in the repo (`.scratch/*.mjs`, `.scratch/before/`), so reviewers cannot reproduce the numbers. | Deferred. The probes live in the scratch area; committing them is left for a later pass. |
 | 104 | `scripts/compare.mjs:57` | The caption shows the full region height, but the image is silently cropped at `MAX_H`. | Fixed (a202f12). compare captions say 'cropped at 1400' when a region is taller than `MAX_H`. |
 | 105 | `scripts/compare.mjs:20` | `AREAS` entries are not trimmed or validated. | Fixed (a920cf9). AREAS entries are trimmed and unknown names fail before any capture. |
-| 106 | `components/PrototypeCard.tsx:41` | The empty-URL card state now tells visitors “Demo link to follow,” but no link is available and the documented flow is to share demos on request. | Fixed (e32e707). Card label reads 'Demo on request'. |
+| 106 | `components/PrototypeCard.tsx:41` | The empty-URL card state now tells visitors “Demo link to follow,” but no link is available and the documented flow is to share demos on request. | Fixed (e32e707) with a label, then the label was removed in the final-push copy pass: `PrototypeCard.tsx` renders no label for an empty URL and the section note carries the message. |
 | 107 | `docs/COMPARISON.md:17` | This comparison attributes its baseline scores to a review file that is not committed, leaving the evidence unverifiable for anyone reading the repository. | Deferred. The review file lives under `.agents/tasks/` in this repo; COMPARISON.md is reworked in a later feature. |
 | 108 | `lib/key.ts:7` | The engraved mark is rendered at `21 / 6.3 = 3.33` units, not the source logo's 3-unit stroke, so it is visibly heavier than the header mark. | Declined, documented (a202f12) in `lib/key.ts`: the heavier 21 stroke is intentional so the groove reads on the lit key. |
 | 109 | `lib/heroVeil.ts:5` | `BIT` now maps about 35 local units beyond the key’s shaft endpoint, so the dither distance field is no longer anchored at the key tip. | Fixed (c8a89ee). `BIT` is `{ x: 0.851, y: 0.746 }`, the shaft end. |
+
+## Review 6210218817 (2026-12-06T11:03:24Z)
+
+The latest cubic-dev-ai review on PR #3 ("12 existing issues remain and 28 new issues found across 92 files"). Its body lists 32 unresolved items. The triage in `.agents/tasks/task-claviq-critic-fix/cubic-triage.md` merges four of them into two rows, so there are 27 rows below. Sub-agents cannot post GitHub replies, so these are the replies to post.
+
+Counts: 24 fixed, 1 already fixed, 2 invalid, 0 deferred.
+
+Commits: code and scripts a56d2c7, docs and generated tables a209f3a, repo hygiene 2b33a65, this section in the commit that adds it.
+
+| # | Where | Resolution |
+| --- | --- | --- |
+| 1 | Recall chip stacks two labels on hover (`RecallMock.tsx`, `MockWindow.tsx`, `globals.css`) | Fixed (a56d2c7). `flip-a` is gone. On hover every `.cs` of a flip chip fades, so only "Booked" shows whatever the demo state is. Checked in Playwright at 1440 by hovering Tom's card during the demo: Tom's chip showed only "Booked" in 7 samples over about 2.5 s (`docs/screenshots/1440-hover-recall-mid-demo.jpg`). |
+| 2 | 900 to 1279px `.chip-name` override | Already fixed. The rule was removed in the hero rework (39ca4e4); only the base, 599px and 399px rules remain. |
+| 3 | `HeroMark.tsx:44` lint directive | Invalid. `npx eslint components/HeroMark.tsx` prints nothing, so there is no warning to suppress. |
+| 4 | `lib/heroVeil.ts` `waitForCssVeil` can poll forever | Fixed (a56d2c7). The poll calls `onDone()` once `HERO.failsafe` (1900 ms) has passed since it started. |
+| 5 | `RecallMock.tsx` `final: number`, `next?: string` | Fixed (a56d2c7). `type State = 0 \| 1 \| 2 \| 3`, `final: State`, `next` is typed from `STEPS`, and the visible state count comes from `STEPS.indexOf(next)`. |
+| 6 | `RecallMock.tsx` beats keyed by name strings | Fixed (a56d2c7). Beats use names taken from `ROWS`, so a renamed row cannot silently stop animating. |
+| 7 | `PipelineMock.tsx` `k.who === "Dev R."` | Fixed (a56d2c7). The card carries `fly: true` and the flag is rendered from it. |
+| 8 | `verify.mjs` A26 crashes on a card with an `<img>` preview | Fixed (a56d2c7). `p.querySelector('.mock')?.scrollHeight`. |
+| 9 | `wordcount.mjs` falls back to an undeclared `playwright` | Fixed (a56d2c7). It requires `VERIFY_PW` and throws a clear message, like `compare.mjs`. `node scripts/wordcount.mjs` now runs. |
+| 10 | `wordcount.mjs` counts headings as zero words | Fixed (a56d2c7). It drops `.sr-only` and `aria-hidden` nodes except the `.line` spans that hold the visible heading words. |
+| 11 | `verify-live-card.mjs` hangs if `pointerenter` never fires | Fixed (a56d2c7). A 3 s timeout resolves the promise with `ms: null`, which fails A20. |
+| 12 | A22 strip check is a tautology | Fixed (a56d2c7). The first and last frames must differ. |
+| 13 | A22 end state equals the static state without a demo | Fixed (a56d2c7). A MutationObserver records every mock that gets `data-demo="run"`, and all five must have run. |
+| 14 | A22 reduced motion name over-claims | Fixed (a56d2c7). Renamed to "demos never arm". The demo checks are now numbered A31 so they no longer share A22 with the copy review in VERIFICATION.md. |
+| 15 | `COPY-WORDCOUNT.md` Method 58 and "five" sample lines | Fixed (a209f3a). The table is generated from `docs/wordcount-results.json`, and the text says six sample lines. |
+| 16 | Hero lead reworded after the last count | Fixed (a209f3a). Same generated table. |
+| 17 | `VERIFICATION.md` 147.6 KB against 151.7 KB in the JSON | Fixed (a209f3a). The A16 row no longer quotes a size; the figure is generated from `verify-results.json`. |
+| 18 | `VERIFICATION.md` stops at A22, JSON has A25 to A28 | Fixed (a209f3a). A generated table lists every check in the recorded run. |
+| 19 | `VERIFICATION.md` A9 mean 1.74 ms against 1.94 ms in the JSON | Fixed (a209f3a). The A9 row quotes the gate only and the measured values are generated. A9 is noisy: it also failed on the unchanged base build in this pass. |
+| 20 | `COMPARISON.md` Method BETTER in the v2 and FEAT-007 columns | Fixed (a209f3a). Restored `EQUAL / EQUAL` in both, as the earlier reviewer wrote it. BETTER stays only in the final-push column. |
+| 21 | `COMPARISON.md` Copy BETTER with no verdict | Fixed (a209f3a). The cell now reads EQUAL, matching the Copy section's verdict. |
+| 22 | `COMPARISON.md` "131 words" against 156 | Fixed (a209f3a). The number is removed and the section points to `COPY-WORDCOUNT.md`. |
+| 23 | `COMPARISON.md` Method 539px against 651px | Fixed (a209f3a). Now 651px. |
+| 24 | `COMPARISON.md` "adds one tab stop on desktop too" | Fixed (a209f3a). The scroller is one tab stop on phones only. |
+| 25 | "Every maintained script under `scripts/` now requires `VERIFY_PW`" | Fixed (a56d2c7). The sentence became true once `wordcount.mjs` required it. Every script that uses Playwright now does. |
+| 26 | "reported as ." in row 59 | Invalid. The gap is in the quoted cubic comment, not in our resolution. The quote is kept as written. |
+| 27 | Rows 61 and 106 say the label reads "Demo on request" | Fixed (this commit). Both rows now say the label was removed in the final-push copy pass and the section note carries the message. |
+
+Repo hygiene from the same triage: `.scratch*/` is ignored and `docs/screenshots/before` is no longer tracked (2b33a65). The rest of `docs/screenshots` is still tracked.
