@@ -23,26 +23,19 @@ export function PrototypeCard({ p }: { p: Prototype }) {
         )}
       </div>
       <div className="card-body">
-        <p className="mono card-label">
-          {p.index} / {p.industry}
-        </p>
+        <p className="mono card-label">{p.index}</p>
         <h3 className="card-title" id={`title-${p.id}`}>
           {p.industry}
         </h3>
         <p className="card-copy">{p.valueProp}</p>
       </div>
-      <div className="card-action">
-        {live ? (
+      {live && (
+        <div className="card-action">
           <span className="mono-ui card-launch">
             Launch prototype <Arrow />
           </span>
-        ) : (
-          <span className="mono-ui card-soon">
-            <span className="card-soon-mark" aria-hidden="true" />
-            Demo on request
-          </span>
-        )}
-      </div>
+        </div>
+      )}
     </>
   );
 

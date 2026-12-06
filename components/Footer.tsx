@@ -1,7 +1,6 @@
 import { TransitionLink } from "./motion/TransitionLink";
 import { Arrow } from "./Arrow";
 import { Logo } from "./Logo";
-import { prototypes } from "@/lib/prototypes";
 
 export function Footer() {
   return (
@@ -12,18 +11,6 @@ export function Footer() {
             <Logo />
             <p className="footer-line">AI for revenue growth.</p>
           </div>
-          <nav className="footer-col" aria-label="Prototypes">
-            <p className="mono footer-h">Prototypes</p>
-            <ul>
-              {prototypes.map((p) => (
-                <li key={p.id}>
-                  <TransitionLink className="text-link" href={`/#card-${p.id}`} short>
-                    {p.industry}
-                  </TransitionLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <div className="footer-col">
             <p className="mono footer-h">Offices</p>
             <ul>
@@ -39,9 +26,6 @@ export function Footer() {
               </span>
             </a>
           </div>
-          <TransitionLink className="mono footer-top" href="/#intro" short>
-            Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
-          </TransitionLink>
         </div>
         <div className="footer-stage">
         <p className="footer-word" data-reveal="mask">
@@ -55,6 +39,9 @@ export function Footer() {
         </div>
         <div className="footer-meta">
           <p className="mono">© 2026 Claviq Private Limited</p>
+          <TransitionLink className="mono footer-top" href="/#intro" short>
+            Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
+          </TransitionLink>
         </div>
       </div>
     </footer>

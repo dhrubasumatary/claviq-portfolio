@@ -911,7 +911,7 @@ html[data-intro] .hero-mark::after {
 }
 
 .card-label {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .card-title {
@@ -1502,14 +1502,15 @@ html[data-intro] .hero-mark::after {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
+    align-items: center;
     column-gap: clamp(24px, 3vw, 48px);
   }
   .cards > li:last-child:nth-child(odd) .preview {
     grid-row: 1 / span 2;
   }
   .cards > li:last-child:nth-child(odd) .card-body {
-    align-self: end;
-    padding: 0 0 24px;
+    align-self: center;
+    padding: 0;
   }
   .cards > li:last-child:nth-child(odd) .card-action {
     margin-top: 0;
@@ -1766,19 +1767,14 @@ html[data-intro] .hero-mark::after {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  justify-self: start;
   padding: 10px 0;
   color: var(--paper);
 }
 
 @media (min-width: 900px) {
   .footer-dir {
-    grid-template-columns: 4fr 2.4fr 2.4fr 3.2fr;
+    grid-template-columns: 5fr 3fr 4fr;
     gap: 32px var(--col-gap);
-  }
-  .footer-top {
-    grid-column: 1 / -1;
-    justify-self: end;
   }
 }
 
@@ -1820,7 +1816,7 @@ html[data-intro] .hero-mark::after {
 
 .footer-word {
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(88px, 26.2vw, 377px);
+  font-size: 42cqw; /* "claviq." is 2.36em wide at this tracking, so it fills the container */
   font-weight: 500;
   letter-spacing: -0.088em;
   line-height: 0.96;
@@ -2030,12 +2026,23 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   }
 }
 
+/* Phones: chips become a compact two-column grid so the hero holds the first fold. The odd fifth spans both. */
 @media (max-width: 599px) {
-  .chips ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .chip-link {
     min-height: 48px;
+    gap: 6px;
+  }
+  .chip-link .chip-index {
+    font-size: 11px;
+    flex: none;
+    white-space: nowrap;
+  }
+  .chip-name {
+    font-size: 16px;
+    line-height: 1.15;
+  }
+  .chip-arrow {
+    display: none;
   }
 }
 
@@ -2237,6 +2244,7 @@ html[data-transition] .hero-mark-float {
 
 .footer-stage {
   position: relative;
+  container-type: inline-size;
 }
 
 
@@ -2245,4 +2253,65 @@ html[data-transition] .hero-mark-float {
   .hero .h1 {
     font-size: clamp(46px, 13.8vw, 54px);
   }
+}
+
+/* Below desktop the well is a window onto the mock: capped height, hard edge (house rules ban gradients and shadows), so five cards stay a short scroll. */
+@media (max-width: 899px) {
+  .preview {
+    max-height: 260px;
+    align-items: start;
+  }
+  .card-body {
+    padding: 16px 0 4px;
+  }
+  .card-label {
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+  .cards {
+    gap: 16px;
+  }
+}
+
+/* Method: tighter steps, no dead bands. */
+.method {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.step {
+  padding: 24px 0 8px;
+}
+.step-n {
+  margin-bottom: clamp(20px, 2vw, 28px);
+}
+@media (max-width: 599px) {
+  .step {
+    padding: 20px 0 12px;
+  }
+}
+
+/* Phones: smaller key and tighter rhythm so the hero, CTA and all five chips sit in the first fold. */
+@media (max-width: 599px) {
+  .hero-mark {
+    width: min(50vw, 200px);
+    margin: -4px 0 0;
+  }
+  .hero-lead {
+    margin-bottom: 24px;
+  }
+  .hero-wrap {
+    row-gap: 20px;
+  }
+  .chip-link {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+}
+.method .section-head {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.method .steps {
+  margin-top: 0;
 }

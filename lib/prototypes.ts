@@ -60,8 +60,8 @@ export const prototypes: Prototype[] = [
   {
     id: "government",
     index: "05",
-    industry: "Government",
-    valueProp: "Service answers with the documents needed.",
+    industry: "Government Services",
+    valueProp: "Answers with the documents needed.",
     url: "",
     preview: "",
     mock: "desk",
