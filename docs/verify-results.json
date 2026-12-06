@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 976.4000000059605
+      "settledAt": 963.8000000000466
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 23 ms after click"
+    "detail": "first non-transparent canvas frame 22 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 756 ms"
+    "detail": "click to canvas hidden 747 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -102,7 +102,7 @@
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 691,
+      "totalMsFromFirstClick": 688,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.600000001490116,
+      "ms": 5.199999999953434,
       "shown": false
     }
   },
@@ -157,12 +157,12 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 25 ms after click"
+    "detail": "first non-transparent canvas frame 26 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 642 ms"
+    "detail": "click to canvas hidden 643 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -177,20 +177,20 @@
       "margin": 68,
       "focus": "prototypes-title",
       "ok": true,
-      "scrollY": 792
+      "scrollY": 782
     }
   },
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 58 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 42 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 601,
+      "totalMsFromFirstClick": 580,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 6.100000001490116,
+      "ms": 5.5,
       "shown": false
     }
   },
@@ -209,7 +209,7 @@
       "canvasEver": false,
       "anims": 0,
       "hidden": 0,
-      "y": 792,
+      "y": 782,
       "focus": "prototypes-title",
       "top": 68
     }
@@ -219,13 +219,13 @@
     "pass": true,
     "detail": {
       "frames": 44,
-      "mean_ms": 1.76,
+      "mean_ms": 1.63,
       "max_ms": 5.5,
       "max_at_frame": 22,
       "median_ms": 1.1,
       "over_6ms": 0,
       "swap_frame_ms": [
-        8.6
+        9
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -249,9 +249,9 @@
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
         "05 /Government Services [2px solid (208, 236, 145)]",
-        "Prototypes, swipe for more [2px solid (17, 19, 15)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
-        "sales@claviq.ai [2px solid (208, 236, 145)]"
+        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "Back to top [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -281,7 +281,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 195.79999999701977,
+      "ms": 196.30000000004657,
       "col": "rgb(92,102,75)"
     }
   },
@@ -289,7 +289,7 @@
     "id": "A16 first-load JS for / (script tags in HTML, gzip)",
     "pass": true,
     "detail": {
-      "totalKB": 151.3,
+      "totalKB": 151.5,
       "chunks": 7,
       "containsGsap": [
         "0cttevf2ck2_x.js 10.7KB"
@@ -392,7 +392,7 @@
     "pass": true,
     "detail": {
       "cards": 1069,
-      "hero": 791,
+      "hero": 781,
       "cropped": false
     }
   },
@@ -401,7 +401,7 @@
     "pass": true,
     "detail": {
       "cards": 1069,
-      "hero": 764,
+      "hero": 754,
       "cropped": false
     }
   },
@@ -427,18 +427,105 @@
     }
   },
   {
+    "id": "A28 card widths, chip lines and cards tab stop at 390",
+    "pass": true,
+    "detail": {
+      "widths": [
+        287,
+        287,
+        287,
+        287,
+        287
+      ],
+      "chips": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scrolls": true,
+      "tab": "0"
+    }
+  },
+  {
+    "id": "A28 card widths, chip lines and cards tab stop at 360",
+    "pass": true,
+    "detail": {
+      "widths": [
+        262,
+        262,
+        262,
+        262,
+        262
+      ],
+      "chips": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scrolls": true,
+      "tab": "0"
+    }
+  },
+  {
+    "id": "A28 card widths, chip lines and cards tab stop at 1440",
+    "pass": true,
+    "detail": {
+      "widths": [
+        649,
+        649,
+        649,
+        649,
+        649
+      ],
+      "chips": [
+        57,
+        57,
+        57,
+        57,
+        57
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scrolls": false,
+      "tab": null
+    }
+  },
+  {
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 101,
+      "screencastFrames": 103,
       "picked": [
-        "0->-1",
-        "100->99",
-        "200->199",
-        "320->315",
-        "450->449",
-        "600->599",
-        "720->715"
+        "0->0",
+        "100->100",
+        "200->200",
+        "320->317",
+        "450->450",
+        "600->600",
+        "720->717"
       ]
     }
   },
@@ -448,13 +535,13 @@
     "detail": {
       "screencastFrames": 122,
       "picked": [
-        "0->-2",
-        "100->98",
-        "200->198",
-        "320->314",
-        "450->448",
-        "600->598",
-        "720->714"
+        "0->-1",
+        "100->99",
+        "200->199",
+        "320->315",
+        "450->449",
+        "600->599",
+        "720->715"
       ]
     }
   }
