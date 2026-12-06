@@ -15,7 +15,7 @@ export function Showcase() {
             Demo links to follow.
           </p>
         </header>
-        <ul className="cards">
+        <ul className="cards" tabIndex={0} aria-label="Prototypes, swipe for more">
           {prototypes.map((p) => (
             <PrototypeCard key={p.id} p={p} />
           ))}

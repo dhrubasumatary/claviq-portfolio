@@ -677,7 +677,7 @@ html[data-intro] .hero-mark::after {
 
 @media (min-width: 900px) {
   .chips ul {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr);
   }
   .chips li:last-child:nth-child(odd) {
     grid-column: auto;
@@ -699,6 +699,21 @@ html[data-intro] .hero-mark::after {
 
 .chip-link .chip-index {
   color: var(--muted);
+  flex: none;
+  white-space: nowrap;
+}
+
+.chip-name {
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .chip-name {
+    font-size: 16px;
+  }
+  .chip-arrow {
+    display: none;
+  }
 }
 
 .chip-name {
@@ -1492,28 +1507,12 @@ html[data-intro] .hero-mark::after {
   color: var(--muted);
 }
 
-/* Five cards: two columns, and the fifth spans both as a wide card (well left, copy right) so no card is orphaned */
+/* Five cards: two columns, and the fifth is the same size as the others, centred in the last row */
 @media (min-width: 900px) {
   .cards > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-  }
-  .cards > li:last-child:nth-child(odd) .card:not(.card-live),
-  .cards > li:last-child:nth-child(odd) .card-link {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    column-gap: clamp(24px, 3vw, 48px);
-  }
-  .cards > li:last-child:nth-child(odd) .preview {
-    grid-row: 1 / span 2;
-  }
-  .cards > li:last-child:nth-child(odd) .card-body {
-    align-self: center;
-    padding: 0;
-  }
-  .cards > li:last-child:nth-child(odd) .card-action {
-    margin-top: 0;
+    width: calc(50% - 12px);
+    justify-self: center;
   }
 }
 
@@ -1575,6 +1574,12 @@ html[data-intro] .hero-mark::after {
   }
   .bubble {
     max-width: 92%;
+  }
+  /* One well height for all five, so each mock drops what the phone cannot hold instead of being cropped */
+  .mock-pipeline .col:first-child,
+  .mock-desk .chat-head,
+  .mock-desk .who {
+    display: none;
   }
 }
 /* Card hover, fine pointers only */
@@ -2040,6 +2045,7 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .chip-name {
     font-size: 16px;
     line-height: 1.15;
+    white-space: normal;
   }
   .chip-arrow {
     display: none;
@@ -2255,11 +2261,28 @@ html[data-transition] .hero-mark-float {
   }
 }
 
-/* Below desktop the well is a window onto the mock: capped height, hard edge (house rules ban gradients and shadows), so five cards stay a short scroll. */
+/* Below desktop the five cards sit in one swipeable row (scroll-snap, the next card peeks). The page stays a short
+   scroll and the mocks are never cropped. Native scrollbar doubles as the progress cue, so no gradient fade is needed. */
 @media (max-width: 899px) {
+  .cards {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 14px;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--lime) var(--rule);
+  }
+  .cards > li {
+    flex: 0 0 min(84%, 420px);
+    scroll-snap-align: start;
+  }
   .preview {
-    max-height: 260px;
-    align-items: start;
+    min-height: 0;
+    height: var(--well, 456px);
   }
   .card-body {
     padding: 16px 0 4px;
@@ -2270,9 +2293,6 @@ html[data-transition] .hero-mark-float {
   .card-title {
     font-size: 34px;
     margin-bottom: 8px;
-  }
-  .cards {
-    gap: 16px;
   }
 }
 
@@ -2314,4 +2334,51 @@ html[data-transition] .hero-mark-float {
 }
 .method .steps {
   margin-top: 0;
+}
+
+/* Method: each step ends with one concrete sample, so the column is never just a caption. */
+.step-ex {
+  margin: 28px 0 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.step-ex dt {
+  padding: 10px 14px 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.step-ex dd {
+  margin: 0;
+  padding: 4px 14px 12px;
+  color: var(--paper);
+}
+.step-ex dd + dt {
+  border-top: 1px solid var(--rule);
+}
+.step-ex .step-out {
+  color: var(--lime);
+}
+@media (max-width: 599px) {
+  .step {
+    padding: 16px 0 6px;
+  }
+  .step-n {
+    margin-bottom: 10px;
+  }
+  .step-h {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  .step-ex {
+    margin-top: 12px;
+  }
+  .step-ex dt {
+    padding-top: 8px;
+  }
+  .step-ex dd {
+    padding-bottom: 8px;
+  }
 }

@@ -282,6 +282,7 @@ export class TransitionEngine {
       const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
       const y = el.id === "intro" ? 0 : el.getBoundingClientRect().top + window.scrollY - margin;
       scrollToY(Math.max(0, Math.round(y)));
+      this.alignInRow(el);
       const hash = `#${el.id}`;
       if (window.location.hash !== hash) history.replaceState(history.state, "", hash);
       this.focusHeading(el, fade);
@@ -291,6 +292,16 @@ export class TransitionEngine {
       if (h1) this.focusHeading(h1, fade);
     }
     window.dispatchEvent(new Event("scroll"));
+  }
+
+  /** On phones the cards sit in a horizontal row: bring the target card to the row's start edge. */
+  private alignInRow(el: HTMLElement) {
+    const row = el.closest<HTMLElement>(".cards");
+    const item = el.closest<HTMLElement>("li");
+    if (!row || !item || row.scrollWidth <= row.clientWidth + 1) return;
+    const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    const left = row.scrollLeft + item.getBoundingClientRect().left - row.getBoundingClientRect().left - pad;
+    row.scrollTo({ left: Math.max(0, Math.round(left)), behavior: "instant" });
   }
 
   private focusHeading(el: HTMLElement, fade: boolean) {
