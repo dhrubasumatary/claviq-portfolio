@@ -1488,15 +1488,14 @@ html[data-intro] .hero-mark::after {
   }
   .r-via,
   .mock-enquiry .who-earlier,
-  .mock-enquiry .board-foot,
-  .mock-recall .board-foot {
+  .mock-enquiry .board-foot {
     display: none;
   }
   .r-row:nth-child(n + 4) {
     display: none;
   }
   .draft {
-    display: none;
+    padding: 8px 12px 10px;
   }
   .board {
     grid-template-columns: minmax(0, 1fr);
@@ -1638,7 +1637,7 @@ html[data-intro] .hero-mark::after {
 .close {
   background: var(--lime);
   color: var(--ink);
-  padding-block: clamp(64px, 6vw, 88px);
+  padding-block: clamp(48px, 5vw, 72px);
 }
 
 .close .wrap {
@@ -1649,7 +1648,7 @@ html[data-intro] .hero-mark::after {
 .close-grid {
   display: grid;
   gap: 32px;
-  align-items: end;
+  align-items: start;
 }
 
 @media (min-width: 900px) {
@@ -1662,7 +1661,7 @@ html[data-intro] .hero-mark::after {
   }
   .close-side {
     grid-column: 8 / -1;
-    padding-bottom: 0.4em;
+    padding-top: 0.6em;
   }
 }
 
@@ -2305,5 +2304,11 @@ html[data-transition] .hero-mark-float {
   }
   .step-ex dd {
     padding-bottom: 8px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .chips ul {
+    justify-content: space-between;
   }
 }
