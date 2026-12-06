@@ -64,6 +64,7 @@ export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => voi
     let play: IntersectionObserver | undefined;
     let armed = false;
     let started = false;
+    let giveUp = 0;
     const near = new IntersectionObserver(
       (entries) => {
         if (started) return;
@@ -86,6 +87,7 @@ export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => voi
             if (!hits.some((e) => e.isIntersecting)) return;
             play?.disconnect();
             near.disconnect();
+            clearTimeout(giveUp);
             started = true;
             let last = 0;
             for (const [ms, run] of beats) {
@@ -98,15 +100,30 @@ export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => voi
         );
         // On phones the well crops tall mocks, so the mock itself may never be 55% visible. Watch the well.
         play.observe(root.closest<HTMLElement>("[data-preview]") ?? root);
+        // Never leave a mock hidden: if it is not watched within 6 s of arming, show the finished state.
+        giveUp = window.setTimeout(() => {
+          if (started) return;
+          armed = false;
+          play?.disconnect();
+          reset();
+        }, 6000);
       },
-      { rootMargin: "60% 0px" },
+      { rootMargin: "25% 0px" },
     );
-    near.observe(root);
+    // A mock below the fold arms only after the first scroll, so a page captured without scrolling shows every mock
+    // finished. A mock already on screen at load plays straight away.
+    const r = root.getBoundingClientRect();
+    const onScreen = r.top < window.innerHeight && r.bottom > 0;
+    const watch = () => near.observe(root);
+    if (onScreen || window.scrollY > 0) watch();
+    else window.addEventListener("scroll", watch, { once: true, passive: true });
 
     return () => {
+      window.removeEventListener("scroll", watch);
       near.disconnect();
       play?.disconnect();
       timers.forEach(clearTimeout);
+      clearTimeout(giveUp);
       reset();
     };
     // beats and arm are module-level constants in every mock, so this runs once

@@ -140,6 +140,7 @@ p {
 }
 
 .skip-link {
+  font-size: 14px;
   position: fixed;
   top: 12px;
   left: var(--gutter);
@@ -182,12 +183,11 @@ p {
 /* Type */
 .mono,
 .mono-ui {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), sans-serif;
   font-weight: 400;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.4;
-  letter-spacing: 0.75px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -196,7 +196,7 @@ p {
 }
 
 .mono-ui {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .h1 {
@@ -310,6 +310,9 @@ p {
   grid-template-columns: 1fr auto;
   align-items: center;
   height: var(--header-h);
+  /* Same box as .wrap, so the logo shares the content's left edge at every width. */
+  max-width: 1440px;
+  margin-inline: auto;
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
@@ -373,11 +376,10 @@ p {
 }
 
 .header-index a {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
   line-height: 1.4;
-  letter-spacing: 0.75px;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -392,10 +394,9 @@ p {
 .header-mail {
   display: none;
   justify-self: end;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.75px;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
   padding: 12px 0;
 }
 
@@ -424,86 +425,50 @@ p {
    4. Hero
    ------------------------------------------------------------------ */
 .hero {
+  position: relative;
+  overflow: clip;
   background: var(--ink);
   scroll-margin-top: 0;
 }
 
+/* The hero is as tall as its content, capped at one screen. Key and headline share one grid, so no screen shape
+   can pull them apart. */
 .hero-wrap {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--header-h));
   padding-top: clamp(24px, 4vw, 56px);
+}
+
+/* Landscape screens: fill the first screen, capped, with the copy centred. Portrait screens (tablets, Android
+   "Desktop site") take the content's own height, so no band of empty ink can open up. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .hero-wrap {
+    min-height: min(calc(100svh - var(--header-h)), 46rem);
+  }
 }
 
 .hero-grid {
   flex: 1;
-  align-content: end;
-  row-gap: 32px;
-  padding-bottom: clamp(48px, 6vw, 88px);
+  align-content: center;
+  padding-bottom: clamp(32px, 5vw, 64px);
 }
 
 .hero-copy {
   grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-eyebrow {
-  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
 }
 
 .hero .h1 {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   font-size: clamp(54px, 7.6vw, 110px);
 }
 
 .hero-lead {
-  margin-bottom: 40px;
-}
-
-.hero {
-  position: relative;
-  overflow: clip;
-}
-
-.hero-wrap {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - var(--header-h));
-  padding-top: clamp(24px, 4vw, 56px);
-}
-
-.hero-grid {
-  flex: 1;
-  align-content: end;
-  row-gap: 32px;
-  padding-bottom: clamp(48px, 6vw, 88px);
-}
-
-.hero-copy {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-eyebrow {
-  margin-bottom: 28px;
-}
-
-.hero .h1 {
   margin-bottom: 32px;
-  font-size: clamp(54px, 7.6vw, 110px);
-}
-
-.hero-lead {
-  margin-bottom: 40px;
-}
-
-.hero {
-  position: relative;
-  overflow: clip;
 }
 
 /* Static film grain over the hero. No animation, no paint cost after first draw. */
@@ -516,19 +481,41 @@ p {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-.hero-wrap {
+/* Phones and small tablets: the key sits above the headline, right-aligned, and its empty lower edge overlaps the
+   headline's top so no gap opens between them. */
+.hero-mark {
   position: relative;
-  z-index: 1;
+  order: -1;
+  justify-self: end;
+  width: min(44vw, 176px);
+  aspect-ratio: 1;
+  margin-bottom: -12%;
+  pointer-events: none;
 }
 
-.hero-mark {
-  position: absolute;
-  z-index: -1;
-  top: clamp(8px, 4vw, 64px);
-  right: var(--gutter);
-  width: min(39vw, 560px);
-  aspect-ratio: 1;
-  pointer-events: none;
+@media (min-width: 600px) {
+  .hero-mark {
+    width: min(34vw, 260px);
+  }
+}
+
+/* From 900px the key stands to the right of the copy and is centred on it. */
+@media (min-width: 900px) {
+  .hero-copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    align-items: center;
+  }
+  .hero-copy > :not(.hero-mark) {
+    grid-column: 1;
+  }
+  .hero-mark {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: min(34vw, 520px);
+    margin: 0;
+  }
 }
 
 .hero-mark-float {
@@ -622,9 +609,6 @@ html[data-intro] .hero-mark::after {
   }
 }
 
-.hero-copy .h1 {
-  max-width: none;
-}
 
 .h1 .is-accent {
   color: var(--lime);
@@ -637,55 +621,21 @@ html[data-intro] .hero-mark::after {
   gap: 20px 32px;
 }
 
-@media (max-width: 899px) {
-  .hero-mark {
-    position: relative;
-    z-index: 0;
-    top: auto;
-    right: auto;
-    align-self: flex-end;
-    width: min(64vw, 256px);
-    margin: -8px 0 8px;
-  }
-  .hero-wrap {
-    min-height: calc(100svh - var(--header-h));
-  }
-}
 
-@media (min-width: 1100px) {
-  .hero-grid {
-    align-content: stretch;
-    grid-template-rows: 1fr;
-  }
-  .hero-copy {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    align-self: end;
-  }
-}
-
+/* One wrapped line of names. Each item is as wide as its own text, so long names can never run into the next one. */
 .chips ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--col-gap);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(24px, 3vw, 44px);
   border-top: 1px solid var(--rule);
 }
 
-.chips li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 900px) {
-  .chips ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr);
-  }
-  .chips li:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
+.chips li {
+  flex: none;
 }
 
 .chip-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 56px;
@@ -697,34 +647,18 @@ html[data-intro] .hero-mark::after {
     border-color var(--dur-1) var(--ease-ctl);
 }
 
-.chip-link .chip-index {
-  color: var(--muted);
-  flex: none;
-  white-space: nowrap;
-}
-
 .chip-name {
   white-space: nowrap;
 }
 
-@media (min-width: 900px) and (max-width: 1279px) {
-  .chip-name {
-    font-size: 16px;
-  }
-  .chip-arrow {
-    display: none;
-  }
-}
-
 .chip-name {
-  font-size: 20px;
+  font-size: 19px;
   letter-spacing: -0.02em;
   color: var(--paper);
   transition: color var(--dur-1) var(--ease-ctl);
 }
 
 .chip-arrow {
-  margin-left: auto;
   color: var(--lime);
   flex: none;
 }
@@ -733,11 +667,6 @@ html[data-intro] .hero-mark::after {
   color: var(--lime);
 }
 
-@media (max-width: 899px) {
-  .chip-link {
-    gap: 0 12px;
-  }
-}
 
 /* Load sequence: CSS only, runs before hydration. Text is never hidden by opacity. */
 @keyframes rise {
@@ -784,10 +713,6 @@ html[data-intro] .hero-mark::after {
   animation-delay: calc(120ms + var(--i) * 35ms); /* HERO.words */
 }
 
-.hero-eyebrow {
-  animation: fade 300ms var(--ease-ctl) both;
-}
-
 .hero-lead {
   animation: fade 400ms var(--ease-ctl) 300ms both;
 }
@@ -814,10 +739,6 @@ html[data-intro] .hero-mark::after {
   row-gap: 20px;
   align-items: end;
   margin-bottom: clamp(40px, 5vw, 72px);
-}
-
-.section-label {
-  grid-column: 1 / -1;
 }
 
 .section-head .h2 {
@@ -911,7 +832,7 @@ html[data-intro] .hero-mark::after {
   border: 1px solid var(--rule);
   background-color: var(--ink);
   display: grid;
-  place-items: center;
+  place-items: stretch;
 }
 
 .preview-img {
@@ -925,8 +846,10 @@ html[data-intro] .hero-mark::after {
   padding: 28px 0 24px;
 }
 
-.card-label {
-  margin-bottom: 12px;
+.card-status {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .card-title {
@@ -976,13 +899,16 @@ html[data-intro] .hero-mark::after {
   width: 100%;
   padding: 24px;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-items: stretch;
   font-size: 13px;
   line-height: 1.35;
   color: var(--paper);
 }
 
 .win {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 460px;
   background: var(--surface);
@@ -995,10 +921,9 @@ html[data-intro] .hero-mark::after {
   gap: 12px;
   padding: 9px 12px;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -1011,10 +936,9 @@ html[data-intro] .hero-mark::after {
   padding: 2px 7px;
   border: 1px solid var(--rule);
   color: var(--muted);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   line-height: 1.4;
   white-space: nowrap;
   transition:
@@ -1219,15 +1143,15 @@ html[data-intro] .hero-mark::after {
 .draft-k {
   display: block;
   margin-bottom: 3px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
 /* Shared chat thread */
 .thread {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1317,6 +1241,12 @@ html[data-intro] .hero-mark::after {
   color: var(--muted);
 }
 
+.who-earlier {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
 .status {
   display: flex;
   gap: 8px;
@@ -1381,10 +1311,9 @@ html[data-intro] .hero-mark::after {
   margin: 0 -8px 2px;
   padding: 9px 8px;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -1407,6 +1336,7 @@ html[data-intro] .hero-mark::after {
 }
 
 .board-foot {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1415,10 +1345,9 @@ html[data-intro] .hero-mark::after {
 }
 
 .board-foot-k {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -1500,19 +1429,29 @@ html[data-intro] .hero-mark::after {
 }
 
 .doc-state {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
-/* Five cards: two columns, and the fifth is the same size as the others, centred in the last row */
+/* Five cards: the fifth runs the full width, mock on the left and text on the right, so the last row is not a leftover */
 @media (min-width: 900px) {
   .cards > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    width: calc(50% - 12px);
-    justify-self: center;
+  }
+  .cards > li:last-child:nth-child(odd) :is(.card:not(.card-live), .card-link) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: stretch;
+  }
+  .cards > li:last-child:nth-child(odd) .card-body {
+    align-self: center;
+    padding: 0;
+  }
+  .cards > li:last-child:nth-child(odd) .card-action {
+    grid-column: 2;
   }
 }
 
@@ -1547,7 +1486,10 @@ html[data-intro] .hero-mark::after {
   .mock {
     padding: 16px 12px;
   }
-  .r-via {
+  .r-via,
+  .mock-enquiry .who-earlier,
+  .mock-enquiry .board-foot,
+  .mock-recall .board-foot {
     display: none;
   }
   .r-row:nth-child(n + 4) {
@@ -1660,10 +1602,17 @@ html[data-intro] .hero-mark::after {
   display: block;
   margin-bottom: clamp(28px, 3vw, 44px);
   color: var(--lime);
+  font-size: 16px;
+}
+
+.step-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  margin-right: 10px;
+  font-size: 14px;
 }
 
 .step-h {
-  font-size: clamp(28px, 2.3vw, 34px);
+  font-size: clamp(26px, 2.1vw, 32px);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1678,7 +1627,7 @@ html[data-intro] .hero-mark::after {
   color: var(--muted);
 }
 
-.js .step[data-reveal]:not([data-in])::before {
+.js .step[data-reveal][data-arm]:not([data-in])::before {
   transform: scaleX(0);
 }
 
@@ -1692,10 +1641,9 @@ html[data-intro] .hero-mark::after {
   padding-block: clamp(64px, 6vw, 88px);
 }
 
-.close-label {
+.close .wrap {
   padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  margin-bottom: clamp(36px, 4vw, 56px);
 }
 
 .close-grid {
@@ -1725,9 +1673,6 @@ html[data-intro] .hero-mark::after {
   gap: 28px;
 }
 
-.close .mono {
-  color: var(--ink);
-}
 
 
 .site-footer {
@@ -1759,6 +1704,14 @@ html[data-intro] .hero-mark::after {
 
 .footer-h {
   margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-copy,
+.footer-top {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .footer-col ul {
@@ -1872,7 +1825,8 @@ html[data-intro] .hero-mark::after {
 }
 
 /* ------------------------------------------------------------------
-   9. Scroll reveals. Start states exist only once JS has run (html.js).
+   9. Scroll reveals. An element hides only once MotionProvider arms it (data-arm), just before it scrolls in.
+   Anything never armed (no JS, a fast full-page capture, print) stays visible.
    ------------------------------------------------------------------ */
 [data-reveal="up"] {
   transition:
@@ -1881,7 +1835,7 @@ html[data-intro] .hero-mark::after {
     border-color var(--dur-2) var(--ease-ctl);
 }
 
-.js [data-reveal="up"]:not([data-in]) {
+.js [data-reveal="up"][data-arm]:not([data-in]) {
   opacity: 0;
   transform: translateY(12px);
 }
@@ -1890,8 +1844,8 @@ html[data-intro] .hero-mark::after {
   transition: transform var(--dur-reveal) var(--ease) calc(var(--i) * var(--stagger-word));
 }
 
-.js [data-reveal="words"]:not([data-in]) .wi,
-.js [data-reveal="clip"]:not([data-in]) .wi {
+.js [data-reveal="words"][data-arm]:not([data-in]) .wi,
+.js [data-reveal="clip"][data-arm]:not([data-in]) .wi {
   transform: translateY(105%);
 }
 
@@ -1904,11 +1858,11 @@ html[data-intro] .hero-mark::after {
   clip-path: inset(0);
 }
 
-.js [data-reveal="clip"]:not([data-in]) {
+.js [data-reveal="clip"][data-arm]:not([data-in]) {
   clip-path: inset(100% 0 0 0);
 }
 
-.js [data-reveal="mask"]:not([data-in]) .footer-word-in {
+.js [data-reveal="mask"][data-arm]:not([data-in]) .footer-word-in {
   transform: translateY(105%);
 }
 
@@ -1918,35 +1872,10 @@ html[data-intro] .hero-mark::after {
   clip-path: inset(0);
 }
 
-.js [data-card]:not([data-in]) .preview {
+.js [data-card][data-arm]:not([data-in]) .preview {
   clip-path: inset(50%);
 }
 
-/* Fail-safe: if the motion module never mounts, show everything after 2.5s. */
-@keyframes show {
-  to {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0);
-  }
-}
-
-html.js:not([data-motion]) [data-reveal="up"],
-html.js:not([data-motion]) [data-reveal="clip"],
-html.js:not([data-motion]) [data-card] .preview {
-  animation: show 1ms linear 2.5s forwards;
-}
-
-html.js:not([data-motion]) [data-reveal="words"] .wi,
-html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
-  animation: rise-out 1ms linear 2.5s forwards;
-}
-
-@keyframes rise-out {
-  to {
-    transform: none;
-  }
-}
 
 /* Arrival fade for keyboard and reduced-motion jumps */
 @keyframes arrive {
@@ -1987,7 +1916,6 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero-mark,
   .hero-mark-float,
   .hero-mark-tilt,
-  .hero-eyebrow,
   .hero-lead,
   .chips li {
     animation: none;
@@ -1996,15 +1924,15 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero-veil {
     display: none;
   }
-  .js [data-reveal="up"]:not([data-in]) {
+  .js [data-reveal="up"][data-arm]:not([data-in]) {
     opacity: 1;
     transform: none;
   }
   [data-reveal="up"] {
     transition: none;
   }
-  .js [data-reveal="words"]:not([data-in]) .wi,
-  .js [data-reveal="mask"]:not([data-in]) .footer-word-in {
+  .js [data-reveal="words"][data-arm]:not([data-in]) .wi,
+  .js [data-reveal="mask"][data-arm]:not([data-in]) .footer-word-in {
     transform: none;
   }
   .js [data-reveal="words"] .wi,
@@ -2022,25 +1950,23 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .arrow {
     transition: none;
   }
-  .js [data-reveal="clip"]:not([data-in]),
-  .js [data-card]:not([data-in]) .preview {
+  .js [data-reveal="clip"][data-arm]:not([data-in]),
+  .js [data-card][data-arm]:not([data-in]) .preview {
     clip-path: inset(0);
   }
-  .js .step[data-reveal]:not([data-in])::before {
+  .js .step[data-reveal][data-arm]:not([data-in])::before {
     transform: none;
   }
 }
 
-/* Phones: chips become a compact two-column grid so the hero holds the first fold. The odd fifth spans both. */
+/* Phones: smaller names, no arrows, so the wrapped row stays short. */
 @media (max-width: 599px) {
+  .chips ul {
+    column-gap: 24px;
+  }
   .chip-link {
     min-height: 48px;
     gap: 6px;
-  }
-  .chip-link .chip-index {
-    font-size: 11px;
-    flex: none;
-    white-space: nowrap;
   }
   .chip-name {
     font-size: 16px;
@@ -2183,6 +2109,7 @@ html[data-transition] .hero-mark-float {
 }
 
 .menu-btn {
+  font-size: 15px;
   min-width: 72px;
   min-height: 44px;
   padding: 0 0 0 16px;
@@ -2212,10 +2139,9 @@ html[data-transition] .hero-mark-float {
   display: flex;
   align-items: center;
   min-height: 52px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
-  letter-spacing: 0.75px;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 17px;
+  letter-spacing: 0;
   color: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
@@ -2237,7 +2163,7 @@ html[data-transition] .hero-mark-float {
     margin-bottom: 18px;
   }
   .step-h {
-    font-size: 34px;
+    font-size: 26px;
   }
   .close-title {
     font-size: 52px;
@@ -2283,13 +2209,10 @@ html[data-transition] .hero-mark-float {
   }
   .preview {
     min-height: 0;
-    height: var(--well, 456px);
+    height: var(--well, 464px);
   }
   .card-body {
     padding: 16px 0 4px;
-  }
-  .card-label {
-    margin-bottom: 8px;
   }
   .card-title {
     font-size: 34px;
@@ -2313,28 +2236,20 @@ html[data-transition] .hero-mark-float {
   }
 }
 
-/* Narrow phones: the longest names ("Financial Services") stay on one line. */
+/* Narrow phones: a little smaller still. */
 @media (max-width: 399px) {
-  .chip-link {
-    gap: 4px;
+  .chips ul {
+    column-gap: 20px;
   }
   .chip-name {
-    font-size: 14px;
-    letter-spacing: -0.03em;
+    font-size: 15px;
   }
 }
 
-/* Phones: smaller key and tighter rhythm so the hero, CTA and all five chips sit in the first fold. */
+/* Phones: tighter rhythm so the hero, CTA and all five chips sit in the first fold. */
 @media (max-width: 599px) {
-  .hero-mark {
-    width: min(50vw, 200px);
-    margin: -4px 0 0;
-  }
   .hero-lead {
     margin-bottom: 24px;
-  }
-  .hero-wrap {
-    row-gap: 20px;
   }
   .chip-link {
     min-height: 44px;
@@ -2353,14 +2268,12 @@ html[data-transition] .hero-mark-float {
   margin: 28px 0 0;
   border: 1px solid var(--rule);
   background: var(--surface);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 16px;
 }
 .step-ex dt {
   padding: 10px 14px 0;
   color: var(--muted);
-  text-transform: uppercase;
-  font-size: 10px;
+  font-size: 14px;
 }
 .step-ex dd {
   margin: 0;
@@ -2381,7 +2294,7 @@ html[data-transition] .hero-mark-float {
     margin-bottom: 10px;
   }
   .step-h {
-    font-size: 28px;
+    font-size: 26px;
     margin-bottom: 6px;
   }
   .step-ex {

@@ -69,6 +69,21 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])"));
     if (!els.length) return;
+    // Reduced motion shows everything as rendered, so nothing is armed.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Fail open: an element takes its hidden start state (data-arm) only once the visitor scrolls and it sits in the
+    // band just below the viewport, so anything never scrolled towards (a full-page capture, print, a link preview)
+    // stays visible.
+    const arm = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          arm.unobserve(e.target);
+          if (e.boundingClientRect.top >= window.innerHeight) (e.target as HTMLElement).dataset.arm = "";
+        }
+      },
+      { rootMargin: "0px 0px 60% 0px" },
+    );
     let batch: HTMLElement[] = [];
     let timer = 0;
     const flush = () => {
@@ -85,14 +100,22 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           // Elements already scrolled past (restore, anchor jump) report not intersecting but sit above the root.
           if (!e.isIntersecting && e.boundingClientRect.top >= (e.rootBounds?.top ?? 0)) continue;
           io.unobserve(e.target);
-          batch.push(e.target as HTMLElement);
+          arm.unobserve(e.target);
+          // Not armed means it was never hidden: mark it shown without replaying an entrance.
+          if (!("arm" in (e.target as HTMLElement).dataset)) (e.target as HTMLElement).dataset.in = "true";
+          else batch.push(e.target as HTMLElement);
         }
         if (batch.length && !timer) timer = window.setTimeout(flush, 50);
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
     els.forEach((el) => io.observe(el));
+    // Arming waits for the first scroll, so a page that is loaded and captured without scrolling hides nothing.
+    const startArming = () => els.forEach((el) => !el.dataset.in && arm.observe(el));
+    window.addEventListener("scroll", startArming, { once: true, passive: true });
     return () => {
+      window.removeEventListener("scroll", startArming);
+      arm.disconnect();
       io.disconnect();
       if (timer) window.clearTimeout(timer);
     };
