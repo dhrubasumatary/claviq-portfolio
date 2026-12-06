@@ -7,8 +7,8 @@ Each image pair shows our build on the left and flax on the right, captured in o
 | Area | Independent review v2 (1440 / 390) | After fixes in FEAT-007 (1440 / 390) | After final-push review (1440 / 390) |
 | --- | --- | --- | --- |
 | Hero | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER |
-| Cards and mocks | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER (still 3x flax's height at 390) |
-| Method | EQUAL / EQUAL | EQUAL / EQUAL | EQUAL / EQUAL |
+| Cards and mocks | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER (swipe row, 1069px at 390 against flax's 802px) |
+| Method | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER |
 | Close | BETTER / EQUAL | BETTER / EQUAL | BETTER / EQUAL |
 | Footer | EQUAL / EQUAL | BETTER / EQUAL | BETTER / EQUAL |
 | Header | EQUAL / EQUAL | EQUAL / EQUAL | EQUAL / EQUAL |
@@ -44,7 +44,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 **Verdict: BETTER at 1440, BETTER at 390.** Each of the five industries gets a product screen that matches its category, in 500px wells with titles aligned across rows, and each plays a 4 to 5.5 s live demo on first scroll-in from its own sample data (recall sent, patient replies, slot booked; enquiry, typed reply, viewing requested; WhatsApp reorder; card moves to Meeting set; request answered, documents checked, routed). Flax shows text rows in that slot. The demo plays once, ends in the exact static markup (checked at 1440, 390 and 360), keeps its height while playing, and is skipped under reduced motion and without JS. A six-frame sequence is in `screenshots/1440-demo-enquiry-strip.jpg` and `screenshots/390-demo-enquiry-strip.jpg`.
 
-**Where we are not better than flax.** The cards section is 2462px tall at 390 (was 3734px) and 2572px at 360, against flax's 802px, because each card keeps a 260px window onto its mock. Flax's text list is still faster to scan. The phone well ends in a hard edge, since the house rules ban gradients and shadows. No demo URLs exist yet, and a demo inside a sample window is still not a working product. If a scroll jumps straight to a card, the mock can show its final state for about one frame before the demo arms.
+**Where we are not better than flax.** Final-push review fixes: the cards section is now a swipe row below 900px (scroll-snap, the next card peeks, native scrollbar as the cue), 1069px tall at 390 and 360 (was 2462px and 2572px) against flax's 802px. Mocks are no longer cropped: Pipeline drops its first column and Government drops its header on phones, so every mock ends on a whole row inside one 454px well. Flax's text list is still shorter and faster to scan, and four of five cards need a swipe. The row adds one tab stop (the scroller) on desktop too. The Government card is now the same size as the others and centred in the last row. Hero chip 05 no longer wraps (all chips 57px at 1440). The Government mock ends on "Awaiting receipt". Method (651px at 1440) now ends each step in a Sample in / Sample out pair, which flax does not have; it is taller than flax's Method and adds 25 words. No demo URLs exist yet. House rule: the antislop ban on gradients and shadows is kept, the swipe row needs neither.
 
 ## Method
 
@@ -56,7 +56,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 ![Method at 390, ours then flax](screenshots/compare-method-390.jpg)
 
-**Verdict: EQUAL at 1440, EQUAL at 390.** Same structure as flax (three columns, hairlines, lime mono labels, ~33px titles, 16px copy). The link row was cut in the copy pass; the dead bands above and below are now trimmed instead, so the section is 539px at 1440 and 674px at 390. It stays EQUAL: the structure is flax's, and we chose not to add sample lines that would repeat the cards.
+**Verdict: BETTER at 1440, BETTER at 390.** Same three-column structure and hairlines as flax, but each step now ends in a Sample in / Sample out pair in a bordered panel ("Dentist open Saturday?" then "Your clinic is the answer"), so no column is a bare caption. 651px at 1440 and 904px at 390 (was 507 and 658), taller than flax because of the samples. The empty right third of the heading row remains; the samples carry the section instead.
 
 ## Close
 
@@ -98,7 +98,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 No image pair. `npm run antislop` passes, there are no em or en dashes in `app`, `components` or `lib`, and the page has no invented metrics, clients or testimonials. The copy uses Claviq's own lines: "Find. Win. Keep.", "A better conversation", "Talk about your business". Flax has far more narrative (page height 8087px against 4991px at 1440). We chose not to add a problem narrative with claims we cannot back. Verdict: EQUAL on voice and honesty, shorter on depth.
 
-**Open items.** Method still matches flax's structure, the five cards have no demo link yet, and the footer has no legal links.
+**Open items.** Method is taller than flax because of its samples, the five cards have no demo link yet, and the footer has no legal links.
 
 ## Lighthouse
 
