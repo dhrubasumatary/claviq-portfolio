@@ -1,109 +1,93 @@
-// Writes public/key.png, a lit and bevelled raster of the hero key, with no dependencies beyond node built-ins.
-// Regenerate: npm run gen:key   (node --experimental-strip-types scripts/gen-key-3d.mjs)
-// Method: analytic signed distance of the key outline gives a rounded bevel heightfield; normals from the height
-// gradient; light from top-left (Lambert + tight specular + rim on the lower-right edge); soft cast shadow offset
-// down-right; tone quantised to a ramp of exact palette tokens (rule, muted, lime, paper; no blends, no off-palette shadow:
-// the shadow is rule on the ink page) with 8x8 Bayer dithering on a 2 px cell; 8-bit palette PNG
-// with transparency written by hand (zlib + CRC32).
+// Writes public/key.png (and key-m.png), a printed-looking ordered-dither key, with no dependencies beyond node built-ins.
+// Regenerate: npm run gen:key
+// Method: a milled key (rounded bow plate with the Claviq mark engraved, eyelet, shaft, collar, two-tooth bit) is lit as
+// a solid heightfield (bevel from the signed distance, engraved grooves, light from the top left, no specular, no soft
+// shadow). Tone is reduced with a 4x4 Bayer matrix on a visible grid of GRID x GRID cells, each drawn as SCALE x SCALE
+// pixels. Only lime #d0ec91 (lit), rule #363a30 (shadow side) and transparent exist in the file.
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
-import { KEY_GEOMETRY as G } from "../lib/key.ts";
+import { KEY_GEOMETRY as G, MARK } from "../lib/key.ts";
 
-// Usage: gen-key-3d.mjs [size cell outfile]. Defaults write the desktop asset; `npm run gen:key` also writes public/key-m.png.
-const SIZE = Number(process.argv[2] ?? 1240);
-const CELL = Number(process.argv[3] ?? 2);
+// Usage: gen-key-3d.mjs [grid scale outfile]. Defaults write the desktop asset (125 cells x 8 px = 1000 px, shown at 500 px).
+const GRID = Number(process.argv[2] ?? 125);
+const SCALE = Number(process.argv[3] ?? 8);
 const OUT = process.argv[4] ?? "key.png";
-const S = SIZE / 1240;
-const K = SIZE / G.viewBox;
-const BEVEL = 30 * S; // px, rounded bevel width
-const SHADOW = { dx: 30 * S, dy: 38 * S, blur: 34 * S };
+const SIZE = GRID * SCALE;
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const RULE = hex("#363a30");
 const LIME = hex("#d0ec91");
-const PAPER = hex("#eaece3");
-const MUTED = hex("#a4a79d");
-const SHADOW_RGB = RULE;
-const RAMP = [RULE, MUTED, LIME, PAPER];
 
-// Signed distance (negative inside) in output pixels.
 const a = (G.angleDeg * Math.PI) / 180;
 const ca = Math.cos(a), sa = Math.sin(a);
-const C = SIZE / 2;
-function toLocal(px, py) {
-  const x = (px - C) / K, y = (py - C) / K;
+const U = G.viewBox / GRID; // local units per cell
+function toLocal(cx, cy) {
+  const x = (cx / GRID - 0.5) * G.viewBox, y = (cy / GRID - 0.5) * G.viewBox;
   return [x * ca + y * sa, -x * sa + y * ca];
 }
-const sdCircle = (x, y, c, r) => Math.hypot(x - c.cx, y - c.cy) - r;
-function sdRect(x, y, r) {
-  const cx = (r.x1 + r.x2) / 2, cy = (r.y1 + r.y2) / 2, hx = (r.x2 - r.x1) / 2, hy = (r.y2 - r.y1) / 2;
-  const dx = Math.abs(x - cx) - hx, dy = Math.abs(y - cy) - hy;
-  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0);
+
+const sdBox = (x, y, cx, cy, hx, hy, r) => {
+  const dx = Math.abs(x - cx) - (hx - r), dy = Math.abs(y - cy) - (hy - r);
+  return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r;
+};
+function sdSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay;
+  const t = Math.min(Math.max(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0), 1);
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
 }
-function sdf(px, py) {
-  const [x, y] = toLocal(px, py);
+function sdf(x, y) {
+  let d = sdBox(x, y, G.plate.cx, G.plate.cy, G.plate.half, G.plate.half, G.plate.radius);
+  for (const r of G.rects) d = Math.min(d, sdBox(x, y, (r.x1 + r.x2) / 2, (r.y1 + r.y2) / 2, (r.x2 - r.x1) / 2, (r.y2 - r.y1) / 2, 0));
+  return Math.max(d, -(Math.hypot(x - G.eyelet.cx, y - G.eyelet.cy) - G.eyelet.r));
+}
+// Distance to the engraved mark, in local units (negative inside the groove).
+function sdMark(x, y) {
+  const ox = G.plate.cx - 16 * MARK.scale, oy = G.plate.cy - 16 * MARK.scale;
   let d = Infinity;
-  for (const r of G.rings) d = Math.min(d, sdCircle(x, y, r, r.r));
-  for (const r of G.rects) d = Math.min(d, sdRect(x, y, r));
-  for (const h of G.holes) d = Math.max(d, -sdCircle(x, y, h, h.r));
-  return d * K;
+  for (const pl of MARK.polylines)
+    for (let i = 0; i < pl.length - 1; i++)
+      d = Math.min(d, sdSeg(x, y, ox + pl[i][0] * MARK.scale, oy + pl[i][1] * MARK.scale, ox + pl[i + 1][0] * MARK.scale, oy + pl[i + 1][1] * MARK.scale));
+  return d - MARK.stroke / 2;
+}
+const BEV = 20, DEPTH = 14;
+const smooth = (e0, e1, x) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };
+function height(x, y) {
+  const d = sdf(x, y);
+  if (d >= 0) return 0;
+  const t = Math.min(-d / BEV, 1);
+  let h = Math.sqrt(1 - (1 - t) * (1 - t)) * BEV;
+  if (x < G.plate.cx + G.plate.half + 4) h -= DEPTH * (1 - smooth(-2, 3, sdMark(x, y)));
+  return h;
 }
 
-// Heightfield with a rounded bevel.
-const H = new Float32Array(SIZE * SIZE);
-const D = new Float32Array(SIZE * SIZE);
-for (let y = 0; y < SIZE; y++)
-  for (let x = 0; x < SIZE; x++) {
-    const d = sdf(x + 0.5, y + 0.5);
-    D[y * SIZE + x] = d;
-    const t = Math.min(Math.max(-d / BEVEL, 0), 1);
-    H[y * SIZE + x] = d < 0 ? Math.sqrt(1 - (1 - t) * (1 - t)) * BEVEL : 0;
-  }
-
-// 8x8 Bayer matrix.
-const B2 = [[0, 2], [3, 1]];
-const bayer = (n) => (n === 1 ? B2 : (() => {
-  const m = bayer(n / 2), s = n / 2, out = Array.from({ length: n }, () => Array(n));
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) out[y][x] = 4 * m[y % s][x % s] + B2[Math.floor(y / s)][Math.floor(x / s)];
-  return out;
-})());
-const BAY = bayer(8);
-const thr = (x, y) => (BAY[Math.floor(y / CELL) % 8][Math.floor(x / CELL) % 8] + 0.5) / 64;
-
+const BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const thr = (x, y) => (BAY[y & 3][x & 3] + 0.5) / 16;
 const L = (() => { const v = [-0.55, -0.62, 0.56]; const n = Math.hypot(...v); return v.map((c) => c / n); })();
-const Hv = (() => { const v = [L[0], L[1], L[2] + 1]; const n = Math.hypot(...v); return v.map((c) => c / n); })();
-const smooth = (e0, e1, x) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };
 
-// Palette: index 0 transparent, 1 shadow, then the ramp.
-const PAL = [[0, 0, 0], SHADOW_RGB, ...RAMP];
-const px = new Uint8Array(SIZE * SIZE);
-for (let y = 0; y < SIZE; y++)
-  for (let x = 0; x < SIZE; x++) {
-    const i = y * SIZE + x, d = D[i];
-    const th = thr(x, y);
-    if (d >= 0.5) {
-      // Cast shadow from the outline shifted down-right.
-      const sd = sdf(x - SHADOW.dx + 0.5, y - SHADOW.dy + 0.5);
-      const s = 0.55 * (1 - smooth(-SHADOW.blur * 0.4, SHADOW.blur, sd));
-      px[i] = s > th ? 1 : 0;
-      continue;
-    }
-    const gx = (H[y * SIZE + Math.min(x + 1, SIZE - 1)] - H[y * SIZE + Math.max(x - 1, 0)]) / 2;
-    const gy = (H[Math.min(y + 1, SIZE - 1) * SIZE + x] - H[Math.max(y - 1, 0) * SIZE + x]) / 2;
+// Palette: 0 transparent, 1 rule, 2 lime. One index per cell.
+const cells = new Uint8Array(GRID * GRID);
+const E = U * 0.9;
+for (let y = 0; y < GRID; y++)
+  for (let x = 0; x < GRID; x++) {
+    const [lx, ly] = toLocal(x + 0.5, y + 0.5);
+    if (sdf(lx, ly) >= 0) continue;
+    // Light is defined in screen space, so rotate the surface gradient back to the screen.
+    const gxl = (height(lx + E, ly) - height(lx - E, ly)) / (2 * E);
+    const gyl = (height(lx, ly + E) - height(lx, ly - E)) / (2 * E);
+    const gx = gxl * ca - gyl * sa, gy = gxl * sa + gyl * ca;
     const nl = Math.hypot(gx, gy, 1);
-    const n = [-gx / nl, -gy / nl, 1 / nl];
-    const diff = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
-    const spec = Math.pow(Math.max(0, n[0] * Hv[0] + n[1] * Hv[1] + n[2] * Hv[2]), 38);
-    const edge = 1 - smooth(0, BEVEL, -d); // 1 at the outline
-    const rim = Math.max(0, n[0] * 0.7 + n[1] * 0.7) * edge * 0.55;
-    // Slight brushed falloff across the key so the flat face is not one tone.
-    const sweep = 0.06 * Math.sin((x * 0.7 + y * 0.7) / (90 * S));
-    let tone = 0.16 + 0.62 * diff + 0.62 * spec + rim + sweep;
-    tone = Math.min(Math.max(tone, 0), 1) * (RAMP.length - 1);
-    const lo = Math.floor(tone);
-    const lvl = Math.min(lo + (tone - lo > th ? 1 : 0), RAMP.length - 1);
-    px[i] = 2 + lvl;
+    const diff = Math.max(0, (-gx * L[0] - gy * L[1] + L[2]) / nl);
+    const floor = lx < G.plate.cx + G.plate.half + 4 ? 1 - 0.6 * (1 - smooth(-2, 2, sdMark(lx, ly))) : 1; // engraved floor sits in shadow
+    const tone = Math.min(1, (diff / L[2]) * 0.82) * floor;
+    const th = thr(x, y);
+    cells[y * GRID + x] = tone > th ? 2 : tone + 0.45 > th ? 1 : 0;
   }
+const PAL = [[0, 0, 0], RULE, LIME];
+const px = new Uint8Array(SIZE * SIZE);
+for (let y = 0; y < SIZE; y++) {
+  const cy = Math.floor(y / SCALE);
+  for (let x = 0; x < SIZE; x++) px[y * SIZE + x] = cells[cy * GRID + Math.floor(x / SCALE)];
+}
 
 // PNG writer.
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });

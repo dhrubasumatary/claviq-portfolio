@@ -2,7 +2,7 @@ import { BAYER8 } from "./dither";
 import { HERO } from "./motion";
 
 const CELL = 4; // css px
-const BIT = { x: 0.841, y: 0.739 }; // key tip as a fraction of the mark box (35 degree rotation of the local blade end)
+const BIT = { x: 0.9, y: 0.78 }; // key tip as a fraction of the mark box (35 degree rotation of the local blade end)
 const INK = 0xff0f1311; // #11130f as ABGR
 const LIME = 0xff91ecd0; // #d0ec91 as ABGR
 
