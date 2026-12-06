@@ -4,15 +4,15 @@ Visible rendered words per section, counted by `node scripts/wordcount.mjs` (Pla
 
 Voice reference: claviq.ai pages (/, /industries) use short declarative lines with one concrete noun per sentence and no stacked adjectives.
 
-| Section | Before | After |
-|---|---|---|
-| header | 9 | 9 |
-| hero | 46 | 24 |
-| prototypes | 73 | 60 |
-| method | 56 | 33 |
-| contact | 21 | 15 |
-| footer | 28 | 18 |
-| total | 233 | 159 |
+| Section | Before | After FEAT-003 | After review fixes |
+|---|---|---|---|
+| header | 9 | 9 | 9 |
+| hero | 46 | 24 | 25 |
+| prototypes | 73 | 60 | 36 |
+| method | 56 | 33 | 33 |
+| contact | 21 | 15 | 15 |
+| footer | 28 | 18 | 13 |
+| total | 233 | 159 | 131 |
 
 Run it against a running `next start` with `VERIFY_PW` set to the Playwright module path.
 
@@ -23,4 +23,5 @@ Run it against a running `next start` with `VERIFY_PW` set to the Playwright mod
 - Method: step captions are one short sentence. The two repeat links are gone.
 - Contact: one sentence plus the email button.
 - Footer: second dither key removed. Tagline repeat and "Prepared for client review" dropped. The contact column is the email only.
+- Review fixes: card labels show only the index (the title already names the industry), the five "Demo on request" footers are gone (the section note says it once), and the footer no longer lists the industries a third time. "Government" is now "Government Services", which adds one word to the hero chips.
 - Mobile: hero headline scales so "wins and keeps" stays on one line at 360 px.

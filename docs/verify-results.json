@@ -63,7 +63,7 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 968
+      "settledAt": 975.8999999985099
     }
   },
   {
@@ -95,14 +95,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 59 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 699,
+      "totalMsFromFirstClick": 688,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.800000000745058,
+      "ms": 7.099999997764826,
       "shown": false
     }
   },
@@ -157,12 +157,12 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 25 ms after click"
+    "detail": "first non-transparent canvas frame 26 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 642 ms"
+    "detail": "click to canvas hidden 643 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -177,7 +177,7 @@
       "margin": 68,
       "focus": "prototypes-title",
       "ok": true,
-      "scrollY": 990
+      "scrollY": 792
     }
   },
   {
@@ -190,7 +190,7 @@
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 607,
+      "totalMsFromFirstClick": 602,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 5.400000002235174,
+      "ms": 6.5,
       "shown": false
     }
   },
@@ -209,7 +209,7 @@
       "canvasEver": false,
       "anims": 0,
       "hidden": 0,
-      "y": 990,
+      "y": 792,
       "focus": "prototypes-title",
       "top": 68
     }
@@ -219,10 +219,10 @@
     "pass": true,
     "detail": {
       "frames": 44,
-      "mean_ms": 1.82,
-      "max_ms": 3.7,
+      "mean_ms": 1.68,
+      "max_ms": 3.8,
       "max_at_frame": 22,
-      "median_ms": 1.8,
+      "median_ms": 1.6,
       "over_6ms": 0,
       "swap_frame_ms": [
         8.4
@@ -248,10 +248,10 @@
         "02 /Real Estate [2px solid (208, 236, 145)]",
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
-        "05 /Government [2px solid (208, 236, 145)]",
+        "05 /Government Services [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
-        "Healthcare [2px solid (208, 236, 145)]",
-        "Real Estate [2px solid (208, 236, 145)]"
+        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "Back to top [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -259,7 +259,7 @@
     "id": "A17 tab order and 2 px outlines at 390",
     "pass": true,
     "detail": {
-      "count": 16,
+      "count": 12,
       "stops": [
         "Skip to prototypes [2px solid (208, 236, 145)]",
         "Claviq, back to the top [2px solid (208, 236, 145)]",
@@ -269,14 +269,10 @@
         "02 /Real Estate [2px solid (208, 236, 145)]",
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
-        "05 /Government [2px solid (208, 236, 145)]",
+        "05 /Government Services [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
-        "Healthcare [2px solid (208, 236, 145)]",
-        "Real Estate [2px solid (208, 236, 145)]",
-        "Consumer / D2C [2px solid (208, 236, 145)]",
-        "Financial Services [2px solid (208, 236, 145)]",
-        "Government [2px solid (208, 236, 145)]",
-        "sales@claviq.ai [2px solid (208, 236, 145)]"
+        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "Back to top [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -284,7 +280,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 196.40000000223517,
+      "ms": 195.80000000074506,
       "col": "rgb(92,102,75)"
     }
   },
@@ -292,7 +288,7 @@
     "id": "A16 first-load JS for / (script tags in HTML, gzip)",
     "pass": true,
     "detail": {
-      "totalKB": 151.1,
+      "totalKB": 151.2,
       "chunks": 7,
       "containsGsap": [
         "2d2833r3jpw_y.js 10.6KB"
@@ -384,18 +380,41 @@
     }
   },
   {
+    "id": "A25 anchor jump leaves no armed blank mock behind",
+    "pass": true,
+    "detail": {
+      "stuck": 0
+    }
+  },
+  {
+    "id": "A26 phone height budget at 390",
+    "pass": true,
+    "detail": {
+      "cards": 2462,
+      "hero": 791
+    }
+  },
+  {
+    "id": "A26 phone height budget at 360",
+    "pass": true,
+    "detail": {
+      "cards": 2572,
+      "hero": 764
+    }
+  },
+  {
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 103,
+      "screencastFrames": 105,
       "picked": [
         "0->3",
         "100->103",
-        "200->187",
-        "320->320",
+        "200->203",
+        "320->336",
         "450->453",
         "600->603",
-        "720->720"
+        "720->736"
       ]
     }
   },
@@ -403,15 +422,15 @@
     "id": "A21 CTA frame strip at 390",
     "pass": true,
     "detail": {
-      "screencastFrames": 121,
+      "screencastFrames": 122,
       "picked": [
-        "0->-7",
-        "100->93",
-        "200->193",
-        "320->327",
-        "450->443",
-        "600->593",
-        "720->727"
+        "0->-4",
+        "100->96",
+        "200->196",
+        "320->313",
+        "450->446",
+        "600->596",
+        "720->713"
       ]
     }
   }
