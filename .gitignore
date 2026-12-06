@@ -1,0 +1,20 @@
+node_modules
+.next
+dist
+.astro
+.astro-cfg
+.scratch
+.scratch-*.png
+*.tsbuildinfo
+.vercel
+.env*.local
+next-env.d.ts
+.DS_Store
+.scratch*/
+
+# generated output
+.verify/
+out/
+.agents/
+*.log
+tsconfig.tsbuildinfo
