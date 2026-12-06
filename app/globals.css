@@ -388,6 +388,7 @@ p {
 }
 
 .header-mail {
+  display: none;
   justify-self: end;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
@@ -1998,4 +1999,146 @@ html[data-transition] .hero-mark-float {
 .close::after {
   opacity: 0.032;
   mix-blend-mode: multiply;
+}
+
+/* ------------------------------------------------------------------
+   13. Review v2 fixes: Method actions, mobile menu, Close at 390, footer key
+   ------------------------------------------------------------------ */
+@media (min-width: 900px) {
+  .header-mail {
+    display: inline-block;
+  }
+  .mobile-menu {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  justify-self: end;
+}
+
+.menu-btn {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 0 0 16px;
+  background: none;
+  border: 0;
+  color: var(--paper);
+  text-align: right;
+  cursor: pointer;
+}
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  padding: 8px max(var(--gutter), env(safe-area-inset-left)) 20px;
+  background: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+.menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  color: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-panel a:last-child {
+  color: var(--lime);
+  border-bottom: 0;
+}
+
+.method {
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+
+.method-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 40px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.method-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-bottom: 4px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  transition: border-color var(--dur-2) var(--ease-ctl);
+}
+
+.method-link .arrow {
+  color: var(--lime);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+@media (hover: hover) {
+  .method-link:hover {
+    border-color: var(--lime);
+  }
+  .method-link:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (max-width: 599px) {
+  .step {
+    padding: 22px 0 24px;
+  }
+  .step-n {
+    margin-bottom: 18px;
+  }
+  .step-h {
+    font-size: 34px;
+  }
+  .method-actions {
+    flex-direction: column;
+  }
+  .method-link {
+    justify-content: space-between;
+  }
+  .close-title {
+    font-size: 52px;
+  }
+  .close .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.footer-stage {
+  position: relative;
+}
+
+.footer-key {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .footer-key {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 6%;
+    width: min(32vw, 400px);
+    height: auto;
+    pointer-events: none;
+  }
 }

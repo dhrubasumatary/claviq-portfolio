@@ -1,4 +1,6 @@
+import { Arrow } from "./Arrow";
 import { SplitWords } from "./SplitWords";
+import { TransitionLink } from "./motion/TransitionLink";
 
 const STEPS = [
   { n: "/01 Find", h: "Be the answer.", t: "When the right buyer searches or asks, your business shows up with a clear reply." },
@@ -25,6 +27,16 @@ export function Method() {
             </li>
           ))}
         </ol>
+        <div className="method-actions" data-reveal="up">
+          <TransitionLink className="method-link" href="/#prototypes" short>
+            <span>See the four prototypes</span>
+            <Arrow />
+          </TransitionLink>
+          <a className="method-link" href="mailto:sales@claviq.ai">
+            <span>Talk about your business</span>
+            <Arrow />
+          </a>
+        </div>
       </div>
     </section>
   );

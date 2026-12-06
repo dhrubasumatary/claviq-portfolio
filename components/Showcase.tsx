@@ -4,7 +4,7 @@ import { SplitWords } from "./SplitWords";
 
 export function Showcase() {
   return (
-    <section id="prototypes" className="showcase" data-section data-cover="paper" aria-labelledby="prototypes-title">
+    <section id="prototypes" tabIndex={-1} className="showcase" data-section data-cover="paper" aria-labelledby="prototypes-title">
       <div className="wrap">
         <header className="grid12 section-head">
           <p className="mono section-label">02 / Prototypes</p>

@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { MobileMenu } from "./motion/MobileMenu";
 import { HeaderIndex } from "./motion/HeaderIndex";
 import { ScrollProgress } from "./motion/ScrollProgress";
 import { TransitionLink } from "./motion/TransitionLink";
@@ -14,6 +15,7 @@ export function Header() {
         <a className="text-link header-mail" href="mailto:sales@claviq.ai">
           sales@claviq.ai
         </a>
+        <MobileMenu />
       </div>
       <ScrollProgress />
     </header>
