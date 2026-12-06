@@ -507,6 +507,13 @@ for (const w of [390, 360]) {
   await ctx.close();
 }
 
+// A26b: phone card titles all sit on one line at the same height, so descriptions line up across the swipe row.
+for (const w of [360, 390, 412, 430]) {
+  const { ctx, page } = await open(w, { viewport: { width: w, height: 800 } }, '/');
+  const hs = await page.evaluate(() => [...document.querySelectorAll('.card-title')].map((e) => Math.round(e.getBoundingClientRect().height)));
+  rec(`A26b phone card titles share one height at ${w}`, hs.length === 5 && new Set(hs).size === 1, { hs });
+  await ctx.close();
+}
 // A27: hero chips share one height at 1440, the first four cards match, the fifth runs full width, and the Government mock ends on its own status.
 {
   const { ctx, page } = await open(1440, {}, '/');
