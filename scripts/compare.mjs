@@ -46,7 +46,7 @@ async function shoot(url, sel, w) {
     buf = await p.screenshot({ type: 'png', fullPage: true, clip: { x: 0, y: abs.y, width: widths[w].viewport.width, height: Math.min(abs.h, MAX_H) } });
   }
   await ctx.close();
-  return { src: 'data:image/png;base64,' + buf.toString('base64'), h: box.height };
+  return { src: 'data:image/png;base64,' + buf.toString('base64'), h: box.height, cropped: box.height > MAX_H };
 }
 
 for (const w of Object.keys(widths)) for (const name of only) {
@@ -57,8 +57,8 @@ for (const w of Object.keys(widths)) for (const name of only) {
   await p.setContent(`<style>body{margin:0;background:#444;display:flex;gap:8px;align-items:flex-start}
   figure{margin:0;position:relative;width:${w}px}img{display:block;width:${w}px}
   figcaption{position:absolute;bottom:6px;right:6px;background:#11130f;color:#d0ec91;outline:1px solid #d0ec91;font:11px/1 monospace;padding:4px 6px;z-index:2}</style>
-  <figure><figcaption>OURS ${name} ${w} (${Math.round(a.h)}px)</figcaption><img src="${a.src}"></figure>
-  <figure><figcaption>FLAX ${name} ${w} (${Math.round(c.h)}px)</figcaption><img src="${c.src}"></figure>`);
+  <figure><figcaption>OURS ${name} ${w} (${Math.round(a.h)}px${a.cropped ? `, cropped at ${MAX_H}` : ''})</figcaption><img src="${a.src}"></figure>
+  <figure><figcaption>FLAX ${name} ${w} (${Math.round(c.h)}px${c.cropped ? `, cropped at ${MAX_H}` : ''})</figcaption><img src="${c.src}"></figure>`);
   await p.waitForLoadState('load');
   await p.waitForTimeout(200);
   await p.screenshot({ path: `${OUT}/compare-${name}-${w}.jpg`, type: 'jpeg', quality: 80, fullPage: true });

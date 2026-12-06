@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 977
+      "settledAt": 973.5
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 30 ms after click"
+    "detail": "first non-transparent canvas frame 28 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 742 ms"
+    "detail": "click to canvas hidden 741 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -95,7 +95,7 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 58 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 6.5,
+      "ms": 5.200000002980232,
       "shown": false
     }
   },
@@ -157,7 +157,7 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 24 ms after click"
+    "detail": "first non-transparent canvas frame 25 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
@@ -183,14 +183,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 43 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 605,
+      "totalMsFromFirstClick": 589,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 4.800000000745058,
+      "ms": 5.400000002235174,
       "shown": false
     }
   },
@@ -218,14 +218,14 @@
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
     "pass": true,
     "detail": {
-      "frames": 44,
-      "mean_ms": 1.76,
-      "max_ms": 5.7,
+      "frames": 43,
+      "mean_ms": 1.74,
+      "max_ms": 5.4,
       "max_at_frame": 22,
       "median_ms": 1.8,
       "over_6ms": 0,
       "swap_frame_ms": [
-        8.1
+        9.2
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -284,7 +284,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 185.30000000074506,
+      "ms": 187.60000000149012,
       "col": "rgb(92,102,75)"
     }
   },
@@ -292,10 +292,10 @@
     "id": "A16 first-load JS for / (script tags in HTML, gzip)",
     "pass": true,
     "detail": {
-      "totalKB": 148.5,
+      "totalKB": 148.2,
       "chunks": 7,
       "containsGsap": [
-        "383s5r1gb-vz-.js 11.0KB"
+        "3ckdsozers5j0.js 11.0KB"
       ]
     }
   },
@@ -303,15 +303,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 99,
+      "screencastFrames": 105,
       "picked": [
-        "0->4",
-        "100->104",
-        "200->187",
-        "320->321",
-        "450->454",
-        "600->604",
-        "720->721"
+        "0->-11",
+        "100->106",
+        "200->206",
+        "320->322",
+        "450->456",
+        "600->606",
+        "720->722"
       ]
     }
   },
@@ -319,15 +319,15 @@
     "id": "A21 CTA frame strip at 390",
     "pass": true,
     "detail": {
-      "screencastFrames": 119,
+      "screencastFrames": 118,
       "picked": [
-        "0->-6",
-        "100->94",
-        "200->194",
-        "320->328",
-        "450->444",
-        "600->594",
-        "720->728"
+        "0->-8",
+        "100->92",
+        "200->192",
+        "320->325",
+        "450->442",
+        "600->592",
+        "720->725"
       ]
     }
   }

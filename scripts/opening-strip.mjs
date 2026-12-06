@@ -1,6 +1,5 @@
 // Captures the hero opening as a frame strip and measures time to settled.
 // Usage: VERIFY_PW=... node scripts/opening-strip.mjs   (needs `next start` on VERIFY_PORT, default 3100)
-import { writeFile } from 'node:fs/promises';
 const PW = process.env.VERIFY_PW;
 if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
@@ -32,7 +31,6 @@ for (const w of [1440, 390]) {
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 60, maxWidth: VP[w].width, maxHeight: VP[w].height, everyNthFrame: 1 });
   await page.goto(BASE, { waitUntil: 'commit' });
-  const t0 = frames.length ? frames[0].t : Date.now();
   await page.waitForTimeout(2500);
   await cdp.send('Page.stopScreencast');
   const first = frames[0].t;

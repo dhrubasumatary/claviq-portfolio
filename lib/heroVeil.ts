@@ -1,4 +1,4 @@
-import { BAYER8 } from "./dither";
+import { BAYER8 } from "./bayer";
 import { DITHER_CELL, HERO } from "./motion";
 
 const CELL = DITHER_CELL; // css px, the grain used by the route transition
@@ -9,7 +9,7 @@ const LIME = 0xff91ecd0; // #d0ec91 as ABGR
 /**
  * Dissolves an ink veil over the key from the bit to the bow, a Bayer dither with a lime frontier.
  * The canvas lives in `stage`, the element that carries the key-in animation, so veil and key move together.
- * If hydration lands after the CSS failsafe has already revealed the key, the veil is skipped.
+ * If hydration lands after the CSS failsafe has started its fade, that fade is left to finish and the canvas is skipped.
  * Cells outside the key are never drawn. Resolves when the veil is gone.
  */
 export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageElement, onStart: () => void, onDone: () => void): () => void {
@@ -19,7 +19,9 @@ export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageEle
 
   const run = () => {
     if (dead) return;
-    if (performance.now() >= HERO.failsafe) return onDone();
+    // The CSS failsafe has started fading the veil: let it finish instead of popping it off mid-fade.
+    const cssVeil = Number(getComputedStyle(box, "::after").opacity);
+    if (cssVeil < 1) return waitForCssVeil();
     const rect = box.getBoundingClientRect();
     const n = Math.max(1, Math.round(rect.width / CELL));
     // Which cells hold key pixels (including its shadow).
@@ -76,6 +78,15 @@ export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageEle
       }
     };
     raf = requestAnimationFrame(tick);
+  };
+
+  const waitForCssVeil = () => {
+    const poll = () => {
+      if (dead) return;
+      if (Number(getComputedStyle(box, "::after").opacity) <= 0.01) onDone();
+      else raf = requestAnimationFrame(poll);
+    };
+    poll();
   };
 
   const ready = () => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve());

@@ -1,7 +1,10 @@
 // Hero key geometry, consumed by scripts/gen-key-3d.mjs to render public/key.png.
 // Local coordinates: bow on the left, bit on the right, rotated by angleDeg when rasterised.
 
-/** Brand mark path "M8 24V8h16M8 16h8v8M16 8v8h8" (32 unit box, stroke 3) as polylines, engraved into the bow. */
+/**
+ * Brand mark path "M8 24V8h16M8 16h8v8M16 8v8h8" (32 unit box, stroke 3) as polylines, engraved into the bow.
+ * Stroke is 21 (3.33 source units), heavier than 3 x 6.3 on purpose: at 18.9 the bevelled groove reads thin on the lit key.
+ */
 export const MARK = {
   scale: 6.3,
   stroke: 21,

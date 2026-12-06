@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { setLenis } from "@/lib/scroll";
 import { DUR } from "@/lib/motion";
@@ -11,6 +11,15 @@ import { DUR } from "@/lib/motion";
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // Bumped when Reduce Motion or the pointer type changes mid-session, so Lenis is torn down or started again.
+  const [media, setMedia] = useState(0);
+
+  useEffect(() => {
+    const qs = ["(prefers-reduced-motion: reduce)", "(hover: hover)"].map((q) => window.matchMedia(q));
+    const bump = () => setMedia((n) => n + 1);
+    qs.forEach((q) => q.addEventListener("change", bump));
+    return () => qs.forEach((q) => q.removeEventListener("change", bump));
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,7 +64,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       else window.clearTimeout(idle);
       destroy?.();
     };
-  }, []);
+  }, [media]);
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])"));

@@ -25,14 +25,15 @@ await page.mouse.move(5, 5);
 await page.waitForTimeout(500);
 const poll = page.evaluate(() => new Promise((res) => {
   const ar = document.querySelector('.card-live .arrow');
-  const t0 = performance.now();
+  let t0 = 0;
+  // Start the clock on the hover itself, not before the mouse move is dispatched.
+  document.querySelector('.card-live').addEventListener('pointerenter', () => { t0 = performance.now(); requestAnimationFrame(tick); }, { once: true });
   const tick = () => {
     const tf = getComputedStyle(ar).transform;
     if (tf === 'matrix(1, 0, 0, 1, 3, -3)') res({ ms: performance.now() - t0, tf });
     else if (performance.now() - t0 > 1500) res({ ms: null, tf });
     else requestAnimationFrame(tick);
   };
-  tick();
 }));
 await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 const r = await poll;

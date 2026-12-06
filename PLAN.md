@@ -1,5 +1,7 @@
 # PLAN: Claviq prototype showcase (Next.js)
 
+> Frozen planning record. The shipped code is the source of truth where they differ: data lives in `lib/prototypes.ts` (with `previewSize`), copy is in the components and `lib/prototypes.ts`, and timings are in `lib/motion.ts`. Section-level drift (copy tables, reduced-motion wording, load timeline, ScrollProgress, arrow timing) is listed in `docs/REVIEW-RESPONSES.md`.
+
 Evidence for every choice is in [`DESIGN-RESEARCH.md`](DESIGN-RESEARCH.md) (cited as DR n) and the notes under `docs/research/`. This plan is the contract for the build. The two agent briefs in `docs by other agents/` were a starting point; DR 4.2 lists every place this plan departs from them and why.
 
 Scope: a private, one-page pitch link for Claviq (B2B AI revenue consulting, claviq.ai). Four prototype cards, a method strip, a contact close. Judged on UI craft and motion. It must clearly beat claviq-flax.vercel.app and claviq.ai on the two things we measured: how fast and how purposeful interaction is (DR 1).

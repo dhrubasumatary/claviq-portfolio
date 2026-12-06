@@ -111,6 +111,8 @@ Mobile performance dropped two points and simulated LCP rose 0.4 s. Observed LCP
 
 ## Earlier capture (polish pass)
 
+The Before images come from an earlier run on the pre-polish build. `scripts/capture-compare.mjs` only shoots the After and Flax columns.
+
 | Before | After | Flax |
 | --- | --- | --- |
 | ![Before at 1440](screenshots/before-1440.jpg) | ![After at 1440](screenshots/after-1440.jpg) | ![Flax at 1440](screenshots/flax-1440.jpg) |

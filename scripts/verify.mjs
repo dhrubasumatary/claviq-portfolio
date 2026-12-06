@@ -74,8 +74,6 @@ const PROBE = () => {
   requestAnimationFrame(tick);
 };
 
-async function settle(page, ms = 1300) { await page.waitForTimeout(ms); }
-
 // ---------------- A2, A3: console, requests, horizontal scroll, 404 ----------------
 for (const w of [1440, 390]) {
   const { ctx, page, problems } = await open(w);
