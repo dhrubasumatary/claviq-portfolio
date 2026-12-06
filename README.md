@@ -1,72 +1,104 @@
-# Claviq prototype showcase
+# claviq prototype showcase
 
-A one-page, private pitch link for Claviq (claviq.ai): prototype concept cards with sample data, a method strip and a contact close. Contact is `sales@claviq.ai`.
+a one-page site that shows five prototype ideas for claviq (claviq.ai), an ai revenue consultancy. each card is a small product mock with sample data: healthcare recall reminders, real estate enquiry replies, consumer reorders, financial services follow-ups and a government service desk.
 
-## Stack
+it is a private pitch link for the claviq team. it is not a product and has no backend. contact is `sales@claviq.ai`, a plain mailto link.
 
-- Next.js (App Router, TypeScript strict), Turbopack
-- Tailwind CSS 4 (tokens in `app/globals.css`, plus hand-written component classes)
-- GSAP (loaded on idle or first hover, for the dither transition) and Lenis smooth scroll (fine pointers only, off under reduced motion). Scroll reveals use IntersectionObserver and CSS, not ScrollTrigger
-- `next/font/google`: Instrument Sans and IBM Plex Mono, with size-adjusted fallbacks
-- No environment variables, no database, no API routes
+## stack
 
-Design and motion rationale: [`PLAN.md`](PLAN.md) and [`DESIGN-RESEARCH.md`](DESIGN-RESEARCH.md).
+- next.js 16 (app router, typescript, turbopack) on vercel
+- tailwind css 4, with tokens and hand-written component classes in `app/globals.css`
+- gsap and lenis, for the page transition and smooth scroll
+- instrument sans and ibm plex mono through `next/font/google`
+- no database, no api routes, no environment variables
 
-## Run
+this is the same stack claviq.ai runs. it was found by looking at their live site: next.js app router output, tailwind's default easing in the compiled css, lenis on `html.lenis` driven by the gsap ticker, and next/font files for the same two fonts. using the same stack means any component here can be moved into their codebase without a rewrite.
 
-Node 22.
+## run it
+
+you need node 22 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm run start
-npm run verify     # lint + typecheck + antislop copy/style checks
-# Browser checks need Playwright (not a dependency): VERIFY_PW=/path/to/playwright/index.mjs npm run verify:browser
-# Lighthouse: VERIFY_PW=/path/to/playwright/index.mjs npm run lighthouse  (also needs the lighthouse CLI beside it in node_modules/.bin)  (add LH_THROTTLING=devtools for applied throttling)
+npm run dev                      # http://localhost:3000
+npm run build && npm run start   # production build
+npm run verify                   # lint, typecheck, copy and style rules, text contrast
 ```
 
-## Fill in a card
+`npm run verify:browser` runs 58 browser checks (layout at seven viewport sizes, transitions, reduced motion, demos, tab order, first-load js). it needs playwright, which is not a dependency of this repo. install it somewhere and point to it:
 
-Everything on the page reads from one file: [`lib/prototypes.ts`](lib/prototypes.ts). Each of the five entries has:
+```bash
+VERIFY_PW=/path/to/node_modules/playwright/index.mjs npm run verify:browser
+```
 
-- `url`: leave `""` until the demo is live. Set an absolute `https://` URL and the whole card becomes a link that opens in a new tab.
-- `preview`: leave `""` to show the built-in sample mock. To use a screenshot, put the file in `public/previews/` (for example `public/previews/healthcare.png`), set `preview: "/previews/healthcare.png"` and set `previewSize: { width, height }` to the image's pixel size (16:10 works best).
+the script does not build. run `npm run build` first. it starts `next start` on port 3100 itself and writes screenshots and `verify-results.json` to `.verify/`, which is git-ignored.
 
-The build fails if there are not exactly five cards, if the order changes, if a `url` is not `https://`, or if a `preview` is not under `/previews/`.
+other scripts: `npm run gen:key` regenerates the hero key images, `npm run gen:grain` regenerates the grain texture.
 
-## Motion
+## deploy
 
-The CTA, hero chips, header index, footer links and other route links run through a Bayer-dithered canvas transition (`lib/transition.ts`, `lib/dither.ts`). It never locks input, retargets on a second click, skips on wheel, touch or any non-modifier key press, and is replaced by an instant jump plus a short heading fade for keyboard activation and `prefers-reduced-motion`. Tokens live in `lib/motion.ts` and `app/globals.css`. The skip link is a native anchor and does not use the transition. Headless software rendering understates real GPU cost, so treat timing numbers as lab figures.
+1. push the repo to github.
+2. in vercel choose add new project and import it. the next.js preset is detected, so leave the defaults.
+3. deploy. every push to the production branch redeploys, and every other branch or pull request gets a preview url.
 
-## Deploy on Vercel (GitHub integration)
+the page sets `noindex`, which only asks search engines to skip it. there is no access control, so anyone with the link can open it.
 
-1. Push this repository to GitHub.
-2. In Vercel choose Add New, Project, import the repository.
-3. Framework preset is detected as Next.js. Leave the root directory at the repository root and the defaults for build and output. No environment variables are needed.
-4. Deploy. Every push to the production branch redeploys, and every other branch or pull request gets a preview URL.
+## project structure
 
-The page sets `noindex`, which only asks search engines not to index it. There is no access control: anyone with the URL can open it.
+```
+app/            layout, the single page, 404, global css and tokens
+components/     page sections (Hero, Showcase, Method, CloseBand, Header, Footer)
+  mocks/        the five css product mocks and their window frame
+  motion/       client code: scroll reveals, page transition, key tilt, demo player
+lib/            data and engines: prototypes.ts, motion.ts (timings), dither.ts, transition.ts, heroVeil.ts, key.ts
+public/         the key images, grain texture, logo
+scripts/        dev tooling: verify, antislop, contrast, gen-key, gen-grain
+docs/           design.md and decisions.md
+```
 
-## Research, Vercel skills and open items
+## how it works
 
-Results: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Before, after and flax side by side: [`docs/COMPARISON.md`](docs/COMPARISON.md).
+**the dither key.** the key in the hero is a png, not a live 3d scene. `scripts/gen-key-3d.mjs` reads the shape from `lib/key.ts`, lights it as a height map, then reduces the tone with a 4x4 bayer matrix so it looks printed. the file holds only lime, a dark line colour and transparent. `npm run gen:key` writes the desktop and phone versions.
 
-Research sources:
+**css product mocks.** each mock in `components/mocks/` is plain html and css that looks like an app window. nothing is an image, so they stay sharp and light. every mock is labelled "sample data" and is hidden from screen readers.
 
-- Claviq: [claviq.ai](https://claviq.ai) and the flax concept at [claviq-flax.vercel.app](https://claviq-flax.vercel.app). Notes in `docs/research/notes-A-claviq.md`, captures in `docs/research/claviq/` and `docs/research/refs/ref-*`.
-- 24 reference sites (Linear, Vercel, Stripe, Basement, Locomotive, Darkroom, Rauno Freiberg, Emil Kowalski and others), with measured transition timings: `docs/research/notes-B-references.md`, screenshots in `docs/research/refs/`.
-- Motion and interface principles: `docs/research/notes-C-principles.md`.
-- Vercel and Kiro: [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [Introducing agent plugins](https://vercel.com/blog/introducing-agent-plugins), [Kiro powers support plugins](https://kiro.dev/blog/powers-supports-plugins/).
+**scroll-triggered demos.** when a mock is half visible, `components/motion/useDemo.ts` plays a short sequence once: a message types, a chip changes state. the server renders the finished state. the demo only hides parts and replays them, and hidden parts keep their space, so the page never jumps.
 
-Vercel skills applied as checklists (details in [`docs/research/vercel-skills-audit.md`](docs/research/vercel-skills-audit.md)):
+**fallbacks.** with javascript off, or with `prefers-reduced-motion` set, you get the finished page: no hidden elements, no demos, no canvas transition, no smooth scroll. keyboard activation of links also skips the canvas and jumps straight to the target.
 
-- `web-design-guidelines`: `text-wrap: balance` and `pretty`, tabular numerals on index labels, `touch-action: manipulation` and a tap highlight, safe-area insets on header and footer, focus outlines, reduced motion, metadata and copy review.
-- `react-best-practices`: GSAP, Lenis and the dither engine moved off the critical path (first-load JS 195.5 KB to 148.5 KB gzip in the latest `verify-results.json`), hero text rendered on the server, preloaded fonts and key image.
-- `composition-patterns`: reviewed with no changes needed. No `forwardRef`, server components by default, and `PrototypeCard` picks its live or "shared on request" state from the `url` in `lib/prototypes.ts` instead of a boolean prop. One boolean prop remains (`short` on `TransitionLink`).
+**lazy loading.** gsap and the dither engine are imported when the browser is idle (`TransitionProvider`, `lib/transition.ts`). lenis is imported after idle and only on devices with a mouse. none of them are in the first bundle.
 
-Open items:
+**page transition.** internal links draw a bayer-dithered cover on a 2d canvas, swap the page under it and clear it. it takes under 800 ms, never locks scrolling, and any wheel, touch or key press skips it. timings are in `lib/motion.ts`.
 
-- Real-device frame pacing has not been tested. All timings come from headless Chromium with software rendering.
-- Dither transition paint: mean 1.7 ms passes, the worst frame (9.5 ms) is over the 6 ms gate.
-- Mobile LCP is 2.5 s (latest run, `docs/lighthouse-mobile.json`) under Lighthouse's simulated throttling (gate 1.7 s) and 1.60 s with applied throttling (`docs/lighthouse-mobile-devtools.json`). The cause is explained in `docs/VERIFICATION.md`.
-- Client demo URLs are pending. Cards show "Demo link shared on request" until each `url` in `lib/prototypes.ts` is filled in.
+## add a real demo link or preview image
+
+everything on the page reads from `lib/prototypes.ts`. each of the five entries has:
+
+- `url`: leave `""` until the demo is live. set an `https://` address and the whole card becomes a link that opens in a new tab with a "Launch prototype" label.
+- `preview`: leave `""` to show the built-in mock. to use a screenshot, put the file in `public/previews/`, set `preview: "/previews/healthcare.png"` and set `previewSize: { width, height }` to its pixel size. 16:10 works best.
+
+the build fails if there are not exactly five cards, if the order changes, if a `url` is not `https://`, or if a `preview` is not under `/previews/`.
+
+## problems solved along the way
+
+short version, full notes in [`docs/decisions.md`](docs/decisions.md):
+
+- the first build was in astro. it moved to next.js once it was clear claviq uses next.js.
+- a glossy 3d key was replaced by the dither key, which matches the flat look of the page.
+- generic grey placeholder mocks were replaced with industry-specific ones, then given short demos.
+- the hero broke at tall phone viewports in "desktop site" mode. it now composes as one unit, and the checks cover seven viewport sizes.
+- decorative numbering and template-sounding copy were removed. `npm run antislop` blocks emoji, gradients, shadows and overused words.
+- an automated pull request review found real bugs: verify runs that left a server on port 3100, a check that crashed on empty data, a check that could hang, and status chips that stacked in one mock. they were fixed and the checks made stricter.
+- government services was added as a fifth card after the call with claviq.
+- first-load js went from 195.5 KB to about 150 KB gzip by loading gsap, the dither engine and lenis after idle. hero text is rendered on the server and demos reserve their space, so layout shift stays low.
+
+## design
+
+[`docs/design.md`](docs/design.md) covers the look, tokens, motion and accessibility. [`docs/decisions.md`](docs/decisions.md) covers the research, the stack choice, where we departed from the briefs and the problems above in more detail.
+
+## known limits
+
+- demo links are pending. cards have no link until `url` is filled in.
+- tested in headless chromium only. safari, firefox and real phones have not been tried, and frame pacing on a real gpu is unmeasured.
+- one browser check, the dither paint time (a9 in `scripts/verify.mjs`), is flaky. the average frame passes, but the single slowest frame sometimes goes over its 6 ms limit.
+- mobile largest contentful paint was 2.5 s under lighthouse's simulated throttling in the last recorded run.
