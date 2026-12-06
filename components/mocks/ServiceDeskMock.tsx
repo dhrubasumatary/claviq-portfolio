@@ -21,7 +21,7 @@ function Tick({ done }: { done: boolean }) {
   );
 }
 
-// Question arrives, the answer is typed and sent, documents are checked one by one, then routed with a reminder.
+// Question arrives, the answer is typed and sent, documents are checked one by one, then routed and marked as awaiting the receipt.
 const BEATS: Beat[] = [
   [350, (r) => show(r, 1)],
   [1000, (r) => show(r, 2)],
@@ -64,7 +64,7 @@ export function ServiceDeskMock() {
         <div className="board-foot" data-s="7">
           <span className="board-foot-k">Routed to</span>
           <span className="board-foot-v">Water connections queue</span>
-          <span className="chip chip-live" data-s="8">Reminder set</span>
+          <span className="chip chip-live" data-s="8">Awaiting receipt</span>
         </div>
       </MockWindow>
     </div>
