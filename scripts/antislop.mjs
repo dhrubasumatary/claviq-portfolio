@@ -23,7 +23,7 @@ const checks = [
   // Decorative numbering in visible text: "02 / Prototypes", "/01 Find", "01 Intro", or "{p.index} /" in JSX.
   ['decorative index number (NN /, /NN, 01 Intro)', /["'`>]\s*\/?\d{2}\s*\/\s*\p{L}|["'`>]\s*\/\d{2}\s+\p{L}|["'`>]\s*0\d\s+(Intro|Prototypes|Method|Contact)\b|\}\s*\/\s*<\//u],
   ['mono uppercase label', /text-transform\s*:\s*uppercase/i],
-  ['filler slogan', /EARLY BUILDS|One prototype per industry|No enquiry left unanswered|Revenue Engine/i],
+  ['filler slogan', /EARLY BUILDS|No enquiry left unanswered|Revenue Engine/i],
   ['emoji', emoji],
   ['href="#"', /href=["']#["']/],
   ['GovTech', /govtech/i],

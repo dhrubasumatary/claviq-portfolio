@@ -23,7 +23,7 @@ export const prototypes: Prototype[] = [
   {
     id: "healthcare",
     industry: "Healthcare",
-    valueProp: "Recall reminders that offer the next free slot.",
+    valueProp: "A patient is due back. The reminder arrives with a slot already held.",
     url: "",
     preview: "",
     mock: "recall",
@@ -31,7 +31,7 @@ export const prototypes: Prototype[] = [
   {
     id: "real-estate",
     industry: "Real Estate",
-    valueProp: "Instant replies that offer viewing times.",
+    valueProp: "An enquiry lands on Saturday. The reply, with viewing times, is already out.",
     url: "",
     preview: "",
     mock: "enquiry",
@@ -39,7 +39,7 @@ export const prototypes: Prototype[] = [
   {
     id: "consumer-d2c",
     industry: "Consumer / D2C",
-    valueProp: "A reorder message before the customer runs out.",
+    valueProp: "The coffee is nearly gone. One tap reorders it.",
     url: "",
     preview: "",
     mock: "reorder",
@@ -47,7 +47,7 @@ export const prototypes: Prototype[] = [
   {
     id: "financial-services",
     industry: "Financial Services",
-    valueProp: "Follow-ups that book the advisor meeting.",
+    valueProp: "New enquiries move to a booked meeting, with the next call flagged.",
     url: "",
     preview: "",
     mock: "pipeline",
@@ -55,7 +55,7 @@ export const prototypes: Prototype[] = [
   {
     id: "government",
     industry: "Government Services",
-    valueProp: "Answers that list the documents people need.",
+    valueProp: "A citizen asks how to apply. The reply lists the documents and routes the request.",
     url: "",
     preview: "",
     mock: "desk",
@@ -72,6 +72,8 @@ function validate(list: Prototype[]) {
     if (p.url !== "" && !/^https:\/\/[^/\s]+/.test(p.url)) throw new Error(`${p.id}: url must be empty or an absolute https:// URL with a host`);
     if (p.preview !== "" && !p.preview.startsWith("/previews/")) throw new Error(`${p.id}: preview must be empty or start with /previews/`);
     if (p.preview !== "" && !p.previewSize) throw new Error(`${p.id}: previewSize is required when preview is set`);
+    if (p.previewSize && !(Number.isInteger(p.previewSize.width) && p.previewSize.width > 0 && Number.isInteger(p.previewSize.height) && p.previewSize.height > 0))
+      throw new Error(`${p.id}: previewSize width and height must be positive integers`);
   });
 }
 

@@ -20,7 +20,7 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
 
   let w = 0;
   let h = 0;
-  let img: ImageData;
+  let img: ImageData | undefined;
   let px: Uint32Array;
   let base = new Float32Array(0);
   let spr = new Uint8Array(0);
@@ -42,9 +42,14 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
     }
   }
 
+  let last: [number, "cover" | "reveal", Rgb, Rgb] | null = null;
+
   function resize() {
-    w = Math.ceil(window.innerWidth / DITHER_CELL);
-    h = Math.ceil(window.innerHeight / DITHER_CELL);
+    const nw = Math.ceil(window.innerWidth / DITHER_CELL);
+    const nh = Math.ceil(window.innerHeight / DITHER_CELL);
+    if (img && nw === w && nh === h) return; // same cell grid: keep the canvas as painted
+    w = nw;
+    h = nh;
     canvas.width = w;
     canvas.height = h;
     img = ctx!.createImageData(w, h);
@@ -53,6 +58,27 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
     spr = new Uint8Array(w * h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) spr[y * w + x] = ((x * 73856093) ^ (y * 19349663)) % 24 === 0 ? 1 : 0;
     build();
+    if (last) paint(...last); // resizing clears the canvas, so repaint a transition that is mid-flight
+  }
+
+  function paint(p: number, mode: "cover" | "reveal", color: Rgb, sprinkle: Rgb) {
+    last = [p, mode, color, sprinkle];
+    const a = pack(color);
+    const b = pack(sprinkle);
+    const n = w * h;
+    if (mode === "cover") {
+      for (let i = 0; i < n; i++) {
+        const g = base[i];
+        px[i] = g < p ? (spr[i] && g + LIME_SHIFT < p ? b : a) : 0;
+      }
+    } else {
+      const q = 1 - p;
+      for (let i = 0; i < n; i++) {
+        const g = base[i];
+        px[i] = g >= q ? a : 0; // lime sprinkle shows on the cover only
+      }
+    }
+    ctx!.putImageData(img!, 0, 0);
   }
 
   resize();
@@ -64,26 +90,10 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
       oy = y / DITHER_CELL;
       build();
     },
-    paint(p, mode, color, sprinkle) {
-      const a = pack(color);
-      const b = pack(sprinkle);
-      const n = w * h;
-      if (mode === "cover") {
-        for (let i = 0; i < n; i++) {
-          const g = base[i];
-          px[i] = g < p ? (spr[i] && g + LIME_SHIFT < p ? b : a) : 0;
-        }
-      } else {
-        const q = 1 - p;
-        for (let i = 0; i < n; i++) {
-          const g = base[i];
-          px[i] = g >= q ? a : 0; // lime sprinkle shows on the cover only
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-    },
+    paint,
     clear() {
-      ctx.clearRect(0, 0, w, h);
+      last = null;
+      ctx!.clearRect(0, 0, w, h);
     },
   };
 }

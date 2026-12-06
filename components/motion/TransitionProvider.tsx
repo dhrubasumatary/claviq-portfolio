@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { TransitionEngine, type GoRequest } from "@/lib/transition";
 
 interface Api {
-  go: (req: GoRequest) => void;
+  /** Returns false when the engine is not mounted yet, so the caller can let the browser navigate. */
+  go: (req: GoRequest) => boolean;
   warm: () => void;
 }
 
@@ -53,11 +54,18 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     // Announce only when the path differs from the last announced one, so the first load and StrictMode re-runs stay silent.
     if (announced.current === pathname) return;
     announced.current = pathname;
+    // Clear first so an unchanged title still updates the live region on later route changes.
+    setAnnouncement("");
     const t = window.setTimeout(() => setAnnouncement(document.title), 50);
     return () => window.clearTimeout(t);
   }, [pathname]);
 
-  const go = useCallback((req: GoRequest) => engineRef.current?.go(req), []);
+  const go = useCallback((req: GoRequest) => {
+    const engine = engineRef.current;
+    if (!engine) return false;
+    engine.go(req);
+    return true;
+  }, []);
   const warm = useCallback(() => void engineRef.current?.warm(), []);
 
   return (

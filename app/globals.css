@@ -183,7 +183,7 @@ p {
 /* Type */
 .mono,
 .mono-ui {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-weight: 400;
   font-size: 14px;
   line-height: 1.4;
@@ -230,8 +230,8 @@ p {
   display: inline-block;
   vertical-align: top;
   overflow: hidden;
-  padding: 0.08em 1px;
-  margin: -0.08em 0;
+  padding: 0.08em 0.12em 0.14em;
+  margin: -0.08em calc(1px - 0.12em) -0.14em; /* keeps the old 1px per side of word spacing */
 }
 
 .wi {
@@ -987,11 +987,11 @@ html[data-intro] .hero-mark::after {
 
 .mock[data-demo="run"] [data-s] {
   transition:
-    opacity var(--dur-3) var(--ease-out),
-    transform var(--dur-3) var(--ease-out),
-    color var(--dur-3) var(--ease-out),
-    border-color var(--dur-3) var(--ease-out),
-    background-color var(--dur-3) var(--ease-out);
+    opacity var(--dur-3) var(--ease),
+    transform var(--dur-3) var(--ease),
+    color var(--dur-3) var(--ease),
+    border-color var(--dur-3) var(--ease),
+    background-color var(--dur-3) var(--ease);
 }
 
 .mock[data-demo="run"] .bubble[data-ty] {
@@ -1052,7 +1052,7 @@ html[data-intro] .hero-mark::after {
 
 .mock[data-demo="run"] [data-fly][data-s] {
   transition:
-    opacity var(--dur-3) var(--ease-out),
+    opacity var(--dur-3) var(--ease),
     transform 700ms var(--ease-io),
     border-color var(--dur-2) var(--ease-ctl);
 }
@@ -1508,7 +1508,7 @@ html[data-intro] .hero-mark::after {
   }
 }
 /* Card hover, fine pointers only */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card:hover {
     border-color: var(--card-hover);
   }
@@ -1770,8 +1770,8 @@ html[data-intro] .hero-mark::after {
 .footer-mask {
   display: block;
   overflow: hidden;
-  padding: 0.04em 0.02em 0.06em;
-  margin: -0.04em 0 -0.06em;
+  padding: 0.04em 0.02em 0.2em;
+  margin: -0.04em 0 -0.2em;
 }
 
 .footer-word-in {
@@ -1986,12 +1986,15 @@ html[data-intro] .hero-mark::after {
     transform var(--dur-2) var(--ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card:hover {
     border-color: var(--card-hover);
     transform: translateY(-4px);
     transition: transform var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease-ctl); /* no reveal stagger delay */
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
   .card:hover .card-soon-mark {
     background: var(--lime);
   }

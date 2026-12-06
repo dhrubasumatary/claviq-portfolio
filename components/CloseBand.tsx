@@ -7,11 +7,11 @@ export function CloseBand() {
       <div className="wrap">
         <div className="close-grid">
           <h2 id="contact-title" className="h2 close-title">
-            <SplitWords text="Talk to us." />
+            <SplitWords text="Talk about your business." />
           </h2>
           <div className="close-side">
             <p className="close-line">
-              Tell us where your customers get in touch. We will show you the closest prototype.
+              Tell us where customers reach you. We&rsquo;ll show you the prototype closest to it.
             </p>
             <a className="btn btn-ink" href="mailto:sales@claviq.ai">
               <span>Email sales@claviq.ai</span>

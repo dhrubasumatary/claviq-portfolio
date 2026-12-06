@@ -92,8 +92,16 @@ export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageEle
   };
 
   const ready = () => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve());
-  if (img.complete) ready().then(run);
-  else img.addEventListener("load", () => ready().then(run), { once: true });
+  const failed = () => {
+    if (!dead) onDone(); // no key image to dissolve: release the veil now
+  };
+  if (img.complete) {
+    if (img.naturalWidth === 0) failed();
+    else ready().then(run);
+  } else {
+    img.addEventListener("load", () => ready().then(run), { once: true });
+    img.addEventListener("error", failed, { once: true });
+  }
 
   return () => {
     dead = true;

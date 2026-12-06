@@ -1,9 +1,9 @@
 import { SplitWords } from "./SplitWords";
 
 const STEPS = [
-  { w: "Find", h: "AEO, SEO and content that earns the enquiry.", a: 'Someone searches "dentist open Saturday"', b: "Your clinic is the answer they get." },
-  { w: "Win", h: "AI that answers, follows up and books.", a: "\u201CIs the flat still available?\u201D", b: "A reply in a minute, with two viewing times." },
-  { w: "Keep", h: "Reminders, reorders and a reason to return.", a: "Last visit was in March.", b: "A reminder goes out with a slot held." },
+  { w: "Find", h: "Be the answer when they search.", a: 'Someone asks Google or ChatGPT for "dentist open Saturday"', b: "Your clinic comes up, with Saturday hours." },
+  { w: "Win", h: "Answer in seconds. Book the visit.", a: "\u201CIs the flat still available?\u201D", b: "A reply in seconds, with two viewing times offered." },
+  { w: "Keep", h: "Bring them back before they drift.", a: "Last cleaning: March.", b: "A reminder goes out with a slot already held." },
 ];
 
 export function Method() {
@@ -12,7 +12,7 @@ export function Method() {
       <div className="wrap">
         <header className="grid12 section-head">
           <h2 id="method-title" className="h2" data-reveal="words">
-            <SplitWords text="How it works." />
+            <SplitWords text="From first search to second order." />
           </h2>
         </header>
         <ol className="steps">
@@ -23,9 +23,9 @@ export function Method() {
               </p>
               <h3 className="step-h">{s.h}</h3>
               <dl className="step-ex">
-                <dt>It starts with</dt>
+                <dt>The moment</dt>
                 <dd>{s.a}</dd>
-                <dt>What happens</dt>
+                <dt>What Claviq does</dt>
                 <dd className="step-out">{s.b}</dd>
               </dl>
             </li>

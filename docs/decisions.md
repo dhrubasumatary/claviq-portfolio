@@ -1,6 +1,6 @@
 # decisions
 
-why the site is built the way it is, and the problems that came up. this replaces the original research notes, plan, review replies and verification reports. all of that is in git history (before the "clean up repo" commit) if you need the raw material.
+why the site is built the way it is, and the problems that came up. this replaces the original research notes, plan, review replies and verification reports. all of that is in git history (before commit 6c58b41, `chore: remove screenshots, research captures, generated results and docs-only scripts; add design.md and decisions.md`) if you need the raw material.
 
 ## research that shaped the build
 
@@ -69,7 +69,7 @@ each was fixed in code or declined with a reason. checks that could pass by acci
 
 ## known limits
 
-- demo links are pending. cards have no link and no "Launch prototype" label until `url` is set in `lib/prototypes.ts`.
+- demo links are pending. cards have no link and no "Open the prototype" label until `url` is set in `lib/prototypes.ts`.
 - tested in headless Chromium only. not tried on Safari, Firefox or real phones, so real-device frame pacing is unmeasured.
 - the dither paint check (A9 in `scripts/verify.mjs`) is flaky. mean frame time passes, but the single slowest frame (the one where the page swaps under the cover) was 6 to 10 ms against a 6 ms gate and fails on some runs of the unchanged build.
 - mobile LCP was 2.5 s in Lighthouse's simulated throttling (gate 1.7 s) and 1.6 s with applied throttling.

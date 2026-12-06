@@ -31,7 +31,7 @@ export function PrototypeCard({ p }: { p: Prototype }) {
       {live && (
         <div className="card-action">
           <span className="mono-ui card-launch">
-            Launch prototype <Arrow />
+            Open the prototype <Arrow />
           </span>
         </div>
       )}
@@ -41,13 +41,13 @@ export function PrototypeCard({ p }: { p: Prototype }) {
   if (live) {
     return (
       <li>
-        <article id={`card-${p.id}`} className="card card-live" data-reveal="up" data-card>
+        <article id={`card-${p.id}`} className="card card-live" data-reveal="up" data-card aria-labelledby={`title-${p.id}`}>
           <a
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
             className="card-link"
-            aria-label={`Launch prototype, ${p.industry}, opens in a new tab`}
+            aria-label={`Open the prototype, ${p.industry}, opens in a new tab`}
           >
             {body}
           </a>

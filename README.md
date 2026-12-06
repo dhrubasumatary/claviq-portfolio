@@ -10,7 +10,7 @@ it is a private pitch link for the claviq team. it is not a product and has no b
 - tailwind css 4, with tokens and hand-written component classes in `app/globals.css`
 - gsap and lenis, for the page transition and smooth scroll
 - instrument sans and ibm plex mono through `next/font/google`
-- no database, no api routes, no environment variables
+- no database, no api routes. the app needs no environment variables. only `npm run verify:browser` reads `VERIFY_PW` (required) and `VERIFY_PORT` (optional, default 3100)
 
 this is the same stack claviq.ai runs. it was found by looking at their live site: next.js app router output, tailwind's default easing in the compiled css, lenis on `html.lenis` driven by the gsap ticker, and next/font files for the same two fonts. using the same stack means any component here can be moved into their codebase without a rewrite.
 
@@ -31,7 +31,7 @@ npm run verify                   # lint, typecheck, copy and style rules, text c
 VERIFY_PW=/path/to/node_modules/playwright/index.mjs npm run verify:browser
 ```
 
-the script does not build. run `npm run build` first. it starts `next start` on port 3100 itself and writes screenshots and `verify-results.json` to `.verify/`, which is git-ignored.
+the script does not build. run `npm run build` first. it starts `next start` on port 3100 itself (set `VERIFY_PORT` to change it) and writes screenshots and `verify-results.json` to `.verify/`, which is git-ignored.
 
 other scripts: `npm run gen:key` regenerates the hero key images, `npm run gen:grain` regenerates the grain texture.
 
@@ -74,7 +74,7 @@ docs/           design.md and decisions.md
 
 everything on the page reads from `lib/prototypes.ts`. each of the five entries has:
 
-- `url`: leave `""` until the demo is live. set an `https://` address and the whole card becomes a link that opens in a new tab with a "Launch prototype" label.
+- `url`: leave `""` until the demo is live. set an `https://` address and the whole card becomes a link that opens in a new tab with an "Open the prototype" label.
 - `preview`: leave `""` to show the built-in mock. to use a screenshot, put the file in `public/previews/`, set `preview: "/previews/healthcare.png"` and set `previewSize: { width, height }` to its pixel size. 16:10 works best.
 
 the build fails if there are not exactly five cards, if the order changes, if a `url` is not `https://`, or if a `preview` is not under `/previews/`.

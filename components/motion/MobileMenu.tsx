@@ -13,6 +13,7 @@ const LINKS = [
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -25,16 +26,21 @@ export function MobileMenu() {
     const onResize = () => {
       if (window.innerWidth >= 900) setOpen(false);
     };
+    const onPointer = (e: PointerEvent) => {
+      if (e.target instanceof Node && !root.current?.contains(e.target)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
+      document.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
   return (
-    <div className="mobile-menu">
+    <div ref={root} className="mobile-menu">
       <button
         ref={btn}
         type="button"

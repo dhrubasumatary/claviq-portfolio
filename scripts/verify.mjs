@@ -170,8 +170,9 @@ for (const w of [1440, 390]) {
   await page.evaluate(PROBE);
   await page.locator('.hero-cta').click();
   await page.waitForTimeout(150);
-  await page.evaluate(() => { window.__w = performance.now(); window.__y0 = scrollY; });
   await page.mouse.move(w / 2, 400);
+  await page.evaluate(() => { window.__y0 = scrollY; });
+  await page.evaluate(() => { window.__w = performance.now(); });
   await page.mouse.wheel(0, 200);
   const resp = await page.evaluate(() => new Promise((res) => {
     const t = performance.now();

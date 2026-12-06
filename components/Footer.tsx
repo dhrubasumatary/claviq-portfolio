@@ -28,9 +28,8 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-stage">
-        <p className="footer-word" data-reveal="mask">
-          <span className="sr-only">claviq</span>
-          <span className="footer-mask" aria-hidden="true">
+        <p className="footer-word" data-reveal="mask" aria-hidden="true">
+          <span className="footer-mask">
             <span className="footer-word-in">
               claviq<span className="footer-dot">.</span>
             </span>

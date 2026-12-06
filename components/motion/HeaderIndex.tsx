@@ -17,7 +17,11 @@ export function HeaderIndex() {
 
   useEffect(() => {
     const links = nav.current?.querySelectorAll<HTMLAnchorElement>("a");
-    if (!links?.length || !document.getElementById("intro")) return;
+    if (!links?.length) return;
+    if (!document.getElementById("intro")) {
+      links.forEach((a) => a.removeAttribute("aria-current")); // not the home page, nothing is current
+      return;
+    }
     const setCurrent = (id: string) =>
       links.forEach((a) => {
         if (a.dataset.id === id) a.setAttribute("aria-current", "true");

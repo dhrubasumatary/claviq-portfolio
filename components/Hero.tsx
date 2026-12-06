@@ -14,7 +14,7 @@ export function Hero() {
             </h1>
             <HeroMark />
             <p className="lead hero-lead">
-              Five prototypes: healthcare, real estate, consumer brands, financial services and government.
+              One prototype per industry, each showing a customer message Claviq would handle. Sample data throughout.
             </p>
             <div className="hero-actions">
             <TransitionLink href="/#prototypes" className="btn btn-primary hero-cta">

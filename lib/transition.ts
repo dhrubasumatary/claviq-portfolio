@@ -312,7 +312,12 @@ export class TransitionEngine {
       heading.classList.remove("is-arriving");
       void heading.offsetWidth;
       heading.classList.add("is-arriving");
-      heading.addEventListener("animationend", () => heading.classList.remove("is-arriving"), { once: true });
+      const done = (e: AnimationEvent) => {
+        if (e.target !== heading) return; // animationend from child elements bubbles up
+        heading.classList.remove("is-arriving");
+        heading.removeEventListener("animationend", done);
+      };
+      heading.addEventListener("animationend", done);
     }
   }
 }
