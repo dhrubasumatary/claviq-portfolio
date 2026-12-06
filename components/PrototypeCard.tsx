@@ -27,7 +27,6 @@ export function PrototypeCard({ p }: { p: Prototype }) {
           {p.industry}
         </h3>
         <p className="card-copy">{p.valueProp}</p>
-        {!live && <p className="card-status">Demo coming</p>}
       </div>
       {live && (
         <div className="card-action">

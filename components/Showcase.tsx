@@ -9,10 +9,10 @@ export function Showcase() {
       <div className="wrap">
         <header className="grid12 section-head">
           <h2 id="prototypes-title" className="h2" data-reveal="words">
-            <SplitWords text="Pick your industry." />
+            <SplitWords text="See it in your industry." />
           </h2>
           <p className="section-note" data-reveal="up">
-            Live demos are coming. For now, these run on sample data.
+            Sample data throughout. Live demos to follow.
           </p>
         </header>
         <CardsRow>

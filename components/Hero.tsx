@@ -14,7 +14,7 @@ export function Hero() {
             </h1>
             <HeroMark />
             <p className="lead hero-lead">
-              Five prototypes, one for each industry we work in. They run on sample data, and live demos are coming.
+              Five prototypes: healthcare, real estate, consumer brands, financial services and government.
             </p>
             <div className="hero-actions">
             <TransitionLink href="/#prototypes" className="btn btn-primary hero-cta">
