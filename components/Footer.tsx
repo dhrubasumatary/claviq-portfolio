@@ -1,0 +1,48 @@
+import { TransitionLink } from "./motion/TransitionLink";
+import { Arrow } from "./Arrow";
+import { Logo } from "./Logo";
+
+export function Footer() {
+  return (
+    <footer className="site-footer" data-cover="ink">
+      <div className="wrap">
+        <div className="footer-dir">
+          <div className="footer-brand">
+            <Logo />
+            <p className="footer-line">AI for revenue growth.</p>
+          </div>
+          <div className="footer-col">
+            <p className="footer-h">Offices</p>
+            <ul>
+              <li>Guwahati, Assam</li>
+              <li>Orlando, Florida</li>
+            </ul>
+          </div>
+          <div className="footer-col footer-cta">
+            <p className="footer-h">Contact</p>
+            <a className="footer-cta-link" href="mailto:sales@claviq.ai">
+              <span className="footer-cta-mail">
+                sales@claviq.ai <Arrow />
+              </span>
+            </a>
+          </div>
+        </div>
+        <div className="footer-stage">
+        <p className="footer-word" data-reveal="mask" aria-hidden="true">
+          <span className="footer-mask">
+            <span className="footer-word-in">
+              claviq<span className="footer-dot">.</span>
+            </span>
+          </span>
+        </p>
+        </div>
+        <div className="footer-meta">
+          <p className="footer-copy">© 2026 Claviq Private Limited</p>
+          <TransitionLink className="footer-top" href="/#intro" short>
+            Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
+          </TransitionLink>
+        </div>
+      </div>
+    </footer>
+  );
+}
