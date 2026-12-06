@@ -400,7 +400,7 @@ for (const w of [1440, 390]) {
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${SHOTS}/${w}-full.jpg`, fullPage: true, type: 'jpeg', quality: 70 });
   const targets = [['hero', '#intro'], ['showcase', '#prototypes'], ['method', '#method'], ['close', '#contact'], ['footer', 'footer']];
-  for (let i = 0; i < 4; i++) targets.push([`card-${i + 1}`, `.card >> nth=${i}`]);
+  for (let i = 0; i < 5; i++) targets.push([`card-${i + 1}`, `.card >> nth=${i}`]);
   for (const [name, sel] of targets) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
