@@ -23,3 +23,26 @@ export function Initials({ name }: { name: string }) {
     </span>
   );
 }
+
+/**
+ * Chip that can step through states. All states stack in one grid cell, so the width is fixed and the
+ * server renders only the final one visible. The live demo moves it with setChip in components/motion/useDemo.
+ * `next` is the hover-only state shown by .card:hover (the existing "one state moves forward" cue).
+ */
+export function StateChip({ id, states, final, live, next }: { id: string; states: string[]; final: number; live: number[]; next?: string }) {
+  return (
+    <span
+      className={`chip chip-stack${live.includes(final) ? " chip-live" : ""}${next ? " flip" : ""}`}
+      data-chip={id}
+      data-final={final}
+      data-live={live.join(",")}
+    >
+      {states.map((s, i) => (
+        <span key={s} className={`cs${i === final ? " cs-on" : ""}${next && i === final ? " flip-a" : ""}`}>
+          {s}
+        </span>
+      ))}
+      {next && <span className="flip-b">{next}</span>}
+    </span>
+  );
+}

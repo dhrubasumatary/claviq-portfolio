@@ -1,8 +1,22 @@
+"use client";
+
+import { show, typing, useDemo, type Beat } from "../motion/useDemo";
 import { MockWindow } from "./MockWindow";
 
+// Enquiry lands, the reply is typed and sent, the status moves to replied, then viewing requested.
+const BEATS: Beat[] = [
+  [350, (r) => show(r, 1)],
+  [1000, (r) => show(r, 2)],
+  [1500, (r) => typing(r, 3)],
+  [2600, (r) => show(r, 3)],
+  [3100, (r) => show(r, 4)],
+  [3800, (r) => show(r, 5)],
+];
+
 export function EnquiryMock() {
+  const ref = useDemo(BEATS);
   return (
-    <div className="mock mock-enquiry" aria-hidden="true">
+    <div className="mock mock-enquiry" aria-hidden="true" ref={ref}>
       <MockWindow app="Enquiries">
         <div className="listing">
           <svg className="listing-art" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1">
@@ -14,18 +28,18 @@ export function EnquiryMock() {
           </span>
         </div>
         <div className="thread">
-          <div className="who">
+          <div className="who" data-s="1">
             <span className="who-name">Rahul D.</span>
             <span className="chip">Portal enquiry</span>
             <span className="who-time">Sat 10:42</span>
           </div>
-          <p className="bubble bubble-in">Is this still available? Budget is Rs 80-90 L.</p>
-          <p className="bubble bubble-out">
+          <p className="bubble bubble-in" data-s="2">Is this still available? Budget is Rs 80-90 L.</p>
+          <p className="bubble bubble-out" data-s="3" data-ty="">
             Hi Rahul, yes it is. Viewings are open Sat 11:00 or Sun 16:00. Which suits you?
           </p>
           <div className="status">
-            <span className="chip">Replied</span>
-            <span className="chip chip-live">Viewing requested</span>
+            <span className="chip" data-s="4">Replied</span>
+            <span className="chip chip-live" data-s="5">Viewing requested</span>
           </div>
         </div>
       </MockWindow>

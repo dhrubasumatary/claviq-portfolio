@@ -1,17 +1,32 @@
-import { Initials, MockWindow } from "./MockWindow";
+"use client";
 
-type State = "Due" | "Sent" | "Replied" | "Booked";
+import { setChip, show, useDemo, type Beat } from "../motion/useDemo";
+import { Initials, MockWindow, StateChip } from "./MockWindow";
 
-const ROWS: { name: string; what: string; when: string; via: string; state: State; flip?: State }[] = [
-  { name: "Priya S.", what: "6-month hygiene recall", when: "Tue 14", via: "WhatsApp", state: "Booked" },
-  { name: "Tom R.", what: "Check-up and scale", when: "Tue 14", via: "SMS", state: "Replied", flip: "Booked" },
-  { name: "Anita K.", what: "Crown review", when: "Wed 15", via: "Email", state: "Sent" },
-  { name: "Marcus L.", what: "6-month hygiene recall", when: "Thu 16", via: "WhatsApp", state: "Due" },
+const STEPS = ["Due", "Sent", "Replied", "Booked"];
+
+const ROWS: { name: string; what: string; when: string; via: string; final: number; next?: string }[] = [
+  { name: "Priya S.", what: "6-month hygiene recall", when: "Tue 14", via: "WhatsApp", final: 3 },
+  { name: "Tom R.", what: "Check-up and scale", when: "Tue 14", via: "SMS", final: 2, next: "Booked" },
+  { name: "Anita K.", what: "Crown review", when: "Wed 15", via: "Email", final: 1 },
+  { name: "Marcus L.", what: "6-month hygiene recall", when: "Thu 16", via: "WhatsApp", final: 0 },
+];
+
+// Recalls go out, the draft to Tom appears, Priya replies and books, then Tom replies.
+const BEATS: Beat[] = [
+  [350, (r) => setChip(r, "Priya S.", 1)],
+  [500, (r) => setChip(r, "Tom R.", 1)],
+  [650, (r) => setChip(r, "Anita K.", 1)],
+  [1300, (r) => show(r, 1)],
+  [2100, (r) => setChip(r, "Priya S.", 2)],
+  [2700, (r) => setChip(r, "Priya S.", 3)],
+  [3300, (r) => setChip(r, "Tom R.", 2)],
 ];
 
 export function RecallMock() {
+  const ref = useDemo(BEATS);
   return (
-    <div className="mock mock-recall" aria-hidden="true">
+    <div className="mock mock-recall" aria-hidden="true" ref={ref}>
       <MockWindow app="Practice recalls">
         <div className="tabs">
           <span className="tab tab-on">This week</span>
@@ -27,16 +42,7 @@ export function RecallMock() {
                 <span className="r-sub">{r.what}</span>
               </span>
               <span className="r-side">
-                <span className={`chip${r.state === "Booked" ? " chip-live" : ""}${r.flip ? " flip" : ""}`}>
-                  {r.flip ? (
-                    <>
-                      <span className="flip-a">{r.state}</span>
-                      <span className="flip-b">{r.flip}</span>
-                    </>
-                  ) : (
-                    r.state
-                  )}
-                </span>
+                <StateChip id={r.name} states={STEPS.slice(0, r.next ? 3 : r.final + 1)} final={r.final} live={r.final === 3 ? [3] : []} next={r.next} />
                 <span className="r-meta">
                   {r.when}
                   <span className="r-via"> / {r.via}</span>
@@ -45,7 +51,7 @@ export function RecallMock() {
             </li>
           ))}
         </ul>
-        <p className="draft">
+        <p className="draft" data-s="1">
           <span className="draft-k">Draft to Tom</span>
           Hi Tom, it is time for your check-up. Tue 14 at 09:30 or Wed 15 at 16:00?
         </p>

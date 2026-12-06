@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+/**
+ * Live demo for a sample mock. The server renders the final state, so no-JS and reduced motion keep it.
+ * With JS and motion allowed, the demo arms just before the mock scrolls in (data-demo="run" hides the [data-s] parts and
+ * resets chips to their first state), plays the beats once when the mock is half visible, then removes
+ * every demo attribute so the DOM ends exactly as rendered. Hidden parts keep their space, so nothing shifts.
+ * The mocks are aria-hidden, so none of this is announced.
+ */
+export type Beat = readonly [ms: number, run: (root: HTMLElement) => void];
+
+/** Shows every [data-s] part up to and including step n. */
+export const show = (root: HTMLElement, n: number) => {
+  root.querySelectorAll<HTMLElement>("[data-s]").forEach((el) => {
+    if (Number(el.dataset.s) > n) return;
+    el.setAttribute("data-on", "");
+    el.removeAttribute("data-typing");
+  });
+};
+
+/** Starts the typing dots on the [data-ty] part that appears at step n. */
+export const typing = (root: HTMLElement, n: number) => {
+  root.querySelectorAll<HTMLElement>(`[data-ty][data-s="${n}"]`).forEach((el) => el.setAttribute("data-typing", ""));
+};
+
+/** Moves a state chip to state i. Chips list their states stacked, so the width never changes. */
+export const setChip = (root: HTMLElement, id: string, i: number) => {
+  const chip = root.querySelector<HTMLElement>(`[data-chip="${id}"]`);
+  if (!chip) return;
+  chip.querySelectorAll<HTMLElement>(".cs").forEach((s, k) => s.classList.toggle("cs-on", k === i));
+  chip.classList.toggle("chip-live", (chip.dataset.live ?? "").split(",").includes(String(i)));
+};
+
+const restoreChips = (root: HTMLElement) =>
+  root.querySelectorAll<HTMLElement>("[data-chip]").forEach((c) => setChip(root, c.dataset.chip ?? "", Number(c.dataset.final)));
+
+export function useDemo(beats: readonly Beat[], arm?: (root: HTMLElement) => void) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timers: number[] = [];
+    const reset = () => {
+      root.removeAttribute("data-demo");
+      root.querySelectorAll("[data-on],[data-typing],[data-act]").forEach((el) => {
+        el.removeAttribute("data-on");
+        el.removeAttribute("data-typing");
+        el.removeAttribute("data-act");
+      });
+      root.style.removeProperty("--fx");
+      root.style.removeProperty("--fy");
+      if (!root.getAttribute("style")) root.removeAttribute("style");
+      restoreChips(root);
+    };
+
+    // Arm only when the mock is about to scroll in, so page load pays nothing and the hidden state is
+    // already painted before the mock is visible. Then play once at 55% visible.
+    let play: IntersectionObserver | undefined;
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        root.querySelectorAll<HTMLElement>("[data-chip]").forEach((c) => setChip(root, c.dataset.chip ?? "", 0));
+        arm?.(root);
+        root.setAttribute("data-demo", "run");
+        play = new IntersectionObserver(
+          (hits) => {
+            if (!hits.some((e) => e.isIntersecting)) return;
+            play?.disconnect();
+            let last = 0;
+            for (const [ms, run] of beats) {
+              last = Math.max(last, ms);
+              timers.push(window.setTimeout(() => run(root), ms));
+            }
+            timers.push(window.setTimeout(reset, last + 700));
+          },
+          { threshold: 0.55 },
+        );
+        play.observe(root);
+      },
+      { rootMargin: "60% 0px" },
+    );
+    near.observe(root);
+
+    return () => {
+      near.disconnect();
+      play?.disconnect();
+      timers.forEach(clearTimeout);
+      reset();
+    };
+    // beats and arm are module-level constants in every mock, so this runs once
+  }, [beats, arm]);
+
+  return ref;
+}

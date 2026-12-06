@@ -1039,6 +1039,100 @@ html[data-intro] .hero-mark::after {
   opacity: 0;
 }
 
+/* State chip: every state stacks in one grid cell, so a state change never moves the layout */
+.chip-stack {
+  display: inline-grid;
+}
+
+.cs {
+  grid-area: 1 / 1;
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-ctl);
+}
+
+.cs-on {
+  opacity: 1;
+}
+
+/* Live demo, armed by components/motion/useDemo only when JS runs and motion is allowed. Parts keep their space. */
+.mock[data-demo="run"] [data-s]:not([data-on]) {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mock[data-demo="run"] [data-s] {
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out),
+    color var(--dur-3) var(--ease-out),
+    border-color var(--dur-3) var(--ease-out),
+    background-color var(--dur-3) var(--ease-out);
+}
+
+.mock[data-demo="run"] .bubble[data-ty] {
+  position: relative;
+}
+
+.mock[data-demo="run"] .bubble[data-ty]:not([data-on]) {
+  opacity: 1;
+  transform: none;
+  background: transparent;
+  border-color: transparent;
+}
+
+.mock[data-demo="run"] .bubble[data-ty]:not([data-on]) > *,
+.mock[data-demo="run"] .bubble[data-ty]:not([data-on]) {
+  color: transparent;
+}
+
+.mock[data-demo="run"] .bubble[data-ty]::after {
+  content: "\2022\2022\2022";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-ctl);
+}
+
+.mock[data-demo="run"] .bubble[data-typing]::after {
+  opacity: 1;
+  animation: typing 1s var(--ease-io) infinite;
+}
+
+@keyframes typing {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.mock[data-demo="run"] .q-main[data-act] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+/* Pipeline: the moving card starts over the Contacted column, then settles into Meeting set */
+.mock[data-demo="run"] [data-fly] {
+  position: relative;
+  z-index: 2;
+}
+
+.mock[data-demo="run"] [data-fly]:not([data-act]) {
+  transform: translate(var(--fx, 0), var(--fy, 0));
+  border-color: var(--muted);
+}
+
+.mock[data-demo="run"] [data-fly][data-s] {
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform 700ms var(--ease-io),
+    border-color var(--dur-2) var(--ease-ctl);
+}
+
 /* Recall queue */
 .tabs {
   display: flex;
