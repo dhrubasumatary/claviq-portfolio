@@ -10,7 +10,7 @@ export const EASE = {
 export const DUR = { press: 150, small: 250, arrow: 300, reveal: 700, hero: 900 } as const;
 
 // Opening sequence timeline in ms from first paint. CSS mirrors it in the Load sequence block of app/globals.css.
-export const HERO = { eyebrow: 0, words: 120, keyStart: 150, keyDissolve: DUR.hero, cta: 700, chips: 850, settled: 1200 } as const;
+export const HERO = { eyebrow: 0, words: 120, keyStart: 150, keyDissolve: DUR.hero, cta: 700, chips: 850, settled: 1200, failsafe: 1900 } as const;
 
 export const TRANSITION = {
   desktop: { cover: 320, reveal: 400 },

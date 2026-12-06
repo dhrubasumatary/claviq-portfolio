@@ -8,15 +8,18 @@ const LIME = 0xff91ecd0; // #d0ec91 as ABGR
 
 /**
  * Dissolves an ink veil over the key from the bit to the bow, a Bayer dither with a lime frontier.
+ * The canvas lives in `stage`, the element that carries the key-in animation, so veil and key move together.
+ * If hydration lands after the CSS failsafe has already revealed the key, the veil is skipped.
  * Cells outside the key are never drawn. Resolves when the veil is gone.
  */
-export function playVeil(box: HTMLElement, img: HTMLImageElement, onStart: () => void, onDone: () => void): () => void {
+export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageElement, onStart: () => void, onDone: () => void): () => void {
   let raf = 0;
   let dead = false;
   const canvas = document.createElement("canvas");
 
   const run = () => {
     if (dead) return;
+    if (performance.now() >= HERO.failsafe) return onDone();
     const rect = box.getBoundingClientRect();
     const n = Math.max(1, Math.round(rect.width / CELL));
     // Which cells hold key pixels (including its shadow).
@@ -58,7 +61,7 @@ export function playVeil(box: HTMLElement, img: HTMLImageElement, onStart: () =>
       ctx.putImageData(data, 0, 0);
     };
     paint(0);
-    box.appendChild(canvas);
+    stage.appendChild(canvas);
     onStart();
     // Timeline is anchored to first paint so late hydration skips ahead, with a floor so the dissolve is always seen.
     const end = Math.max(HERO.keyStart + HERO.keyDissolve, performance.now() + 450);

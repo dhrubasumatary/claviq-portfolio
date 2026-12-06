@@ -12,12 +12,14 @@ import { playVeil } from "@/lib/heroVeil";
 export function HeroMark() {
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current || !img.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current || !stage.current || !img.current) return;
     const stop = playVeil(
       box.current,
+      stage.current,
       img.current,
       () => root.setAttribute("data-intro", "run"),
       () => root.setAttribute("data-intro", "done"),
@@ -32,6 +34,7 @@ export function HeroMark() {
     <div className="hero-mark" aria-hidden="true" ref={box}>
       <div className="hero-mark-float">
         <div className="hero-mark-tilt">
+          <div className="key-stage" ref={stage}>
           <picture>
             <source media="(max-width: 899px)" srcSet="/key-m.png" />
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-rendered palette PNG, picture swaps the 620 px asset on mobile */}
@@ -46,6 +49,7 @@ export function HeroMark() {
               className="key-img"
             />
           </picture>
+          </div>
         </div>
       </div>
       <KeyTiltLoader />

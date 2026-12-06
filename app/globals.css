@@ -583,11 +583,18 @@ html[data-intro] .hero-mark::after {
   }
 }
 
+/* The stage carries key-in so the veil canvas inside it moves with the key. */
+.key-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: key-in var(--dur-hero) var(--ease) var(--hero-key-start) both;
+}
+
 .key-img {
   display: block;
   width: 100%;
   height: 100%;
-  animation: key-in var(--dur-hero) var(--ease) var(--hero-key-start) both;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -1464,6 +1471,7 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero .wi,
   .hero-cta,
   .key-img,
+  .key-stage,
   .hero-mark,
   .hero-mark-float,
   .hero-mark-tilt,
@@ -1668,6 +1676,7 @@ html[data-transition] .hero-mark,
 html[data-transition] .hero-mark::after,
 html[data-transition] .hero-marks use,
 html[data-transition] .key-img,
+html[data-transition] .key-stage,
 html[data-transition] .hero-mark-float,
 html[data-transition] .preview .win,
 html[data-transition] .preview .panel,

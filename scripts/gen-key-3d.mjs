@@ -2,7 +2,8 @@
 // Regenerate: npm run gen:key   (node --experimental-strip-types scripts/gen-key-3d.mjs)
 // Method: analytic signed distance of the key outline gives a rounded bevel heightfield; normals from the height
 // gradient; light from top-left (Lambert + tight specular + rim on the lower-right edge); soft cast shadow offset
-// down-right; tone quantised to a palette-only ramp with 8x8 Bayer dithering on a 2 px cell; 8-bit palette PNG
+// down-right; tone quantised to a ramp of exact palette tokens (rule, muted, lime, paper; no blends, no off-palette shadow:
+// the shadow is rule on the ink page) with 8x8 Bayer dithering on a 2 px cell; 8-bit palette PNG
 // with transparency written by hand (zlib + CRC32).
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
@@ -18,21 +19,12 @@ const BEVEL = 30 * S; // px, rounded bevel width
 const SHADOW = { dx: 30 * S, dy: 38 * S, blur: 34 * S };
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const RULE = hex("#363a30");
 const LIME = hex("#d0ec91");
 const PAPER = hex("#eaece3");
-const INK = hex("#11130f");
-const SHADOW_RGB = mix(INK, [0, 0, 0], 0.7);
-const RAMP = [
-  mix(INK, RULE, 0.55),
-  RULE,
-  mix(RULE, LIME, 0.3),
-  mix(RULE, LIME, 0.62),
-  LIME,
-  mix(LIME, PAPER, 0.55),
-  PAPER,
-];
+const MUTED = hex("#a4a79d");
+const SHADOW_RGB = RULE;
+const RAMP = [RULE, MUTED, LIME, PAPER];
 
 // Signed distance (negative inside) in output pixels.
 const a = (G.angleDeg * Math.PI) / 180;
@@ -92,7 +84,7 @@ for (let y = 0; y < SIZE; y++)
     if (d >= 0.5) {
       // Cast shadow from the outline shifted down-right.
       const sd = sdf(x - SHADOW.dx + 0.5, y - SHADOW.dy + 0.5);
-      const s = 0.92 * (1 - smooth(-SHADOW.blur * 0.4, SHADOW.blur, sd));
+      const s = 0.55 * (1 - smooth(-SHADOW.blur * 0.4, SHADOW.blur, sd));
       px[i] = s > th ? 1 : 0;
       continue;
     }

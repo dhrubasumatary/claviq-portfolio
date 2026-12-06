@@ -18,7 +18,7 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A6 | Pass | wheel at 150 ms resolves in 44 to 55 ms (includes Playwright round trip); `html` and `body` never `overflow:hidden` |
 | A7 | Pass | `#prototypes` top equals its scroll margin (88 px at 1440, 68 px at 390); focus on `prototypes-title` |
 | A8 | Pass | second click does not queue: transitions completed = 1, total 606 to 667 ms from first click (includes the 80 ms gap) |
-| A9 | **Fail (partly)** | Latest run (depth and opening pass), 4x CPU throttle, 44 frames, 6 px cell: mean 1.74 ms (pass, gate 2 ms), median 1.1 ms, max 10.5 ms (gate 6 ms, fail). One frame is over 6 ms (frame 23 of 44 in the latest run); the page-swap frame is reported separately at 6.7 ms. Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key became a pre-rendered asset (an SVG then, a lit PNG now, `npm run gen:key`), which restored the frame count. Headless software rendering, not a real GPU |
+| A9 | **Fail (partly)** | Latest run (depth and opening pass), 4x CPU throttle, 44 frames, 6 px cell: mean 1.72 ms (pass, gate 2 ms), median 1.1 ms, max 9.7 ms (gate 6 ms, fail). One frame is over 6 ms (frame 23 of 44 in the latest run); the page-swap frame is reported separately at 6.7 ms. Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key became a pre-rendered asset (an SVG then, a lit PNG now, `npm run gen:key`), which restored the frame count. Headless software rendering, not a real GPU |
 | A10 | Pass | Enter on the CTA lands with focus on the heading in 6 to 8 ms, canvas never shown |
 | A11 | Pass | reduced motion: canvas never visible, 0 running animations, 0 hidden text (except the intentional "Due" state replaced by "Sent"), CTA lands on the showcase. Defect fixed: below-fold cards and text stayed at opacity 0 until scrolled; they are now fully visible |
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
@@ -76,17 +76,6 @@ Cause: observed LCP lands on the first paint (115 ms unthrottled). Lighthouse's 
 
 So the 2.37 s is a modelling result, not something measured in a browser. To pass the simulated gate, the page would need less JS requested before first paint, for example by loading the client components that render the hero later or by making more of the hero a server component. That is a structural change and was not made in this pass. Neither number comes from a real phone.
 
-## Opening sequence (FEAT-003)
-
-Measured with `scripts/opening-strip.mjs` against `next start` (headless Chromium, software rendering, no throttling), three runs each. Time is from navigation start to the last hero animation finished and the dither veil removed.
-
-| Viewport | Settled | Veil gone |
-| --- | --- | --- |
-| 1440 | 1241 to 1257 ms | about 1075 ms |
-| 390 | 1230 to 1248 ms | about 1080 ms |
-
-Frame strips: `docs/screenshots/1440-opening-strip.jpg`, `docs/screenshots/390-opening-strip.jpg`. First-load JS is 147.6 KB gzip. A13 settles at 953 ms. A9 still fails on max frame (9.7 ms, same as the baseline 9.4 ms; mean 1.79 ms against 1.69 ms, the veil does not run during that test). The grain was raised to .06 on the existing feTurbulence tile and no Lighthouse run was repeated in this pass.
-
 ## Depth and opening pass (FEAT-004 re-verification)
 
 All numbers below come from runs in this pass: `next build`, `npm run verify`, `npm run verify:browser`, `npm run lighthouse` and `LH_THROTTLING=devtools npm run lighthouse`, plus `scripts/opening-strip.mjs` and `scripts/capture-compare.mjs`. Headless software-rendered Chromium on localhost. Nothing is deployed and no real device was tested.
@@ -94,13 +83,13 @@ All numbers below come from runs in this pass: `next build`, `npm run verify`, `
 | Measure | Before this pass | Now |
 | --- | --- | --- |
 | `npm run verify` (lint, typecheck, antislop, contrast) | pass | pass |
-| `verify:browser` | 31 of 32 | 31 of 32 (only A9 max fails) |
-| Opening settled, 1440 (3 runs) | none (word rise about 913 ms) | 1234 to 1273 ms |
-| Opening settled, 390 (3 runs) | none | 1217 to 1230 ms |
-| Veil gone | none | 1067 to 1080 ms |
+| `verify:browser` | 31 of 32 | 34 of 35 (only A9 max fails) |
+| Opening settled, 1440 (3 runs) | none (word rise about 913 ms) | 1233 to 1271 ms |
+| Opening settled, 390 (3 runs) | none | 1231 to 1265 ms |
+| Veil gone | none | 1066 to 1082 ms |
 | A13 headline settled | 913 ms | 953 ms |
 | First-load JS, gzip | 145.8 KB | 147.6 KB (gate 160, pass) |
-| Dither frames, mean, max (4x CPU) | 43, 1.69 ms, 9.4 ms | 44, 1.74 ms, 10.5 ms (swap frame 6.7 ms) |
+| Dither frames, mean, max (4x CPU) | 43, 1.69 ms, 9.4 ms | 44, 1.72 ms, 9.7 ms (swap frame 6.7 ms) |
 | Lighthouse mobile, simulated | 98 / 100 / 100 / 60, LCP 2.37 s | 99 / 100 / 100 / 60, LCP 2.11 s (observed 71 ms) |
 | Lighthouse mobile, devtools | 99, LCP 1.58 s | 99, LCP 1.60 s, TBT 60 ms |
 | Lighthouse desktop, simulated / devtools | 100 / 100 | 100 (LCP 0.54 s) / 100 (LCP 0.09 s) |
@@ -108,9 +97,17 @@ All numbers below come from runs in this pass: `next build`, `npm run verify`, `
 
 Gates that still fail, and why:
 
-- A9 max frame: 10.5 ms against 6 ms. The mean passes. The slowest frame is frame 23 of 44, mid transition. The change in this pass does not touch the dither transition, and the veil does not run during that test, so the small rise from 9.4 ms is run-to-run noise, not a regression I can attribute. Software rendering only.
+- A9 max frame: 9.7 ms against 6 ms (9.7 to 10.8 ms across runs in this pass). The mean passes. The slowest frame is frame 23 of 44, mid transition. The change in this pass does not touch the dither transition, and the veil does not run during that test, so the small rise from 9.4 ms is run-to-run noise, not a regression I can attribute. Software rendering only.
 - A14 SEO 60: the page is `noindex` on purpose (private pitch link).
 - A15 simulated mobile LCP 2.11 s against 1.7 s. It improved from 2.37 s but I did not change anything aimed at it, so I treat the move as variance. With throttling applied for real it is 1.60 s, FCP equal to LCP. The cause is the Lantern model counting the Next.js chunks, as described below.
+
+Review follow-up (opening and key):
+
+- Key palette. `public/key.png` and `key-m.png` now use only palette tokens: rule, muted, lime and paper in a four step ramp with Bayer dithering, and the cast shadow is rule dithered on the ink page. No blends and no black. The old seven step blended ramp and near-black shadow are gone. The dither makes the bevel read as lit steps, not a smooth gradient.
+- Veil follows the key. The canvas now lives in `.key-stage`, the element that runs `key-in`, so the mask and the key move together.
+- Late hydration. The CSS failsafe fades the ink cover at 1900 ms (`HERO.failsafe`). If hydration runs after that, `playVeil` skips the veil instead of painting ink over a visible key. Not tested under a throttled run.
+- New automated checks in `verify.mjs`: A11b (reduced motion: no `data-intro="run"`, no `.hero-veil`, no tilt), A23 (veil appears inside `.key-stage`, `data-intro` runs then is `done`, canvas removed), A24 (tilt rotation flips between right and left pointer positions). The first-250 ms Tab, wheel and touch checks below stay manual.
+- Removed the unused `keySvg()` generator from `lib/key.ts`.
 
 Interaction during the opening (Playwright, manual script, not part of `verify.mjs`):
 

@@ -234,7 +234,48 @@ for (const w of [1440, 390]) {
     await page.waitForTimeout(500);
     await page.screenshot({ path: `${SHOTS}/${w}-reduced-motion-full.jpg`, fullPage: true, type: 'jpeg', quality: 70 });
   }
+  // Opening and tilt under reduced motion: no veil canvas, data-intro never run, tilt does not move the key.
+  if (w === 1440) {
+    await page.mouse.move(300, 200);
+    await page.mouse.move(1300, 700, { steps: 5 });
+    await page.waitForTimeout(600);
+    const rm = await page.evaluate(() => ({
+      intro: document.documentElement.getAttribute('data-intro'),
+      veil: document.querySelectorAll('.hero-veil').length,
+      tilt: getComputedStyle(document.querySelector('.hero-mark-tilt')).transform,
+    }));
+    rec('A11b reduced motion: no opening veil, no intro state, key does not tilt', rm.intro !== 'run' && rm.veil === 0 && (rm.tilt === 'none' || rm.tilt === 'matrix(1, 0, 0, 1, 0, 0)'), rm);
+  }
   await ctx.close();
+
+  // Opening veil and pointer tilt with motion on.
+  if (w === 1440) {
+    ctx = await browser.newContext({ viewport: VP[w] });
+    page = await ctx.newPage();
+    await page.addInitScript(() => {
+      window.__veil = { seen: false, run: false, inStage: false };
+      new MutationObserver(() => {
+        const v = document.querySelector('.hero-veil');
+        if (v) { window.__veil.seen = true; window.__veil.inStage = !!v.closest('.key-stage'); }
+        if (document.documentElement.getAttribute('data-intro') === 'run') window.__veil.run = true;
+      }).observe(document, { subtree: true, childList: true, attributes: true });
+    });
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.waitForTimeout(2600);
+    const op = await page.evaluate(() => ({ ...window.__veil, intro: document.documentElement.getAttribute('data-intro'), left: document.querySelectorAll('.hero-veil').length }));
+    rec('A23 opening veil appears inside the key stage, runs, and is removed', op.seen && op.run && op.inStage && op.intro === 'done' && op.left === 0, op);
+    const read = () => page.evaluate(() => getComputedStyle(document.querySelector('.hero-mark-tilt')).transform);
+    await page.mouse.move(100, 300);
+    await page.mouse.move(1300, 600, { steps: 8 });
+    await page.waitForTimeout(700);
+    const on = await read();
+    await page.mouse.move(100, 300, { steps: 8 });
+    await page.waitForTimeout(700);
+    const back = await read();
+    const sign = (m) => Math.sign(parseFloat(m.slice(m.indexOf('(') + 1).split(',')[1]));
+    rec('A24 pointer tilt follows the pointer (rotation flips between right and left)', on !== 'none' && sign(on) !== 0 && sign(on) === -sign(back), { on, back });
+    await ctx.close();
+  }
 }
 
 // ---------------- A9: dither paint cost under 4x CPU throttle ----------------

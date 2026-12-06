@@ -63,7 +63,7 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 952.5999999996275
+      "settledAt": 950.4000000022352
     }
   },
   {
@@ -95,14 +95,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 55 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 684,
+      "totalMsFromFirstClick": 685,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 6.700000001117587,
+      "ms": 4.800000000745058,
       "shown": false
     }
   },
@@ -127,6 +127,34 @@
     }
   },
   {
+    "id": "A11b reduced motion: no opening veil, no intro state, key does not tilt",
+    "pass": true,
+    "detail": {
+      "intro": null,
+      "veil": 0,
+      "tilt": "matrix(1, 0, 0, 1, 0, 0)"
+    }
+  },
+  {
+    "id": "A23 opening veil appears inside the key stage, runs, and is removed",
+    "pass": true,
+    "detail": {
+      "seen": true,
+      "run": true,
+      "inStage": true,
+      "intro": "done",
+      "left": 0
+    }
+  },
+  {
+    "id": "A24 pointer tilt follows the pointer (rotation flips between right and left)",
+    "pass": true,
+    "detail": {
+      "on": "matrix(0.99644, 0.0843039, -0.0843039, 0.99644, 8.06, 2.072)",
+      "back": "matrix(0.995938, -0.0900416, 0.0900416, 0.995938, -8.61, -3.84)"
+    }
+  },
+  {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
     "detail": "first non-transparent canvas frame 26 ms after click"
@@ -134,7 +162,7 @@
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 643 ms"
+    "detail": "click to canvas hidden 642 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -155,14 +183,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 44 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 42 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 601,
+      "totalMsFromFirstClick": 605,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -170,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 4.199999999254942,
+      "ms": 5.100000001490116,
       "shown": false
     }
   },
@@ -191,10 +219,10 @@
     "pass": false,
     "detail": {
       "frames": 44,
-      "mean_ms": 1.74,
-      "max_ms": 10.5,
+      "mean_ms": 1.72,
+      "max_ms": 9.7,
       "max_at_frame": 23,
-      "median_ms": 1.1,
+      "median_ms": 1,
       "over_6ms": 1,
       "swap_frame_ms": [
         6.7
@@ -250,7 +278,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 196.40000000037253,
+      "ms": 196.10000000149012,
       "col": "rgb(92,102,75)"
     }
   },
@@ -261,7 +289,7 @@
       "totalKB": 147.6,
       "chunks": 6,
       "containsGsap": [
-        "2mj_2csginffz.js 10.1KB"
+        "3j7bziu6q9d7u.js 10.1KB"
       ]
     }
   },
@@ -269,15 +297,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 120,
+      "screencastFrames": 119,
       "picked": [
-        "0->1",
-        "100->101",
-        "200->201",
-        "320->318",
-        "450->451",
-        "600->601",
-        "720->718"
+        "0->0",
+        "100->100",
+        "200->200",
+        "320->316",
+        "450->450",
+        "600->600",
+        "720->716"
       ]
     }
   },
@@ -287,12 +315,12 @@
     "detail": {
       "screencastFrames": 122,
       "picked": [
-        "0->3",
-        "100->103",
-        "200->203",
-        "320->320",
-        "450->453",
-        "600->603",
+        "0->2",
+        "100->102",
+        "200->202",
+        "320->319",
+        "450->452",
+        "600->602",
         "720->719"
       ]
     }
