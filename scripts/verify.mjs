@@ -465,6 +465,22 @@ for (const w of [1440, 390, 360]) {
   rec('A22 reduced motion: demos never arm, final state shown', armed === 0, { armed });
   await ctx.close();
 }
+// A25: an anchor jump past mocks never leaves them armed and blank.
+{
+  const { ctx, page } = await open(1440, {}, '/');
+  await page.evaluate(() => document.getElementById('card-government').scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(1500);
+  const stuck = await page.locator('.mock').evaluateAll((els) => els.filter((e) => e.getAttribute('data-demo') === 'run' && e.getBoundingClientRect().bottom < -innerHeight * 0.6).length);
+  rec('A25 anchor jump leaves no armed blank mock behind', stuck === 0, { stuck });
+  await ctx.close();
+}
+// A26: phone height budget. Cards section under 2700 px and hero under 820 px at 390 and 360.
+for (const w of [390, 360]) {
+  const { ctx, page } = await open(w, {}, '/');
+  const m = await page.evaluate(() => ({ cards: document.querySelector('.showcase').offsetHeight, hero: document.querySelector('.hero').offsetHeight }));
+  rec(`A26 phone height budget at ${w}`, m.cards <= 2700 && m.hero <= 820, m);
+  await ctx.close();
+}
 
 // ---------------- A21: CTA frame strip via CDP screencast ----------------
 for (const w of [1440, 390]) {
