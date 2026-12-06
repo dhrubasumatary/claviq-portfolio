@@ -1,3 +1,4 @@
+import { Arrow } from "./Arrow";
 import { Logo } from "./Logo";
 import { prototypes } from "@/lib/prototypes";
 
@@ -24,19 +25,23 @@ export function Footer() {
             </ul>
           </nav>
           <div className="footer-col">
-            <p className="mono footer-h">A better conversation</p>
+            <p className="mono footer-h">Offices</p>
             <ul>
-              <li>
-                <a className="text-link" href="mailto:sales@claviq.ai">
-                  Email sales@claviq.ai
-                </a>
-              </li>
               <li>Guwahati, Assam</li>
               <li>Orlando, Florida</li>
             </ul>
           </div>
+          <div className="footer-col footer-cta">
+            <p className="mono footer-h">A better conversation</p>
+            <a className="footer-cta-link" href="mailto:sales@claviq.ai">
+              <span className="footer-cta-line">Ask for a walkthrough</span>
+              <span className="footer-cta-mail">
+                sales@claviq.ai <Arrow />
+              </span>
+            </a>
+          </div>
           <a className="mono footer-top" href="#intro">
-            Back to top <span className="footer-top-arrow" aria-hidden="true">↑</span>
+            Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
           </a>
         </div>
         <p className="footer-word" data-reveal="mask">

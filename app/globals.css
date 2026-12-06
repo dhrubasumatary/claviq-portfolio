@@ -565,7 +565,7 @@ p {
 .hero-mark::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -12%; /* key-in starts the key 22px left and rotated, past the box edge; the veil has to cover that overshoot */
   background: var(--ink);
   pointer-events: none;
   animation: veil-out 300ms linear 1900ms both;
@@ -1307,6 +1307,40 @@ html[data-intro] .hero-mark::after {
   border-color: var(--lime);
 }
 
+.board-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.board-foot-k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.board-foot-v {
+  flex: 1;
+  min-width: 0;
+  color: var(--paper);
+}
+
+/* Wide cards: one well height for every card so titles share a line across a row, and the window scales up as a
+   whole (zoom keeps the mock's internal proportions) so it fills the well instead of floating in it. */
+@media (min-width: 1100px) {
+  .preview {
+    height: 500px;
+    min-height: 0;
+  }
+  .win {
+    zoom: 1.16;
+  }
+}
+
 .kcard-who {
   color: var(--paper);
 }
@@ -1376,6 +1410,9 @@ html[data-intro] .hero-mark::after {
   .col .kcard:nth-child(n + 3) {
     display: none;
   }
+  .board-foot-k {
+    display: none;
+  }
   .bubble {
     max-width: 92%;
   }
@@ -1426,6 +1463,8 @@ html[data-intro] .hero-mark::after {
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--col-gap);
+  margin-top: clamp(8px, 2vw, 24px);
 }
 
 @media (min-width: 900px) {
@@ -1434,6 +1473,7 @@ html[data-intro] .hero-mark::after {
   }
 }
 
+/* Each column opens with its own hairline, drawn left to right on reveal. */
 .step {
   position: relative;
   padding: 28px 0 40px;
@@ -1451,48 +1491,32 @@ html[data-intro] .hero-mark::after {
   transition: transform 800ms var(--ease) var(--d, 0ms);
 }
 
-@media (min-width: 900px) {
-  .step {
-    padding: 0 32px 0 24px;
-    min-height: 220px;
-  }
-  .step:first-child {
-    padding-left: 0;
-  }
-  .step:first-child::before {
-    display: none;
-  }
-  .step::before {
-    right: auto;
-    width: 1px;
-    height: 100%;
-    transform-origin: top;
-  }
-}
-
 .step-n {
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: clamp(28px, 3vw, 44px);
   color: var(--lime);
 }
 
-.step-t {
-  max-width: 320px;
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+.step-h {
+  font-size: clamp(28px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--paper);
+  margin-bottom: 14px;
+}
+
+.step-t {
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .js .step[data-reveal]:not([data-in])::before {
   transform: scaleX(0);
 }
 
-@media (min-width: 900px) {
-  .js .step[data-reveal]:not([data-in])::before {
-    transform: scaleY(0);
-  }
-}
 
 /* ------------------------------------------------------------------
    8. Close band (lime) and footer
@@ -1500,28 +1524,46 @@ html[data-intro] .hero-mark::after {
 .close {
   background: var(--lime);
   color: var(--ink);
-  padding-block: clamp(72px, 8vw, 120px);
+  padding-block: clamp(64px, 6vw, 88px);
 }
 
-.close-wrap {
+.close-label {
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  margin-bottom: clamp(36px, 4vw, 56px);
+}
+
+.close-grid {
+  display: grid;
+  gap: 32px;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .close-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+  .close-grid .close-title {
+    grid-column: 1 / 8;
+  }
+  .close-side {
+    grid-column: 8 / -1;
+    padding-bottom: 0.4em;
+  }
+}
+
+.close-side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
 }
 
-.close-label {
-  color: var(--ink);
-}
-
 .close .mono {
   color: var(--ink);
 }
 
-.close-title {
-  max-width: 14ch;
-  margin-bottom: 12px;
-}
 
 .site-footer {
   background: var(--ink);
@@ -1535,16 +1577,6 @@ html[data-intro] .hero-mark::after {
   padding-bottom: clamp(40px, 6vw, 80px);
 }
 
-@media (min-width: 900px) {
-  .footer-dir {
-    grid-template-columns: 5fr 3fr 3fr;
-    gap: 32px 24px;
-  }
-  .footer-top {
-    grid-column: 1 / -1;
-    justify-self: end;
-  }
-}
 
 .footer-brand {
   display: flex;
@@ -1573,11 +1605,54 @@ html[data-intro] .hero-mark::after {
 
 .footer-top {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   justify-self: start;
   padding: 10px 0;
   color: var(--paper);
+}
+
+@media (min-width: 900px) {
+  .footer-dir {
+    grid-template-columns: 4fr 2.4fr 2.4fr 3.2fr;
+    gap: 32px var(--col-gap);
+  }
+  .footer-top {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+.footer-cta-link {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--paper);
+  transition: border-color var(--dur-2) var(--ease-ctl);
+}
+
+.footer-cta-line {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.footer-cta-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--lime);
+}
+
+@media (hover: hover) {
+  .footer-cta-link:hover {
+    border-color: var(--lime);
+  }
+  .footer-cta-link:hover .arrow {
+    transform: translate(3px, -3px);
+  }
 }
 
 .footer-top-arrow {
@@ -1598,6 +1673,7 @@ html[data-intro] .hero-mark::after {
   line-height: 0.96;
   white-space: nowrap;
   color: var(--paper);
+  margin-left: -0.055em; /* optical: cancel the c's left side bearing so it lines up with the lockup and the rule */
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 
@@ -1850,32 +1926,17 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   transition: background-color var(--dur-2) var(--ease-ctl);
 }
 
-.step-n {
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(56px, 6vw, 96px);
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  text-transform: none;
-  margin-bottom: 28px;
-}
-
-.step-t {
-  font-size: clamp(24px, 2.2vw, 32px);
-  max-width: 340px;
-  text-wrap: balance;
-}
-
 .close-title {
-  font-size: clamp(48px, 8vw, 124px);
-  line-height: 0.96;
-  letter-spacing: -0.065em;
-  max-width: 11em;
+  font-size: clamp(44px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
 }
 
 .close .btn {
-  height: 64px;
-  padding: 0 32px;
-  font-size: 18px;
+  height: 60px;
+  padding: 0 28px;
+  gap: 20px;
+  font-size: 17px;
 }
 
 .close .btn:hover {
@@ -1901,8 +1962,8 @@ html[data-transition] .hero-mark-float {
 }
 
 .close-line {
-  max-width: 28ch;
-  font-size: clamp(18px, 1.7vw, 24px);
+  max-width: 30ch;
+  font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--ink);

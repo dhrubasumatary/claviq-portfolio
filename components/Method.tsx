@@ -1,9 +1,9 @@
 import { SplitWords } from "./SplitWords";
 
 const STEPS = [
-  { n: "/01", t: "Find. Be the answer when the right buyer goes looking." },
-  { n: "/02", t: "Win. Reply, follow up and move each enquiry to a next step." },
-  { n: "/03", t: "Keep. Give the customer you won a reason to come back." },
+  { n: "/01 Find", h: "Be the answer.", t: "When the right buyer searches or asks, your business shows up with a clear reply." },
+  { n: "/02 Win", h: "Answer and follow up.", t: "Every enquiry gets a reply, a follow-up and a booked next step." },
+  { n: "/03 Keep", h: "Bring them back.", t: "Give the customer you won a useful reason to return, at the right time." },
 ];
 
 export function Method() {
@@ -13,13 +13,14 @@ export function Method() {
         <header className="grid12 section-head">
           <p className="mono section-label">03 / Method</p>
           <h2 id="method-title" className="h2" data-reveal="words">
-            <SplitWords text="How the Revenue Engine works." />
+            <SplitWords text="Find. Win. Keep." />
           </h2>
         </header>
         <ol className="steps">
           {STEPS.map((s) => (
             <li key={s.n} className="step" data-reveal="up">
               <span className="mono step-n">{s.n}</span>
+              <h3 className="step-h">{s.h}</h3>
               <p className="step-t">{s.t}</p>
             </li>
           ))}

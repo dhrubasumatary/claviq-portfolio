@@ -6,6 +6,7 @@ const COLS = [
     cards: [
       { who: "Sanjay P.", what: "Term life", note: "Website form" },
       { who: "Kavya M.", what: "SIP / mutual fund", note: "Referral" },
+      { who: "Ritu S.", what: "Child plan", note: "Missed call" },
     ],
   },
   {
@@ -18,7 +19,10 @@ const COLS = [
   {
     name: "Meeting set",
     live: true,
-    cards: [{ who: "Dev R.", what: "Term life", note: "Tue 15:00" }],
+    cards: [
+      { who: "Dev R.", what: "Term life", note: "Tue 15:00" },
+      { who: "Farah K.", what: "SIP review", note: "Thu 11:30" },
+    ],
   },
 ];
 
@@ -39,6 +43,11 @@ export function PipelineMock() {
               ))}
             </div>
           ))}
+        </div>
+        <div className="board-foot">
+          <span className="board-foot-k">Next up</span>
+          <span className="board-foot-v">Call Dev R. before Tue 15:00</span>
+          <span className="chip chip-live">Reminder set</span>
         </div>
       </MockWindow>
     </div>

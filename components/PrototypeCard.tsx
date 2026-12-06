@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Arrow } from "./Arrow";
 import type { Prototype } from "@/lib/prototypes";
 import { RecallMock } from "./mocks/RecallMock";
 import { EnquiryMock } from "./mocks/EnquiryMock";
@@ -32,7 +33,7 @@ export function PrototypeCard({ p }: { p: Prototype }) {
       <div className="card-action">
         {live ? (
           <span className="mono-ui card-launch">
-            Launch prototype <span className="arrow" aria-hidden="true">↗</span>
+            Launch prototype <Arrow />
           </span>
         ) : (
           <span className="mono-ui card-soon">
