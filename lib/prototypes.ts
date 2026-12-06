@@ -34,7 +34,7 @@ export const prototypes: Prototype[] = [
     id: "real-estate",
     index: "02",
     industry: "Real Estate",
-    valueProp: "Every enquiry answered in minutes, with a viewing offered.",
+    valueProp: "Every enquiry gets a reply and a viewing offer.",
     url: "",
     preview: "",
     mock: "enquiry",

@@ -1860,3 +1860,11 @@ html[data-transition] .key-stage,
 html[data-transition] .hero-mark-float {
   animation-play-state: paused;
 }
+
+.close-line {
+  max-width: 28ch;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}

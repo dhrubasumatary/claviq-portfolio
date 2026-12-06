@@ -1,9 +1,9 @@
 import { SplitWords } from "./SplitWords";
 
 const STEPS = [
-  { n: "/01", t: "Find where revenue is lost." },
-  { n: "/02", t: "Connect the tools your team already uses." },
-  { n: "/03", t: "Agree the starting numbers, then measure the change." },
+  { n: "/01", t: "Find. Be the answer when the right buyer goes looking." },
+  { n: "/02", t: "Win. Reply, follow up and move each enquiry to a next step." },
+  { n: "/03", t: "Keep. Give the customer you won a reason to come back." },
 ];
 
 export function Method() {
@@ -13,7 +13,7 @@ export function Method() {
         <header className="grid12 section-head">
           <p className="mono section-label">03 / Method</p>
           <h2 id="method-title" className="h2" data-reveal="words">
-            <SplitWords text="How we would work." />
+            <SplitWords text="How the Revenue Engine works." />
           </h2>
         </header>
         <ol className="steps">
