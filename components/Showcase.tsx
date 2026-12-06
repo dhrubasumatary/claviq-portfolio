@@ -1,5 +1,6 @@
 import { prototypes } from "@/lib/prototypes";
 import { PrototypeCard } from "./PrototypeCard";
+import { CardsRow } from "./CardsRow";
 import { SplitWords } from "./SplitWords";
 
 export function Showcase() {
@@ -15,11 +16,11 @@ export function Showcase() {
             Demo links to follow.
           </p>
         </header>
-        <ul className="cards" tabIndex={0} aria-label="Prototypes, swipe for more">
+        <CardsRow>
           {prototypes.map((p) => (
             <PrototypeCard key={p.id} p={p} />
           ))}
-        </ul>
+        </CardsRow>
       </div>
     </section>
   );
