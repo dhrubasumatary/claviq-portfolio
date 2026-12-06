@@ -11,3 +11,10 @@ dist
 next-env.d.ts
 .DS_Store
 .scratch*/
+
+# generated output
+.verify/
+out/
+.agents/
+*.log
+tsconfig.tsbuildinfo

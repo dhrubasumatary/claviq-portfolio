@@ -1,7 +1,7 @@
 // Real-browser verification of PLAN.md section 12 (A2 to A13, A17, A18, A20, A21).
 // Usage: npm run build && node scripts/verify.mjs
-// Starts `next start` on port 3100 itself, runs Playwright Chromium, writes docs/verify-results.json
-// and docs/screenshots/. Playwright is resolved from VERIFY_PW.
+// Starts `next start` on port 3100 itself, runs Playwright Chromium, writes .verify/verify-results.json
+// and .verify/screenshots/. Playwright is resolved from VERIFY_PW.
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
@@ -11,7 +11,7 @@ if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const PORT = process.env.VERIFY_PORT || '3100';
 const BASE = `http://localhost:${PORT}`;
-const SHOTS = 'docs/screenshots';
+const SHOTS = '.verify/screenshots';
 const results = [];
 const rec = (id, pass, detail) => {
   results.push({ id, pass, detail });
@@ -633,7 +633,7 @@ for (const w of [1440, 390]) {
   await ctx.close();
 }
 
-await writeFile('docs/verify-results.json', JSON.stringify(results, null, 2) + '\n');
+await writeFile('.verify/verify-results.json', JSON.stringify(results, null, 2) + '\n');
 await browser.close();
 server.kill();
 const failed = results.filter((r) => !r.pass);

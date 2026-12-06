@@ -1,5 +1,5 @@
 // A12: WCAG contrast for the token pairs used as text. Reads the :root tokens from app/globals.css.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 const css = readFileSync('app/globals.css', 'utf8');
 const tok = (n) => new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`, 'i').exec(css)?.[1];
@@ -30,5 +30,4 @@ const out = pairs.map(([f, b, use]) => {
   return { text: `${f} ${tok(f)}`, on: `${b} ${tok(b)}`, ratio: +r.toFixed(2), pass: r >= 4.5, use };
 });
 for (const o of out) console.log(`${o.pass ? 'PASS' : 'FAIL'} ${o.ratio.toFixed(2)}:1 ${o.text} on ${o.on} (${o.use})`);
-writeFileSync('docs/contrast-results.json', JSON.stringify(out, null, 2) + '\n');
 process.exit(out.every((o) => o.pass) ? 0 : 1);

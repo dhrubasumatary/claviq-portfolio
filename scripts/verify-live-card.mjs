@@ -40,7 +40,6 @@ const poll = page.evaluate(() => new Promise((res) => {
 await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 const r = await poll;
 console.log('A20 arrow', JSON.stringify(r));
-await page.screenshot({ path: 'docs/screenshots/1440-hover-live-card.jpg', type: 'jpeg', quality: 72 });
 await b.close(); server.kill();
 // Plan gate is 400 ms. The arrow transition is itself 400 ms, so this gate is strict and is reported as measured.
 const ok20 = r.ms !== null && r.ms <= 400;
