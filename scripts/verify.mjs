@@ -474,11 +474,23 @@ for (const w of [1440, 390, 360]) {
   rec('A25 anchor jump leaves no armed blank mock behind', stuck === 0, { stuck });
   await ctx.close();
 }
-// A26: phone height budget. Cards section under 2700 px and hero under 820 px at 390 and 360.
+// A26: phone height budget. Cards section under 1200 px (swipe row), no cropped mock and hero under 820 px at 390 and 360.
 for (const w of [390, 360]) {
   const { ctx, page } = await open(w, {}, '/');
-  const m = await page.evaluate(() => ({ cards: document.querySelector('.showcase').offsetHeight, hero: document.querySelector('.hero').offsetHeight }));
-  rec(`A26 phone height budget at ${w}`, m.cards <= 2700 && m.hero <= 820, m);
+  const m = await page.evaluate(() => ({ cards: document.querySelector('.showcase').offsetHeight, hero: document.querySelector('.hero').offsetHeight, cropped: [...document.querySelectorAll('.preview')].some((p) => p.querySelector('.mock').scrollHeight > p.clientHeight + 1) }));
+  rec(`A26 phone height budget at ${w}`, m.cards <= 1200 && m.hero <= 820 && !m.cropped, m);
+  await ctx.close();
+}
+
+// A27: hero chips share one height at 1440, the fifth card matches the others, and the Government mock ends on its own status.
+{
+  const { ctx, page } = await open(1440, {}, '/');
+  const m = await page.evaluate(() => ({
+    chips: [...document.querySelectorAll('.chip-link')].map((e) => Math.round(e.getBoundingClientRect().height)),
+    cards: [...document.querySelectorAll('.card')].map((e) => Math.round(e.getBoundingClientRect().height)),
+    gov: document.querySelector('#card-government .board-foot').textContent,
+  }));
+  rec('A27 chip row, card sizes and Government status at 1440', new Set(m.chips).size === 1 && new Set(m.cards).size === 1 && /Awaiting receipt/.test(m.gov), m);
   await ctx.close();
 }
 
