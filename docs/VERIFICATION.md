@@ -8,6 +8,8 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 
 ## Acceptance criteria A1 to A22
 
+The numbers that change from run to run (A9 timings, A16 size) are not written into these rows. They are generated from `docs/verify-results.json` into the blocks marked `gen:` in this file by `npm run gen:docs`.
+
 | # | Result | Evidence |
 |---|---|---|
 | A1 | Pass | `npm run lint`, `npm run typecheck`, `npm run build` exit 0 |
@@ -18,20 +20,98 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A6 | Pass | wheel at 150 ms resolves in 44 to 55 ms (includes Playwright round trip); `html` and `body` never `overflow:hidden` |
 | A7 | Pass | `#prototypes` top equals its scroll margin (88 px at 1440, 68 px at 390); focus on `prototypes-title` |
 | A8 | Pass | second click does not queue: transitions completed = 1, total 606 to 667 ms from first click (includes the 80 ms gap) |
-| A9 | Pass | Final-push run, 4x CPU throttle, 43 paint frames, 6 px cell: mean 1.74 ms (gate 2 ms), median 1.8 ms, max 5.4 ms (gate 6 ms), none over 6 ms. The reveal no longer paints the lime sprinkle, which removed the earlier 9.7 ms spike. The gate covers paint frames only: the one swap frame (9.2 ms) also runs scroll, history and focus work and is reported apart as `swap_frame_ms`. Headless software rendering, not a real GPU |
+| A9 | See the recorded run below | Gate: 43 paint frames at 4x CPU throttle and a 6 px cell, mean at most 2 ms, max at most 6 ms. The measured values are in the generated block "Recorded run". The check is noisy: it fails intermittently on the unchanged base build in headless software rendering, so treat a single run as a sample. The reveal no longer paints the lime sprinkle. The gate covers paint frames only: the swap frame also runs scroll, history and focus work and is reported apart as `swap_frame_ms`. Not measured on a real GPU |
 | A10 | Pass | Enter on the CTA lands with focus on the heading in 6 to 8 ms, canvas never shown |
 | A11 | Pass | reduced motion: canvas never visible, 0 running animations, 0 hidden text (except the intentional "Due" state replaced by "Sent"), CTA lands on the showcase. Defect fixed: below-fold cards and text stayed at opacity 0 until scrolled; they are now fully visible |
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
 | A13 | Pass | H1 in server HTML, minimum opacity 1, hero settled at about 977 ms |
 | A14 | **Fail (SEO)** | Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 60 (latest run). Desktop: 100, 100, 100, 60. SEO 60 is the `is-crawlable` audit: the page sets `noindex` on purpose because it is a private pitch link. Everything else is 95 or above |
 | A15 | **Fail (LCP, simulated only)** | CLS 0 on both presets. Mobile LCP 2.11 s with Lighthouse's default simulated throttling in the latest run, over the 1.7 s limit (Performance 99). With `LH_THROTTLING=devtools` (same slow 4G and 4x CPU profile, applied for real) mobile LCP is 1.60 s and equals FCP (Performance 99). Desktop 0.54 s simulated, 0.09 s devtools. The 2.37 s quoted in the investigation section below is from the earlier pass. Cause: see "Mobile LCP investigation" below. The simulated number was not brought under the gate |
-| A16 | **Pass** | First-load JS for `/` is 147.6 KB gzip in the latest run (145.8 before the opening pass) (was 195.5, limit 160). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
+| A16 | **Pass** | First-load JS for `/` is under the 160 KB gzip limit (the measured size is in the generated block "Recorded run"; it was 195.5 KB before the split). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
 | A17 | Pass | tab order at 1440: skip link, logo, four index links, email, CTA, four chips, close CTA, footer email. At 390 the header index is hidden. All stops have a 2 px outline (lime, ink on the lime band). Cards are not focusable while they have no url |
 | A18 | Pass | four cards in order, no GovTech, `url` and `preview` empty, no `href="#"`, one h1. With a url set on a card (temporary build, reverted) it renders `<a target="_blank" rel="noopener noreferrer">` |
 | A19 | Pass | `npm run antislop` ok (31 files) |
 | A20 | **Pass** | Card border reaches `rgb(92,102,75)` in 197 ms. Arrow reaches `translate(3px,-3px)` in 312 ms on a live card (`scripts/verify-live-card.mjs`, temporary build with one url set, reverted). Arrow transition shortened from 400 ms to 300 ms |
 | A21 | Pass | every section at 1440 and 390, full pages, hover, focus, reduced motion, and a CTA frame strip at 0, 100, 200, 320, 450, 600 and 720 ms. The strip uses CDP screencast frames nearest to each time; actual frame times are printed under each frame |
 | A22 | Pass | review of the copy and `lib/prototypes.ts`: no client names, testimonials, metrics or logos; numbers are the 01 to 04 indexes and 2026. The footer places and company name come from the briefs |
+
+### Recorded run
+
+Generated from `docs/verify-results.json`.
+
+<!-- gen:headline -->
+- First-load JS for `/`: 151.7 KB gzip in 7 chunks (gate 160 KB).
+- A9 dither paint cost: 43 frames, mean 2.25 ms (gate 2), max 6.3 ms (gate 6), 1 over 6 ms. Fail.
+<!-- /gen:headline -->
+
+### All browser checks in the recorded run
+
+The check ids come from `scripts/verify.mjs`. The demo checks that were numbered A22 in the script are now A31, so they no longer share a number with the copy review above. A25 to A31 have no row in the criteria table because they were added after it.
+
+<!-- gen:browser-checks -->
+| Check | Result | Detail |
+| --- | --- | --- |
+| A2 console and requests at 1440 | Pass | `0 console errors, 0 failed requests, 0 http>=400` |
+| A18 one h1 and no href="#" at 1440 | Pass | `{"h1s":1,"badHref":0}` |
+| A2 console and requests at 390 | Pass | `0 console errors, 0 failed requests, 0 http>=400` |
+| A18 one h1 and no href="#" at 390 | Pass | `{"h1s":1,"badHref":0}` |
+| A2 404 page renders and has no errors besides the 404 resource | Pass | `{"status":404,"probs":[]}` |
+| A3 no horizontal scroll at 1440 | Pass | `{"sw":1440,"iw":1440}` |
+| A3 no horizontal scroll at 390 | Pass | `{"sw":390,"iw":390}` |
+| A3 no horizontal scroll at 320 | Pass | `{"sw":320,"iw":320}` |
+| A13 H1 in server HTML, opacity never below 1, settled by 1000 ms | Pass | `{"inHtml":true,"minOpacity":1,"settledAt":976.5999999996275}` |
+| A4 first transition paint within 100 ms at 1440 | Pass | `first non-transparent canvas frame 26 ms after click` |
+| A5 transition total <= 800 ms at 1440 | Pass | `click to canvas hidden 742 ms` |
+| A6 html never overflow:hidden at 1440 | Pass | `never seen` |
+| A7 destination reached with focus on heading at 1440 | Pass | `{"top":88,"margin":88,"focus":"prototypes-title","ok":true,"scrollY":737}` |
+| A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440 | Pass | `response 58 ms after wheel dispatch (includes Playwright round trip)` |
+| A8 second click does not queue at 1440 | Pass | `{"completed":"1","totalMsFromFirstClick":688,"note":"total includes the 80 ms click gap and Playwright roun...` |
+| A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440 | Pass | `{"ms":5.299999998882413,"shown":false}` |
+| A11 reduced motion at 1440 | Pass | `{"canvasEver":false,"anims":0,"hidden":0,"y":737,"focus":"prototypes-title","top":88}` |
+| A11b reduced motion: no opening veil, no intro state, key does not tilt | Pass | `{"intro":null,"veil":0,"tilt":"matrix(1, 0, 0, 1, 0, 0)"}` |
+| A23 opening veil appears inside the key stage, runs, and is removed | Pass | `{"seen":true,"run":true,"inStage":true,"intro":"done","left":0}` |
+| A24 pointer tilt follows the pointer (rotation flips between right and left) | Pass | `{"on":"matrix(0.99644, 0.0843039, -0.0843039, 0.99644, 8.06, 3.112)","back":"matrix(0.995938, -0.0900416, 0...` |
+| A4 first transition paint within 100 ms at 390 | Pass | `first non-transparent canvas frame 27 ms after click` |
+| A5 transition total <= 650 ms at 390 | Pass | `click to canvas hidden 644 ms` |
+| A6 html never overflow:hidden at 390 | Pass | `never seen` |
+| A7 destination reached with focus on heading at 390 | Pass | `{"top":68,"margin":68,"focus":"prototypes-title","ok":true,"scrollY":617}` |
+| A6 wheel at 150 ms changes scroll or skips within 100 ms at 390 | Pass | `response 60 ms after wheel dispatch (includes Playwright round trip)` |
+| A8 second click does not queue at 390 | Pass | `{"completed":"1","totalMsFromFirstClick":603,"note":"total includes the 80 ms click gap and Playwright roun...` |
+| A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390 | Pass | `{"ms":5.199999999254942,"shown":false}` |
+| A11 reduced motion at 390 | Pass | `{"canvasEver":false,"anims":0,"hidden":0,"y":617,"focus":"prototypes-title","top":68}` |
+| A9 dither paint cost at 4x CPU throttle (1440x900) | **Fail** | `{"frames":43,"mean_ms":2.25,"max_ms":6.3,"max_at_frame":24,"median_ms":2,"over_6ms":1,"swap_frame_ms":[8.2]...` |
+| A17 tab order and 2 px outlines at 1440 | Pass | `{"count":15,"stops":["Skip to prototypes [2px solid (208, 236, 145)]","Claviq, back to the top [2px solid (...` |
+| A17 tab order and 2 px outlines at 390 | Pass | `{"count":13,"stops":["Skip to prototypes [2px solid (208, 236, 145)]","Claviq, back to the top [2px solid (...` |
+| A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440) | Pass | `{"ms":195.90000000037253,"col":"rgb(92,102,75)"}` |
+| A16 first-load JS for / (script tags in HTML, gzip) | Pass | `{"totalKB":151.7,"chunks":7,"containsGsap":["1o5df8bqle8li.js 10.7KB"]}` |
+| A31 demo strip captured at 1440, first and last frames differ | Pass | `{"frames":6,"moved":true}` |
+| A31 demo strip captured at 390, first and last frames differ | Pass | `{"frames":6,"moved":true}` |
+| A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 1440 | Pass | `{"played":[true,true,true,true,true],"same":[true,true,true,true,true],"stable":[true,true,true,true,true],...` |
+| A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 390 | Pass | `{"played":[true,true,true,true,true],"same":[true,true,true,true,true],"stable":[true,true,true,true,true],...` |
+| A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 360 | Pass | `{"played":[true,true,true,true,true],"same":[true,true,true,true,true],"stable":[true,true,true,true,true],...` |
+| A31 reduced motion: demos never arm | Pass | `{"armed":0}` |
+| A25 anchor jump leaves no armed blank mock behind | Pass | `{"stuck":0}` |
+| A26 phone height budget at 390 | Pass | `{"cards":1021,"hero":616,"cropped":false}` |
+| A26 phone height budget at 360 | Pass | `{"cards":1043,"hero":594,"cropped":false}` |
+| A27 chip row, card sizes, wide fifth card and Government status at 1440 | Pass | `{"chips":[56,56,56,56,56],"cards":[649,649,649,649,1322],"heights":[690,690,690,690],"gov":"Routed toWater ...` |
+| A29 hero composes at 980x2100 | Pass | `{"heroH":530,"maxBand":49,"gapY":-359,"gapX":108,"overlapY":333,"minChipGap":29,"touch":false,"clipped":fal...` |
+| A29 hero composes at 1024x1366 | Pass | `{"heroH":543,"maxBand":51,"gapY":-371,"gapX":114,"overlapY":348,"minChipGap":31,"touch":false,"clipped":fal...` |
+| A29 hero composes at 1280x800 | Pass | `{"heroH":712,"maxBand":108,"gapY":-443,"gapX":148,"overlapY":435,"minChipGap":99,"touch":false,"clipped":fa...` |
+| A29 hero composes at 1440x900 | Pass | `{"heroH":736,"maxBand":99,"gapY":-489,"gapX":166,"overlapY":489,"minChipGap":136,"touch":false,"clipped":fa...` |
+| A29 hero composes at 1920x1080 | Pass | `{"heroH":736,"maxBand":84,"gapY":-515,"gapX":93,"overlapY":510,"minChipGap":126,"touch":false,"clipped":fal...` |
+| A29 hero composes at 390x844 | Pass | `{"heroH":616,"maxBand":32,"gapY":-41,"gapX":-157,"overlapY":41,"minChipGap":20,"touch":false,"clipped":fals...` |
+| A29 hero composes at 360x780 | Pass | `{"heroH":594,"maxBand":32,"gapY":-37,"gapX":-152,"overlapY":37,"minChipGap":20,"touch":false,"clipped":fals...` |
+| A30 fast full-page capture shows every section at 1440 | Pass | `{"armed":0,"hidden":0}` |
+| A30 fast full-page capture shows every section at 980 | Pass | `{"armed":0,"hidden":0}` |
+| A30 fast full-page capture shows every section at 390 | Pass | `{"armed":0,"hidden":0}` |
+| A28 card widths, chip lines and cards tab stop at 390 | Pass | `{"widths":[287,287,287,287,287],"chips":[44,44,44,44,44],"lines":[1,1,1,1,1],"scrolls":true,"tab":"0"}` |
+| A28 card widths, chip lines and cards tab stop at 360 | Pass | `{"widths":[262,262,262,262,262],"chips":[44,44,44,44,44],"lines":[1,1,1,1,1],"scrolls":true,"tab":"0"}` |
+| A28 card widths, chip lines and cards tab stop at 1440 | Pass | `{"widths":[649,649,649,649,1322],"chips":[56,56,56,56,56],"lines":[1,1,1,1,1],"scrolls":false,"tab":null}` |
+| A21 CTA frame strip at 1440 | Pass | `{"screencastFrames":103,"picked":["0->4","100->104","200->204","320->321","450->454","600->604","720->721"]}` |
+| A21 CTA frame strip at 390 | Pass | `{"screencastFrames":105,"picked":["0->-1","100->99","200->199","320->316","450->449","600->599","720->716"]}` |
+
+57 of 58 browser checks passed in the recorded run.
+<!-- /gen:browser-checks -->
 
 ## Polish pass (FEAT-003)
 
@@ -77,6 +157,8 @@ Cause: observed LCP lands on the first paint (115 ms unthrottled). Lighthouse's 
 So the 2.37 s is a modelling result, not something measured in a browser. To pass the simulated gate, the page would need less JS requested before first paint, for example by loading the client components that render the hero later or by making more of the hero a server component. That is a structural change and was not made in this pass. Neither number comes from a real phone.
 
 ## Depth and opening pass (FEAT-004 re-verification)
+
+The tables in this section and in the polish and follow-up sections are snapshots from the pass they describe. They are not regenerated, so they differ from the recorded run above.
 
 All numbers below come from runs in this pass: `next build`, `npm run verify`, `npm run verify:browser`, `npm run lighthouse` and `LH_THROTTLING=devtools npm run lighthouse`, plus `scripts/opening-strip.mjs` and `scripts/capture-compare.mjs`. Headless software-rendered Chromium on localhost. Nothing is deployed and no real device was tested.
 

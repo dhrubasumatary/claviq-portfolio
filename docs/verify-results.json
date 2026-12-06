@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 971.5
+      "settledAt": 976.5999999996275
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 25 ms after click"
+    "detail": "first non-transparent canvas frame 26 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 741 ms"
+    "detail": "click to canvas hidden 742 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.400000000372529,
+      "ms": 5.299999998882413,
       "shown": false
     }
   },
@@ -157,12 +157,12 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 26 ms after click"
+    "detail": "first non-transparent canvas frame 27 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 643 ms"
+    "detail": "click to canvas hidden 644 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -183,14 +183,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 43 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 60 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 582,
+      "totalMsFromFirstClick": 603,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 5,
+      "ms": 5.199999999254942,
       "shown": false
     }
   },
@@ -216,16 +216,16 @@
   },
   {
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
-    "pass": true,
+    "pass": false,
     "detail": {
-      "frames": 44,
-      "mean_ms": 1.93,
-      "max_ms": 4.3,
-      "max_at_frame": 21,
-      "median_ms": 2.1,
-      "over_6ms": 0,
+      "frames": 43,
+      "mean_ms": 2.25,
+      "max_ms": 6.3,
+      "max_at_frame": 24,
+      "median_ms": 2,
+      "over_6ms": 1,
       "swap_frame_ms": [
-        8.6
+        8.2
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -280,7 +280,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 195.7000000011176,
+      "ms": 195.90000000037253,
       "col": "rgb(92,102,75)"
     }
   },
@@ -296,23 +296,32 @@
     }
   },
   {
-    "id": "A22 demo strip captured at 1440",
+    "id": "A31 demo strip captured at 1440, first and last frames differ",
     "pass": true,
     "detail": {
-      "frames": 6
+      "frames": 6,
+      "moved": true
     }
   },
   {
-    "id": "A22 demo strip captured at 390",
+    "id": "A31 demo strip captured at 390, first and last frames differ",
     "pass": true,
     "detail": {
-      "frames": 6
+      "frames": 6,
+      "moved": true
     }
   },
   {
-    "id": "A22 demos end in the static state, no height change while playing, no horizontal scroll at 1440",
+    "id": "A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 1440",
     "pass": true,
     "detail": {
+      "played": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
       "same": [
         true,
         true,
@@ -331,9 +340,16 @@
     }
   },
   {
-    "id": "A22 demos end in the static state, no height change while playing, no horizontal scroll at 390",
+    "id": "A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 390",
     "pass": true,
     "detail": {
+      "played": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
       "same": [
         true,
         true,
@@ -352,9 +368,16 @@
     }
   },
   {
-    "id": "A22 demos end in the static state, no height change while playing, no horizontal scroll at 360",
+    "id": "A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at 360",
     "pass": true,
     "detail": {
+      "played": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
       "same": [
         true,
         true,
@@ -373,7 +396,7 @@
     }
   },
   {
-    "id": "A22 reduced motion: demos never arm, final state shown",
+    "id": "A31 reduced motion: demos never arm",
     "pass": true,
     "detail": {
       "armed": 0
@@ -686,15 +709,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 102,
+      "screencastFrames": 103,
       "picked": [
-        "0->-2",
-        "100->98",
-        "200->198",
-        "320->315",
-        "450->448",
-        "600->598",
-        "720->715"
+        "0->4",
+        "100->104",
+        "200->204",
+        "320->321",
+        "450->454",
+        "600->604",
+        "720->721"
       ]
     }
   },
@@ -704,13 +727,13 @@
     "detail": {
       "screencastFrames": 105,
       "picked": [
-        "0->-3",
-        "100->97",
-        "200->197",
-        "320->314",
-        "450->447",
-        "600->597",
-        "720->714"
+        "0->-1",
+        "100->99",
+        "200->199",
+        "320->316",
+        "450->449",
+        "600->599",
+        "720->716"
       ]
     }
   }

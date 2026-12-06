@@ -8,13 +8,13 @@ Each image pair shows our build on the left and flax on the right, captured in o
 | --- | --- | --- | --- |
 | Hero | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER |
 | Cards and mocks | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER (swipe row, 1069px at 390 against flax's 802px) |
-| Method | BETTER / BETTER | BETTER / BETTER | BETTER / BETTER |
+| Method | EQUAL / EQUAL | EQUAL / EQUAL | BETTER / BETTER |
 | Close | BETTER / EQUAL | BETTER / EQUAL | BETTER / EQUAL |
 | Footer | EQUAL / EQUAL | BETTER / EQUAL | BETTER / EQUAL |
 | Header | EQUAL / EQUAL | EQUAL / EQUAL | EQUAL / EQUAL |
-| Copy | EQUAL | EQUAL | BETTER (131 words, no repeats) |
+| Copy | EQUAL | EQUAL | EQUAL (shorter than before, no repeats; see the Copy section) |
 
-The last column is our own read after fixing `.agents/tasks/task-claviq-final-push/2026-12-06-040000-review.md`, not yet seen by a reviewer. Changes: card labels show only the index, the five "Demo on request" lines are gone, the wide Government Services card centres its copy beside the mock, phone wells are capped at 260px, phone hero chips are a two-column grid, the footer wordmark fills the container with Back to top on the meta row, the footer industry list is gone, and Method is shorter (539px at 1440). Demos disarm when an anchor jump skips them and play when the well (not the cropped mock) is 55% visible.
+The last column is our own read after fixing `.agents/tasks/task-claviq-final-push/2026-12-06-040000-review.md`, not yet seen by a reviewer. Changes: card labels show only the index, the five "Demo on request" lines are gone, the wide Government Services card centres its copy beside the mock, phone wells are capped at 260px, phone hero chips are a two-column grid, the footer wordmark fills the container with Back to top on the meta row, the footer industry list is gone, and Method was reworked into Sample in / Sample out pairs (651px at 1440, taller than flax). Demos disarm when an anchor jump skips them and play when the well (not the cropped mock) is 55% visible.
 
 The v2 column is from `.agents/tasks/task-claviq-visual-redo/2026-12-06-022556-review.md` (verdict APPROVED, no area WORSE). The right column is our own read after the FEAT-007 changes, which no independent reviewer has seen yet. Treat footer BETTER at 1440 as unconfirmed.
 
@@ -44,7 +44,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 **Verdict: BETTER at 1440, BETTER at 390.** Each of the five industries gets a product screen that matches its category, in 500px wells with titles aligned across rows, and each plays a 4 to 5.5 s live demo on first scroll-in from its own sample data (recall sent, patient replies, slot booked; enquiry, typed reply, viewing requested; WhatsApp reorder; card moves to Meeting set; request answered, documents checked, routed). Flax shows text rows in that slot. The demo plays once, ends in the exact static markup (checked at 1440, 390 and 360), keeps its height while playing, and is skipped under reduced motion and without JS. A six-frame sequence is in `screenshots/1440-demo-enquiry-strip.jpg` and `screenshots/390-demo-enquiry-strip.jpg`.
 
-**Where we are not better than flax.** Final-push review fixes: the cards section is now a swipe row below 900px (scroll-snap, the next card peeks, native scrollbar as the cue), 1069px tall at 390 and 360 (was 2462px and 2572px) against flax's 802px. Mocks are no longer cropped: Pipeline drops its first column and Government drops its header on phones, so every mock ends on a whole row inside one 454px well. Flax's text list is still shorter and faster to scan, and four of five cards need a swipe. The row adds one tab stop (the scroller) on desktop too. The Government card is now the same size as the others and centred in the last row. Hero chip 05 no longer wraps (all chips 57px at 1440). The Government mock ends on "Awaiting receipt". Method (651px at 1440) now ends each step in a Sample in / Sample out pair, which flax does not have; it is taller than flax's Method and adds 25 words. No demo URLs exist yet. House rule: the antislop ban on gradients and shadows is kept, the swipe row needs neither.
+**Where we are not better than flax.** Final-push review fixes: the cards section is now a swipe row below 900px (scroll-snap, the next card peeks, native scrollbar as the cue), 1069px tall at 390 and 360 (was 2462px and 2572px) against flax's 802px. Mocks are no longer cropped: Pipeline drops its first column and Government drops its header on phones, so every mock ends on a whole row inside one 454px well. Flax's text list is still shorter and faster to scan, and four of five cards need a swipe. On phones the scroller is one tab stop; on desktop the cards are in a grid and add none. The Government card is now the same size as the others and centred in the last row. Hero chip 05 no longer wraps (all chips 57px at 1440). The Government mock ends on "Awaiting receipt". Method (651px at 1440) now ends each step in a Sample in / Sample out pair, which flax does not have; it is taller than flax's Method and adds 25 words. No demo URLs exist yet. House rule: the antislop ban on gradients and shadows is kept, the swipe row needs neither.
 
 ## Method
 
@@ -96,7 +96,7 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 ## Copy
 
-No image pair. `npm run antislop` passes, there are no em or en dashes in `app`, `components` or `lib`, and the page has no invented metrics, clients or testimonials. The copy uses Claviq's own lines: "Find. Win. Keep.", "A better conversation", "Talk about your business". Flax has far more narrative (page height 8087px against 4991px at 1440). We chose not to add a problem narrative with claims we cannot back. Verdict: EQUAL on voice and honesty, shorter on depth.
+No image pair. `npm run antislop` passes, there are no em or en dashes in `app`, `components` or `lib`, and the page has no invented metrics, clients or testimonials. The copy uses Claviq's own lines: "Find. Win. Keep.", "A better conversation", "Talk about your business". Flax has far more narrative (page height 8087px against 4991px at 1440). We chose not to add a problem narrative with claims we cannot back. Verdict: EQUAL on voice and honesty, shorter on depth. Current word counts per section are in `docs/COPY-WORDCOUNT.md`.
 
 **Open items.** Method is taller than flax because of its samples, the five cards have no demo link yet, and the footer has no legal links.
 

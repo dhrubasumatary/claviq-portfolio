@@ -422,7 +422,7 @@ for (const w of [1440, 390]) {
   await ctx.close();
 }
 
-// ---------------- A22: live demo sequence, one mock mid-demo (enquiry), plus final equals static ----------------
+// ---------------- A31: live demo sequence, one mock mid-demo (enquiry), plus final equals static ----------------
 for (const w of [1440, 390]) {
   const { ctx, page } = await open(w);
   const mock = page.locator('.mock').nth(1);
@@ -443,7 +443,7 @@ for (const w of [1440, 390]) {
   await sheet.screenshot({ path: `${SHOTS}/${w}-demo-enquiry-strip.jpg`, type: 'jpeg', quality: 78, fullPage: true });
   // The demo moves between the first and last frame, so a mock that never played would fail here.
   const moved = shots[0].data !== shots[shots.length - 1].data;
-  rec(`A22 demo strip captured at ${w}, first and last frames differ`, shots.length === times.length && moved, { frames: shots.length, moved });
+  rec(`A31 demo strip captured at ${w}, first and last frames differ`, shots.length === times.length && moved, { frames: shots.length, moved });
   await ctx.close();
 }
 for (const w of [1440, 390, 360]) {
@@ -477,7 +477,7 @@ for (const w of [1440, 390, 360]) {
   const same = finalHtml.map((h, i) => sorted(h) === sorted(staticHtml[i]));
   const stable = heights.map((h) => new Set(h).size === 1);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  rec(`A22 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at ${w}`, played.every(Boolean) && same.every(Boolean) && stable.every(Boolean) && !overflow, { played, same, stable, overflow });
+  rec(`A31 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at ${w}`, played.every(Boolean) && same.every(Boolean) && stable.every(Boolean) && !overflow, { played, same, stable, overflow });
   await ctx.close();
 }
 {
@@ -486,7 +486,7 @@ for (const w of [1440, 390, 360]) {
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForTimeout(1200);
   const armed = await page.locator('[data-demo]').count();
-  rec('A22 reduced motion: demos never arm', armed === 0, { armed });
+  rec('A31 reduced motion: demos never arm', armed === 0, { armed });
   await ctx.close();
 }
 // A25: an anchor jump past mocks never leaves them armed and blank.
