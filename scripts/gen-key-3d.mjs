@@ -30,24 +30,32 @@ const sdBox = (x, y, cx, cy, hx, hy, r) => {
   const dx = Math.abs(x - cx) - (hx - r), dy = Math.abs(y - cy) - (hy - r);
   return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - r;
 };
-function sdSeg(px, py, ax, ay, bx, by) {
-  const dx = bx - ax, dy = by - ay;
-  const t = Math.min(Math.max(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0), 1);
-  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
-}
 function sdf(x, y) {
   let d = sdBox(x, y, G.plate.cx, G.plate.cy, G.plate.half, G.plate.half, G.plate.radius);
   for (const r of G.rects) d = Math.min(d, sdBox(x, y, (r.x1 + r.x2) / 2, (r.y1 + r.y2) / 2, (r.x2 - r.x1) / 2, (r.y2 - r.y1) / 2, 0));
   return Math.max(d, -(Math.hypot(x - G.eyelet.cx, y - G.eyelet.cy) - G.eyelet.r));
 }
-// Distance to the engraved mark, in local units (negative inside the groove).
+// Distance to the cut mark, in local units (negative inside the cut). The mark is counter-rotated so it stands upright
+// on screen like the header logo, and each stroke is a square-ended box (butt caps at the ends, square joins at the
+// corners), matching the SVG path exactly instead of rounding the ends into blobs.
+const MARK_SEGS = MARK.polylines.flatMap((pl) =>
+  pl.slice(0, -1).map((p, i) => {
+    const q = pl[i + 1], h = MARK.stroke / 2 / MARK.scale;
+    const ext0 = i > 0 ? h : 0, ext1 = i < pl.length - 2 ? h : 0;
+    const vertical = p[0] === q[0];
+    const lo = Math.min(vertical ? p[1] : p[0], vertical ? q[1] : q[0]), hi = Math.max(vertical ? p[1] : p[0], vertical ? q[1] : q[0]);
+    // Extend toward interior joins only.
+    const loExt = (vertical ? p[1] : p[0]) === lo ? ext0 : ext1, hiExt = (vertical ? p[1] : p[0]) === hi ? ext0 : ext1;
+    const a0 = lo - loExt, a1 = hi + hiExt;
+    return vertical ? { x1: p[0] - h, x2: p[0] + h, y1: a0, y2: a1 } : { x1: a0, x2: a1, y1: p[1] - h, y2: p[1] + h };
+  }),
+);
 function sdMark(x, y) {
-  const ox = G.plate.cx - 16 * MARK.scale, oy = G.plate.cy - 16 * MARK.scale;
+  const dx = x - G.plate.cx, dy = y - G.plate.cy;
+  const sx = (dx * ca - dy * sa) / MARK.scale + 16, sy = (dx * sa + dy * ca) / MARK.scale + 16; // screen-upright mark units
   let d = Infinity;
-  for (const pl of MARK.polylines)
-    for (let i = 0; i < pl.length - 1; i++)
-      d = Math.min(d, sdSeg(x, y, ox + pl[i][0] * MARK.scale, oy + pl[i][1] * MARK.scale, ox + pl[i + 1][0] * MARK.scale, oy + pl[i + 1][1] * MARK.scale));
-  return d - MARK.stroke / 2;
+  for (const r of MARK_SEGS) d = Math.min(d, sdBox(sx, sy, (r.x1 + r.x2) / 2, (r.y1 + r.y2) / 2, (r.x2 - r.x1) / 2, (r.y2 - r.y1) / 2, 0));
+  return d * MARK.scale;
 }
 const BEV = 30, DEPTH = 22;
 const smooth = (e0, e1, x) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };

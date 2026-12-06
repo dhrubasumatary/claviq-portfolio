@@ -3,8 +3,8 @@
 
 /** Brand mark path "M8 24V8h16M8 16h8v8M16 8v8h8" (32 unit box, stroke 3) as polylines, engraved into the bow. */
 export const MARK = {
-  scale: 7.6,
-  stroke: 24,
+  scale: 6.3,
+  stroke: 21,
   polylines: [
     [[8, 24], [8, 8], [24, 8]],
     [[8, 16], [16, 16], [16, 24]],

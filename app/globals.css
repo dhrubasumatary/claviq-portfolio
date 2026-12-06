@@ -521,9 +521,9 @@ p {
 .hero-mark {
   position: absolute;
   z-index: -1;
-  top: clamp(8px, 2vw, 32px);
+  top: clamp(8px, 4vw, 64px);
   right: var(--gutter);
-  width: min(36vw, 500px);
+  width: min(39vw, 560px);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -658,7 +658,7 @@ html[data-intro] .hero-mark::after {
     top: auto;
     right: auto;
     align-self: flex-end;
-    width: min(54vw, 220px);
+    width: min(64vw, 256px);
     margin: -8px 0 8px;
   }
   .hero-wrap {
