@@ -10,14 +10,16 @@ export function KeyTiltLoader() {
     let stop: (() => void) | undefined;
     let cancelled = false;
     const run = () => {
-      import("./KeyTilt").then((m) => {
-        if (cancelled) return;
-        stop = m.startKeyTilt();
-      });
+      import("./KeyTilt")
+        .then((m) => {
+          if (cancelled) return;
+          stop = m.startKeyTilt();
+        })
+        .catch(() => undefined); // optional enhancement, fall back to a static key
     };
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     const idle = typeof w.requestIdleCallback === "function";
-    const id = idle ? w.requestIdleCallback!(run) : window.setTimeout(run, 1500);
+    const id = idle ? w.requestIdleCallback!(run, { timeout: 2000 }) : window.setTimeout(run, 1500);
     return () => {
       cancelled = true;
       if (idle) w.cancelIdleCallback?.(id);

@@ -17,16 +17,20 @@ export function HeroMark() {
   useEffect(() => {
     const root = document.documentElement;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current || !stage.current || !img.current) return;
+    let started = false;
     const stop = playVeil(
       box.current,
       stage.current,
       img.current,
-      () => root.setAttribute("data-intro", "run"),
+      () => {
+        started = true;
+        root.setAttribute("data-intro", "run");
+      },
       () => root.setAttribute("data-intro", "done"),
     );
     return () => {
       stop();
-      root.setAttribute("data-intro", "done");
+      if (started) root.setAttribute("data-intro", "done"); // StrictMode re-run before the veil starts must keep the CSS veil
     };
   }, []);
 

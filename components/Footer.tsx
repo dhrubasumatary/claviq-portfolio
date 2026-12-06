@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TransitionLink } from "./motion/TransitionLink";
 import { Arrow } from "./Arrow";
 import { Logo } from "./Logo";
 import { prototypes } from "@/lib/prototypes";
@@ -18,9 +19,9 @@ export function Footer() {
             <ul>
               {prototypes.map((p) => (
                 <li key={p.id}>
-                  <a className="text-link" href={`#card-${p.id}`}>
+                  <TransitionLink className="text-link" href={`/#card-${p.id}`} short>
                     {p.industry}
-                  </a>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>
@@ -41,12 +42,12 @@ export function Footer() {
               </span>
             </a>
           </div>
-          <a className="mono footer-top" href="#intro">
+          <TransitionLink className="mono footer-top" href="/#intro" short>
             Back to top <Arrow dir="up" size={12} className="footer-top-arrow" />
-          </a>
+          </TransitionLink>
         </div>
         <div className="footer-stage">
-        <Image className="footer-key" src="/key-m.png" alt="" width={480} height={480} aria-hidden="true" />
+        <Image className="footer-key" src="/key.png" alt="" width={1240} height={1240} sizes="(max-width: 899px) 240px, 400px" aria-hidden="true" />
         <p className="footer-word" data-reveal="mask">
           <span className="sr-only">claviq</span>
           <span className="footer-mask" aria-hidden="true">
@@ -59,7 +60,6 @@ export function Footer() {
         <div className="footer-meta">
           <p className="mono">© 2026 Claviq Private Limited</p>
           <p className="mono">Prepared for client review</p>
-          <p className="mono">AI for revenue growth</p>
         </div>
       </div>
     </footer>

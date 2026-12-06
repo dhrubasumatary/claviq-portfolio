@@ -1,8 +1,8 @@
 import { BAYER8 } from "./dither";
-import { HERO } from "./motion";
+import { DITHER_CELL, HERO } from "./motion";
 
-const CELL = 4; // css px
-const BIT = { x: 0.9, y: 0.78 }; // key tip as a fraction of the mark box (35 degree rotation of the local blade end)
+const CELL = DITHER_CELL; // css px, the grain used by the route transition
+const BIT = { x: 0.851, y: 0.746 }; // shaft end (250, 0) rotated 35 degrees about the 584 box centre, as a fraction of the mark box
 const INK = 0xff0f1311; // #11130f as ABGR
 const LIME = 0xff91ecd0; // #d0ec91 as ABGR
 

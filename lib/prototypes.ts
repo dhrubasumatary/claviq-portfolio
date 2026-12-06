@@ -66,7 +66,8 @@ function validate(list: Prototype[]) {
   if (list.length !== 4) throw new Error(`Expected exactly 4 prototypes, got ${list.length}`);
   list.forEach((p, i) => {
     if (p.id !== IDS[i]) throw new Error(`Prototype ${i + 1} must be "${IDS[i]}", got "${p.id}"`);
-    if (p.url !== "" && !p.url.startsWith("https://")) throw new Error(`${p.id}: url must be empty or start with https://`);
+    if (p.index !== String(i + 1).padStart(2, "0")) throw new Error(`${p.id}: index must match position, expected "${String(i + 1).padStart(2, "0")}"`);
+    if (p.url !== "" && !/^https:\/\/[^/\s]+/.test(p.url)) throw new Error(`${p.id}: url must be empty or an absolute https:// URL with a host`);
     if (p.preview !== "" && !p.preview.startsWith("/previews/")) throw new Error(`${p.id}: preview must be empty or start with /previews/`);
     if (p.preview !== "" && !p.previewSize) throw new Error(`${p.id}: previewSize is required when preview is set`);
   });
