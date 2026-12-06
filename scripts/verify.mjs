@@ -494,6 +494,24 @@ for (const w of [390, 360]) {
   await ctx.close();
 }
 
+// A28: phone cards share one width, hero chips hold one line, and the cards list is a tab stop only while it scrolls.
+for (const w of [390, 360, 1440]) {
+  const { ctx, page } = await open(w, {}, '/');
+  const m = await page.evaluate(() => {
+    const cards = document.querySelector('.cards');
+    return {
+      widths: [...document.querySelectorAll('.cards > li')].map((e) => e.offsetWidth),
+      chips: [...document.querySelectorAll('.chip-link')].map((e) => Math.round(e.getBoundingClientRect().height)),
+      lines: [...document.querySelectorAll('.chip-name')].map((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))),
+      scrolls: cards.scrollWidth > cards.clientWidth + 1,
+      tab: cards.getAttribute('tabindex'),
+    };
+  });
+  const ok = new Set(m.widths).size === 1 && new Set(m.chips).size === 1 && m.lines.every((n) => n === 1) && (m.scrolls ? m.tab === '0' : m.tab === null);
+  rec(`A28 card widths, chip lines and cards tab stop at ${w}`, ok, m);
+  await ctx.close();
+}
+
 // ---------------- A21: CTA frame strip via CDP screencast ----------------
 for (const w of [1440, 390]) {
   const { ctx, page } = await open(w);
