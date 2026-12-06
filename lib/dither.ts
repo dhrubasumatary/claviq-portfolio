@@ -1,7 +1,7 @@
 import { DITHER_CELL } from "./motion";
 
 // 8x8 Bayer matrix, normalised to 0..1.
-const BAYER8 = (() => {
+export const BAYER8 = (() => {
   let m = [[0]];
   while (m.length < 8) {
     const n = m.length;

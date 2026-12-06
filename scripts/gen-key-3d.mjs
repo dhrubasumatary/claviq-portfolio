@@ -8,11 +8,14 @@ import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 import { KEY_GEOMETRY as G } from "../lib/key.ts";
 
-const SIZE = 1240;
+// Usage: gen-key-3d.mjs [size cell outfile]. Defaults write the desktop asset; `npm run gen:key` also writes public/key-m.png.
+const SIZE = Number(process.argv[2] ?? 1240);
+const CELL = Number(process.argv[3] ?? 2);
+const OUT = process.argv[4] ?? "key.png";
+const S = SIZE / 1240;
 const K = SIZE / G.viewBox;
-const CELL = 2;
-const BEVEL = 30; // px, rounded bevel width
-const SHADOW = { dx: 30, dy: 38, blur: 34 };
+const BEVEL = 30 * S; // px, rounded bevel width
+const SHADOW = { dx: 30 * S, dy: 38 * S, blur: 34 * S };
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -102,7 +105,7 @@ for (let y = 0; y < SIZE; y++)
     const edge = 1 - smooth(0, BEVEL, -d); // 1 at the outline
     const rim = Math.max(0, n[0] * 0.7 + n[1] * 0.7) * edge * 0.55;
     // Slight brushed falloff across the key so the flat face is not one tone.
-    const sweep = 0.06 * Math.sin((x * 0.7 + y * 0.7) / 90);
+    const sweep = 0.06 * Math.sin((x * 0.7 + y * 0.7) / (90 * S));
     let tone = 0.16 + 0.62 * diff + 0.62 * spec + rim + sweep;
     tone = Math.min(Math.max(tone, 0), 1) * (RAMP.length - 1);
     const lo = Math.floor(tone);
@@ -152,5 +155,5 @@ const png = Buffer.concat([
   chunk("IDAT", deflateSync(raw, { level: 9 })),
   chunk("IEND", Buffer.alloc(0)),
 ]);
-writeFileSync(new URL("../public/key.png", import.meta.url), png);
-console.log(`wrote public/key.png ${(png.length / 1024).toFixed(1)} KB`);
+writeFileSync(new URL(`../public/${OUT}`, import.meta.url), png);
+console.log(`wrote public/${OUT} ${(png.length / 1024).toFixed(1)} KB`);

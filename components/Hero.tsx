@@ -6,6 +6,17 @@ import { prototypes } from "@/lib/prototypes";
 export function Hero() {
   return (
     <section id="intro" className="hero" data-section data-cover="ink" aria-labelledby="hero-title">
+      <svg className="hero-marks" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="reg" d="M-7 0H7M0 -7V7" pathLength="1" />
+        </defs>
+        <use href="#reg" x="2.5%" y="4%" />
+        <use href="#reg" x="97.5%" y="4%" />
+        <use href="#reg" x="58%" y="4%" className="is-muted" />
+        <use href="#reg" x="2.5%" y="96%" />
+        <use href="#reg" x="97.5%" y="96%" />
+        <use href="#reg" x="33.3%" y="96%" className="is-muted" />
+      </svg>
       <div className="wrap hero-wrap">
         <HeroMark />
         <div className="grid12 hero-grid">

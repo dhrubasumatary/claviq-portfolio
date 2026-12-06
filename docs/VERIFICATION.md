@@ -76,6 +76,17 @@ Cause: observed LCP lands on the first paint (115 ms unthrottled). Lighthouse's 
 
 So the 2.37 s is a modelling result, not something measured in a browser. To pass the simulated gate, the page would need less JS requested before first paint, for example by loading the client components that render the hero later or by making more of the hero a server component. That is a structural change and was not made in this pass. Neither number comes from a real phone.
 
+## Opening sequence (FEAT-003)
+
+Measured with `scripts/opening-strip.mjs` against `next start` (headless Chromium, software rendering, no throttling), three runs each. Time is from navigation start to the last hero animation finished and the dither veil removed.
+
+| Viewport | Settled | Veil gone |
+| --- | --- | --- |
+| 1440 | 1241 to 1257 ms | about 1075 ms |
+| 390 | 1230 to 1248 ms | about 1080 ms |
+
+Frame strips: `docs/screenshots/1440-opening-strip.jpg`, `docs/screenshots/390-opening-strip.jpg`. First-load JS is 147.6 KB gzip. A13 settles at 953 ms. A9 still fails on max frame (9.7 ms, same as the baseline 9.4 ms; mean 1.79 ms against 1.69 ms, the veil does not run during that test). The grain was raised to .06 on the existing feTurbulence tile and no Lighthouse run was repeated in this pass.
+
 ## Fixes made during verification
 
 - Reduced motion left below-fold content hidden until scrolled. Now fully visible with no transitions.

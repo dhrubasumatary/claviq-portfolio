@@ -26,6 +26,7 @@
   --dur-3: 400ms;
   --dur-reveal: 700ms;
   --dur-hero: 900ms;
+  --hero-key-start: 150ms;
   --stagger-word: 45ms;
   --cell: 6px;
 
@@ -454,6 +455,7 @@ p {
 
 .hero .h1 {
   margin-bottom: 32px;
+  font-size: clamp(54px, 8.4vw, 132px);
 }
 
 .hero-lead {
@@ -471,7 +473,7 @@ p {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -513,15 +515,66 @@ p {
   }
 }
 
+/* The key settles into place. Transform only: the image is painted from first paint, never faded in. */
 @keyframes key-in {
   from {
-    opacity: 0;
-    transform: translate3d(-18px, 14px, 0);
+    transform: translate3d(-22px, 18px, 0) rotate(-3.5deg);
   }
   to {
-    opacity: 1;
     transform: none;
   }
+}
+
+/* Pre-hydration ink veil over the key. HeroMark swaps it for the dither canvas; this fade is the failsafe if JS never runs. */
+.hero-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  pointer-events: none;
+  animation: veil-out 300ms linear 1900ms both;
+}
+
+html[data-intro] .hero-mark::after {
+  display: none;
+}
+
+@keyframes veil-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* Registration marks: one inline SVG, drawn in with stroke-dashoffset. */
+.hero-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-marks use {
+  stroke: var(--rule);
+  stroke-width: 1;
+  fill: none;
+  stroke-dasharray: 1;
+  animation: draw 600ms var(--ease) 200ms both;
+}
+
+.hero-marks .is-muted {
+  stroke: var(--muted);
+  opacity: 0.7;
 }
 
 @keyframes parallax-out {
@@ -534,7 +587,7 @@ p {
   display: block;
   width: 100%;
   height: 100%;
-  animation: key-in 1000ms var(--ease) 150ms both;
+  animation: key-in var(--dur-hero) var(--ease) var(--hero-key-start) both;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -546,7 +599,7 @@ p {
 }
 
 .hero-copy .h1 {
-  max-width: 11.5em;
+  max-width: 8.2em;
 }
 
 .h1 .is-accent {
@@ -682,23 +735,31 @@ p {
   }
 }
 
+/* Opening timeline from first paint: eyebrow 0, words 120, key 150 to 1050, CTA 700, chips 850 to 1170. Mirrors HERO in lib/motion.ts. */
 .hero .wi {
-  animation: rise 700ms var(--ease) both;
-  animation-delay: calc(var(--i) * var(--stagger-word));
+  animation: rise 600ms var(--ease) both;
+  animation-delay: calc(120ms + var(--i) * var(--stagger-word));
 }
 
-.hero-eyebrow,
+.hero-eyebrow {
+  animation: fade 300ms var(--ease-ctl) both;
+}
+
 .hero-lead {
-  animation: fade 400ms var(--ease-ctl) 120ms both;
+  animation: fade 400ms var(--ease-ctl) 300ms both;
 }
 
 .hero-cta {
-  animation: lift 500ms var(--ease) 240ms both;
+  animation: lift 400ms var(--ease) 700ms both;
+}
+
+.hero-sub {
+  animation: fade 300ms var(--ease-ctl) 780ms both;
 }
 
 .chips li {
-  animation: fade 300ms var(--ease-ctl) both;
-  animation-delay: calc(600ms + var(--i) * 60ms);
+  animation: fade 200ms var(--ease-ctl) both;
+  animation-delay: calc(850ms + var(--i) * 40ms);
 }
 
 /* ------------------------------------------------------------------
@@ -1408,8 +1469,14 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .hero-mark-tilt,
   .hero-eyebrow,
   .hero-lead,
+  .hero-sub,
+  .hero-marks use,
   .chips li {
     animation: none;
+  }
+  .hero-mark::after,
+  .hero-veil {
+    display: none;
   }
   .js [data-reveal="up"]:not([data-in]) {
     opacity: 1;
@@ -1598,6 +1665,9 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
 
 /* Keep the main thread free while the dither transition runs. */
 html[data-transition] .hero-mark,
+html[data-transition] .hero-mark::after,
+html[data-transition] .hero-marks use,
+html[data-transition] .key-img,
 html[data-transition] .hero-mark-float,
 html[data-transition] .preview .win,
 html[data-transition] .preview .panel,

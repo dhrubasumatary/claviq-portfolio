@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "gen:key": "node --experimental-strip-types scripts/gen-key-3d.mjs",
+    "gen:key": "node --experimental-strip-types scripts/gen-key-3d.mjs && node --experimental-strip-types scripts/gen-key-3d.mjs 620 1 key-m.png",
     "typecheck": "tsc --noEmit",
     "antislop": "node scripts/antislop.mjs",
     "contrast": "node scripts/contrast.mjs",
