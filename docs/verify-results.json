@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 953.0999999996275
+      "settledAt": 952.5999999996275
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 23 ms after click"
+    "detail": "first non-transparent canvas frame 24 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 757 ms"
+    "detail": "click to canvas hidden 741 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -95,14 +95,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 57 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 683,
+      "totalMsFromFirstClick": 684,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 4.600000001490116,
+      "ms": 6.700000001117587,
       "shown": false
     }
   },
@@ -129,12 +129,12 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 25 ms after click"
+    "detail": "first non-transparent canvas frame 26 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 642 ms"
+    "detail": "click to canvas hidden 643 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -155,14 +155,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 42 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 44 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 600,
+      "totalMsFromFirstClick": 601,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -170,7 +170,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 5.099999999627471,
+      "ms": 4.199999999254942,
       "shown": false
     }
   },
@@ -190,14 +190,14 @@
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
     "pass": false,
     "detail": {
-      "frames": 45,
-      "mean_ms": 1.79,
-      "max_ms": 9.7,
+      "frames": 44,
+      "mean_ms": 1.74,
+      "max_ms": 10.5,
       "max_at_frame": 23,
-      "median_ms": 1.5,
+      "median_ms": 1.1,
       "over_6ms": 1,
       "swap_frame_ms": [
-        6.1
+        6.7
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -250,7 +250,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 197,
+      "ms": 196.40000000037253,
       "col": "rgb(92,102,75)"
     }
   },
@@ -269,15 +269,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 121,
+      "screencastFrames": 120,
       "picked": [
-        "0->0",
-        "100->100",
-        "200->200",
-        "320->316",
-        "450->450",
-        "600->600",
-        "720->716"
+        "0->1",
+        "100->101",
+        "200->201",
+        "320->318",
+        "450->451",
+        "600->601",
+        "720->718"
       ]
     }
   },
@@ -285,15 +285,15 @@
     "id": "A21 CTA frame strip at 390",
     "pass": true,
     "detail": {
-      "screencastFrames": 123,
+      "screencastFrames": 122,
       "picked": [
-        "0->4",
-        "100->104",
-        "200->204",
-        "320->321",
-        "450->454",
-        "600->604",
-        "720->721"
+        "0->3",
+        "100->103",
+        "200->203",
+        "320->320",
+        "450->453",
+        "600->603",
+        "720->719"
       ]
     }
   }

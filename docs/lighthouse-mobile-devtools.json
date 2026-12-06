@@ -1,7 +1,7 @@
 {
   "preset": "mobile",
   "throttling": "devtools",
-  "fetchTime": "2026-12-05T23:34:48.039Z",
+  "fetchTime": "2026-12-06T00:12:24.855Z",
   "lighthouseVersion": "12.8.2",
   "scores": {
     "performance": 99,
@@ -14,11 +14,11 @@
     "largest-contentful-paint": "1.6 s",
     "cumulative-layout-shift": "0",
     "total-blocking-time": "60 ms",
-    "speed-index": "1.8 s"
+    "speed-index": "2.1 s"
   },
   "numeric": {
-    "lcpMs": 1577,
-    "observedLcpMs": 1577,
+    "lcpMs": 1596,
+    "observedLcpMs": 1596,
     "cls": 0
   },
   "failedAudits": [
@@ -26,6 +26,7 @@
     "unused-javascript: Reduce unused JavaScript",
     "legacy-javascript: Avoid serving legacy JavaScript to modern browsers",
     "is-crawlable: Page is blocked from indexing",
+    "forced-reflow-insight: Forced reflow",
     "legacy-javascript-insight: Legacy JavaScript",
     "network-dependency-tree-insight: Network dependency tree",
     "render-blocking-insight: Render blocking requests"

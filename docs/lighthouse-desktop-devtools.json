@@ -1,7 +1,7 @@
 {
   "preset": "desktop",
   "throttling": "devtools",
-  "fetchTime": "2026-12-05T23:35:11.148Z",
+  "fetchTime": "2026-12-06T00:12:48.036Z",
   "lighthouseVersion": "12.8.2",
   "scores": {
     "performance": 100,
@@ -17,14 +17,16 @@
     "speed-index": "0.3 s"
   },
   "numeric": {
-    "lcpMs": 88,
-    "observedLcpMs": 88,
+    "lcpMs": 94,
+    "observedLcpMs": 94,
     "cls": 0
   },
   "failedAudits": [
     "unused-javascript: Reduce unused JavaScript",
+    "uses-responsive-images: Properly size images",
     "legacy-javascript: Avoid serving legacy JavaScript to modern browsers",
     "is-crawlable: Page is blocked from indexing",
+    "image-delivery-insight: Improve image delivery",
     "legacy-javascript-insight: Legacy JavaScript",
     "network-dependency-tree-insight: Network dependency tree",
     "render-blocking-insight: Render blocking requests"

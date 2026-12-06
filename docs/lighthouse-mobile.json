@@ -1,24 +1,24 @@
 {
   "preset": "mobile",
   "throttling": "simulate",
-  "fetchTime": "2026-12-05T23:34:25.769Z",
+  "fetchTime": "2026-12-06T00:12:02.260Z",
   "lighthouseVersion": "12.8.2",
   "scores": {
-    "performance": 98,
+    "performance": 99,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 60
   },
   "metrics": {
-    "first-contentful-paint": "1.2 s",
-    "largest-contentful-paint": "2.4 s",
+    "first-contentful-paint": "0.8 s",
+    "largest-contentful-paint": "2.1 s",
     "cumulative-layout-shift": "0",
-    "total-blocking-time": "50 ms",
-    "speed-index": "1.2 s"
+    "total-blocking-time": "20 ms",
+    "speed-index": "0.8 s"
   },
   "numeric": {
-    "lcpMs": 2371,
-    "observedLcpMs": 115,
+    "lcpMs": 2114,
+    "observedLcpMs": 71,
     "cls": 0
   },
   "failedAudits": [

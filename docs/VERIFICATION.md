@@ -18,14 +18,14 @@ Reproduce: `npm run build && npm run verify && npm run verify:browser && npm run
 | A6 | Pass | wheel at 150 ms resolves in 44 to 55 ms (includes Playwright round trip); `html` and `body` never `overflow:hidden` |
 | A7 | Pass | `#prototypes` top equals its scroll margin (88 px at 1440, 68 px at 390); focus on `prototypes-title` |
 | A8 | Pass | second click does not queue: transitions completed = 1, total 606 to 667 ms from first click (includes the 80 ms gap) |
-| A9 | **Fail (partly)** | Latest run, 4x CPU throttle, 43 frames, 6 px cell: mean 1.69 ms (pass, gate 2 ms), median 1.1 ms, max 9.4 ms (gate 6 ms, fail). The max is the frame beside the page swap (one frame over 6 ms). Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key is now a pre-rendered `public/key.svg` (`scripts/gen-key.mjs`), which restored 43 frames. Headless software rendering, not a real GPU |
+| A9 | **Fail (partly)** | Latest run (depth and opening pass), 4x CPU throttle, 44 frames, 6 px cell: mean 1.74 ms (pass, gate 2 ms), median 1.1 ms, max 10.5 ms (gate 6 ms, fail). One frame is over 6 ms (frame 23 of 44 in the latest run); the page-swap frame is reported separately at 6.7 ms. Mean was 1.1 to 2.3 ms in earlier runs, so it is load dependent. Found during this pass: a live SVG key with pattern fills in the hero cut the transition to 13 frames and mean 3 to 4 ms; the key became a pre-rendered asset (an SVG then, a lit PNG now, `npm run gen:key`), which restored the frame count. Headless software rendering, not a real GPU |
 | A10 | Pass | Enter on the CTA lands with focus on the heading in 6 to 8 ms, canvas never shown |
 | A11 | Pass | reduced motion: canvas never visible, 0 running animations, 0 hidden text (except the intentional "Due" state replaced by "Sent"), CTA lands on the showcase. Defect fixed: below-fold cards and text stayed at opacity 0 until scrolled; they are now fully visible |
 | A12 | Pass | all 12 token pairs at least 4.58:1 (lowest: `--mono-paper` on paper). Token pairs only, not every rendered pixel; Lighthouse color-contrast also passes |
 | A13 | Pass | H1 in server HTML, minimum opacity 1, hero settled at about 913 ms |
-| A14 | **Fail (SEO)** | Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 60. Desktop: 100, 100, 100, 60. SEO 60 is the `is-crawlable` audit: the page sets `noindex` on purpose because it is a private pitch link. Everything else is 95 or above |
-| A15 | **Fail (LCP, simulated only)** | CLS 0 on both presets. Mobile LCP 2.37 s with Lighthouse's default simulated throttling, over the 1.7 s limit (Performance 98). With `LH_THROTTLING=devtools` (same slow 4G and 4x CPU profile, applied for real) mobile LCP is 1.58 s and equals FCP (Performance 99). Desktop 0.52 s simulated, 0.09 s devtools. Cause: see "Mobile LCP investigation" below. The simulated number was not brought under the gate |
-| A16 | **Pass** | First-load JS for `/` is 145.8 KB gzip (was 195.5, limit 160). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
+| A14 | **Fail (SEO)** | Mobile: Performance 99, Accessibility 100, Best Practices 100, SEO 60 (latest run). Desktop: 100, 100, 100, 60. SEO 60 is the `is-crawlable` audit: the page sets `noindex` on purpose because it is a private pitch link. Everything else is 95 or above |
+| A15 | **Fail (LCP, simulated only)** | CLS 0 on both presets. Mobile LCP 2.11 s with Lighthouse's default simulated throttling in the latest run, over the 1.7 s limit (Performance 99). With `LH_THROTTLING=devtools` (same slow 4G and 4x CPU profile, applied for real) mobile LCP is 1.60 s and equals FCP (Performance 99). Desktop 0.54 s simulated, 0.09 s devtools. The 2.37 s quoted in the investigation section below is from the earlier pass. Cause: see "Mobile LCP investigation" below. The simulated number was not brought under the gate |
+| A16 | **Pass** | First-load JS for `/` is 147.6 KB gzip in the latest run (145.8 before the opening pass) (was 195.5, limit 160). GSAP now loads with the dither engine on idle or first hover, Lenis loads after idle on fine pointers only, scroll reveals, header index and progress bar use IntersectionObserver and passive scroll listeners instead of ScrollTrigger |
 | A17 | Pass | tab order at 1440: skip link, logo, four index links, email, CTA, four chips, close CTA, footer email. At 390 the header index is hidden. All stops have a 2 px outline (lime, ink on the lime band). Cards are not focusable while they have no url |
 | A18 | Pass | four cards in order, no GovTech, `url` and `preview` empty, no `href="#"`, one h1. With a url set on a card (temporary build, reverted) it renders `<a target="_blank" rel="noopener noreferrer">` |
 | A19 | Pass | `npm run antislop` ok (31 files) |
@@ -70,7 +70,7 @@ Checked and ruled out:
 
 - Render-blocking CSS. One stylesheet, 9.4 KB transfer. Lighthouse puts its cost at about 150 ms, and it delays FCP as much as LCP, so it does not explain the 1.2 s or more between them.
 - Fonts. Both families use `display: swap` with size-adjusted fallbacks, and the three woff2 subsets are preloaded in the head. Text paints in the fallback font before the font arrives.
-- Hero LCP element. In the trace the LCP element is the hero section or headline text, never the key image (`/key.svg` is preloaded and is not the largest element). Two changes were tried and measured, and both were reverted because neither moved simulated LCP: (1) the hero grain changed from an SVG `feTurbulence` data URI to a PNG tile and was turned off on phones; (2) on phones the headline words started 40% visible instead of fully clipped by their masks. With (2) the observed LCP moved to the first paint, but simulated LCP stayed at 2.4 s.
+- Hero LCP element. In the trace the LCP element is the hero section or headline text, never the key image (the key image is preloaded and is not the largest element). Two changes were tried and measured, and both were reverted because neither moved simulated LCP: (1) the hero grain changed from an SVG `feTurbulence` data URI to a PNG tile and was turned off on phones; (2) on phones the headline words started 40% visible instead of fully clipped by their masks. With (2) the observed LCP moved to the first paint, but simulated LCP stayed at 2.4 s.
 
 Cause: observed LCP lands on the first paint (115 ms unthrottled). Lighthouse's simulation (Lantern) then estimates LCP by replaying the page's network and CPU graph on slow 4G. The estimate includes every request that started before the observed LCP time, and the Next.js script chunks (about 146 KB gzip) are requested from the head before first paint. On the simulated connection those scripts add about 1.5 s to LCP while FCP does not count them. When the throttle is actually applied, the browser paints the headline before the scripts finish, and LCP equals FCP at 1.58 s.
 
@@ -86,6 +86,41 @@ Measured with `scripts/opening-strip.mjs` against `next start` (headless Chromiu
 | 390 | 1230 to 1248 ms | about 1080 ms |
 
 Frame strips: `docs/screenshots/1440-opening-strip.jpg`, `docs/screenshots/390-opening-strip.jpg`. First-load JS is 147.6 KB gzip. A13 settles at 953 ms. A9 still fails on max frame (9.7 ms, same as the baseline 9.4 ms; mean 1.79 ms against 1.69 ms, the veil does not run during that test). The grain was raised to .06 on the existing feTurbulence tile and no Lighthouse run was repeated in this pass.
+
+## Depth and opening pass (FEAT-004 re-verification)
+
+All numbers below come from runs in this pass: `next build`, `npm run verify`, `npm run verify:browser`, `npm run lighthouse` and `LH_THROTTLING=devtools npm run lighthouse`, plus `scripts/opening-strip.mjs` and `scripts/capture-compare.mjs`. Headless software-rendered Chromium on localhost. Nothing is deployed and no real device was tested.
+
+| Measure | Before this pass | Now |
+| --- | --- | --- |
+| `npm run verify` (lint, typecheck, antislop, contrast) | pass | pass |
+| `verify:browser` | 31 of 32 | 31 of 32 (only A9 max fails) |
+| Opening settled, 1440 (3 runs) | none (word rise about 913 ms) | 1234 to 1273 ms |
+| Opening settled, 390 (3 runs) | none | 1217 to 1230 ms |
+| Veil gone | none | 1067 to 1080 ms |
+| A13 headline settled | 913 ms | 953 ms |
+| First-load JS, gzip | 145.8 KB | 147.6 KB (gate 160, pass) |
+| Dither frames, mean, max (4x CPU) | 43, 1.69 ms, 9.4 ms | 44, 1.74 ms, 10.5 ms (swap frame 6.7 ms) |
+| Lighthouse mobile, simulated | 98 / 100 / 100 / 60, LCP 2.37 s | 99 / 100 / 100 / 60, LCP 2.11 s (observed 71 ms) |
+| Lighthouse mobile, devtools | 99, LCP 1.58 s | 99, LCP 1.60 s, TBT 60 ms |
+| Lighthouse desktop, simulated / devtools | 100 / 100 | 100 (LCP 0.54 s) / 100 (LCP 0.09 s) |
+| CLS | 0 | 0 on all four runs |
+
+Gates that still fail, and why:
+
+- A9 max frame: 10.5 ms against 6 ms. The mean passes. The slowest frame is frame 23 of 44, mid transition. The change in this pass does not touch the dither transition, and the veil does not run during that test, so the small rise from 9.4 ms is run-to-run noise, not a regression I can attribute. Software rendering only.
+- A14 SEO 60: the page is `noindex` on purpose (private pitch link).
+- A15 simulated mobile LCP 2.11 s against 1.7 s. It improved from 2.37 s but I did not change anything aimed at it, so I treat the move as variance. With throttling applied for real it is 1.60 s, FCP equal to LCP. The cause is the Lantern model counting the Next.js chunks, as described below.
+
+Interaction during the opening (Playwright, manual script, not part of `verify.mjs`):
+
+- Tab at 250 ms after navigation focuses the skip link (`Skip to prototypes`). The veil has `pointer-events: none`.
+- Wheel of 600 px sent at 150, 400, 800 and 2500 ms after navigation: scroll starts and reaches about 600 px within 700 ms every time (Lenis smooths it). No scroll lock on `html` or `body` (overflow `visible` and `clip visible`).
+- Touch drag of 400 px dispatched with CDP touch events on a 390 x 844 mobile context at 250 ms and 2500 ms scrolled the page (385 px and 451 px). The first attempt with `Input.synthesizeScrollGesture` did not scroll even after the opening, so that method does not work in this headless setup and was discarded. A synthetic touch is not a finger on a phone.
+
+Key depth: the lit raster is `public/key.png` and `public/key-m.png` (mobile), generated by `npm run gen:key`. Opening frame strips are in `docs/screenshots/1440-opening-strip.jpg` and `390-opening-strip.jpg`. Fresh captures: `after-1440.jpg`, `after-390.jpg`, `flax-1440.jpg`, `flax-390.jpg`, `after-1440-close.jpg`, `flax-1440-close.jpg`, all taken in one run.
+
+Not run: Vercel deploy, any real device or GPU, Lighthouse on flax.
 
 ## Fixes made during verification
 
