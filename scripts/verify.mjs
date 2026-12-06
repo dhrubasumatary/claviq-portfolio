@@ -32,7 +32,15 @@ for (let i = 0; i < 60; i++) {
 }
 
 const browser = await chromium.launch();
-const VP = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 }, 360: { width: 360, height: 780 } };
+const VP = {
+  1920: { width: 1920, height: 1080 },
+  1440: { width: 1440, height: 900 },
+  1280: { width: 1280, height: 800 },
+  1024: { width: 1024, height: 1366 },
+  980: { width: 980, height: 2100 },
+  390: { width: 390, height: 844 },
+  360: { width: 360, height: 780 },
+};
 
 async function open(w, opts = {}, url = '/') {
   const ctx = await browser.newContext({ viewport: VP[w], ...opts });
@@ -395,10 +403,13 @@ for (const w of [1440, 390]) {
   const { ctx, page } = await open(w);
   const maxY = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < maxY; y += 500) { await page.evaluate((yy) => scrollTo(0, yy), y); await page.waitForTimeout(120); }
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(7000); // the card demos finish about 6 s after they start
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${SHOTS}/${w}-full.jpg`, fullPage: true, type: 'jpeg', quality: 70 });
+  // Play every card demo once so the section shots show finished mocks.
+  for (let i = 0; i < 5; i++) { await page.locator('.card').nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(900); }
+  await page.waitForTimeout(6500);
   const targets = [['hero', '#intro'], ['showcase', '#prototypes'], ['method', '#method'], ['close', '#contact'], ['footer', 'footer']];
   for (let i = 0; i < 5; i++) targets.push([`card-${i + 1}`, `.card >> nth=${i}`]);
   for (const [name, sel] of targets) {
@@ -482,15 +493,80 @@ for (const w of [390, 360]) {
   await ctx.close();
 }
 
-// A27: hero chips share one height at 1440, the fifth card matches the others, and the Government mock ends on its own status.
+// A27: hero chips share one height at 1440, the first four cards match, the fifth runs full width, and the Government mock ends on its own status.
 {
   const { ctx, page } = await open(1440, {}, '/');
   const m = await page.evaluate(() => ({
     chips: [...document.querySelectorAll('.chip-link')].map((e) => Math.round(e.getBoundingClientRect().height)),
-    cards: [...document.querySelectorAll('.card')].map((e) => Math.round(e.getBoundingClientRect().height)),
+    cards: [...document.querySelectorAll('.card')].map((e) => Math.round(e.getBoundingClientRect().width)),
+    heights: [...document.querySelectorAll('.card')].slice(0, 4).map((e) => Math.round(e.getBoundingClientRect().height)),
     gov: document.querySelector('#card-government .board-foot').textContent,
   }));
-  rec('A27 chip row, card sizes and Government status at 1440', new Set(m.chips).size === 1 && new Set(m.cards).size === 1 && /Awaiting receipt/.test(m.gov), m);
+  const ok = new Set(m.chips).size === 1 && new Set(m.cards.slice(0, 4)).size === 1 && m.cards[4] > m.cards[0] * 1.9 && new Set(m.heights).size === 1 && /Awaiting receipt/.test(m.gov);
+  rec('A27 chip row, card sizes, wide fifth card and Government status at 1440', ok, m);
+  await ctx.close();
+}
+
+// A29: hero composition at every viewport. Key, headline, lead, CTA and chips read as one block: no empty band
+// between any two of them, no overflow, and every chip stands at least 12px clear of its neighbour on the same row.
+const HERO_BAND = 140; // largest allowed run of empty ink between two hero parts, in CSS px
+for (const w of [980, 1024, 1280, 1440, 1920, 390, 360]) {
+  const { ctx, page } = await open(w, {}, '/');
+  await page.waitForTimeout(1200);
+  const m = await page.evaluate((band) => {
+    const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY }; };
+    const hero = box(document.querySelector('.hero'));
+    const img = box(document.querySelector('.key-img'));
+    const h1 = box(document.querySelector('.hero .h1'));
+    const lead = box(document.querySelector('.hero-lead'));
+    const cta = box(document.querySelector('.hero-actions'));
+    const chipsRow = box(document.querySelector('.chips ul'));
+    const lines = [...document.querySelectorAll('.hero .h1 .line')].map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect(); });
+    const textRight = Math.max(...lines.map((r) => r.right));
+    // Empty ink between key and headline: vertical gap when stacked, horizontal gap when side by side.
+    const gapY = h1.t - img.b;
+    const gapX = img.l - textRight;
+    const overlapY = Math.min(img.b, cta.b) - Math.max(img.t, h1.t);
+    // Largest vertical run with no hero part in it, from the top of the hero to the top of the chip row.
+    const parts = [img, h1, lead, cta, chipsRow].map((p) => [p.t, p.b]).sort((x, y) => x[0] - y[0]);
+    let reach = hero.t, maxBand = 0;
+    for (const [t, bb] of parts) { maxBand = Math.max(maxBand, t - reach); reach = Math.max(reach, bb); }
+    const links = [...document.querySelectorAll('.chip-link')].map(box);
+    let minGap = Infinity, touch = false;
+    for (let i = 0; i < links.length; i++) for (let j = i + 1; j < links.length; j++) {
+      const a = links[i], c = links[j];
+      const sameRow = a.t < c.b - 1 && c.t < a.b - 1;
+      if (!sameRow) continue;
+      const g = Math.max(c.l - a.r, a.l - c.r);
+      minGap = Math.min(minGap, g);
+      if (g < 12) touch = true;
+    }
+    const clipped = [...document.querySelectorAll('.chip-link')].some((e) => { const n = e.querySelector('.chip-name'); const r = n.getBoundingClientRect(); const rr = e.getBoundingClientRect(); return r.right > rr.right + 0.5 || n.scrollWidth > n.clientWidth + 1; });
+    const arrowHit = [...document.querySelectorAll('.chip-link')].some((e) => { const n = e.querySelector('.chip-name').getBoundingClientRect(); const a = e.querySelector('.chip-arrow'); if (!a || getComputedStyle(a).display === 'none') return false; return n.right > a.getBoundingClientRect().left - 4; });
+    const numbered = [...document.querySelectorAll('.chip-link')].some((e) => /\b0\d\b/.test(e.textContent));
+    return { heroH: Math.round(hero.b - hero.t), maxBand: Math.round(maxBand), gapY: Math.round(gapY), gapX: Math.round(gapX), overlapY: Math.round(overlapY), minChipGap: Math.round(minGap), touch, clipped, arrowHit, numbered, sw: document.documentElement.scrollWidth, iw: innerWidth, keyW: Math.round(img.r - img.l), band };
+  }, HERO_BAND);
+  await page.screenshot({ path: `${SHOTS}/${w}x${VP[w].height}-hero.png`, clip: { x: 0, y: 0, width: VP[w].width, height: Math.min(VP[w].height, 1300) } });
+  const side = w >= 900;
+  const ok = m.sw <= m.iw && !m.touch && !m.clipped && !m.arrowHit && !m.numbered && m.heroH <= 900 && m.maxBand <= HERO_BAND
+    && (side ? m.overlapY >= m.keyW * 0.8 && m.gapX <= m.iw * 0.45 : m.gapY <= 8);
+  rec(`A29 hero composes at ${w}x${VP[w].height}`, ok, m);
+  await ctx.close();
+}
+
+// A30: reveals fail open. A full-page capture taken without scrolling shows every section: nothing below the fold
+// is armed (hidden), so the showcase and method render in full.
+for (const w of [1440, 980, 390]) {
+  const { ctx, page } = await open(w, {}, '/');
+  const m = await page.evaluate(() => {
+    const hidden = [...document.querySelectorAll('[data-reveal], [data-card] .preview')].filter((e) => {
+      const cs = getComputedStyle(e);
+      return Number(cs.opacity) < 0.99 || (cs.clipPath !== 'none' && cs.clipPath !== 'inset(0px)');
+    }).length;
+    return { armed: document.querySelectorAll('[data-arm]').length, hidden };
+  });
+  await page.screenshot({ path: `${SHOTS}/${w}-fast-full.jpg`, fullPage: true, type: 'jpeg', quality: 60 });
+  rec(`A30 fast full-page capture shows every section at ${w}`, m.armed === 0 && m.hidden === 0, m);
   await ctx.close();
 }
 
@@ -507,7 +583,7 @@ for (const w of [390, 360, 1440]) {
       tab: cards.getAttribute('tabindex'),
     };
   });
-  const ok = new Set(m.widths).size === 1 && new Set(m.chips).size === 1 && m.lines.every((n) => n === 1) && (m.scrolls ? m.tab === '0' : m.tab === null);
+  const ok = new Set(w >= 900 ? m.widths.slice(0, 4) : m.widths).size === 1 && new Set(m.chips).size === 1 && m.lines.every((n) => n === 1) && (m.scrolls ? m.tab === '0' : m.tab === null);
   rec(`A28 card widths, chip lines and cards tab stop at ${w}`, ok, m);
   await ctx.close();
 }

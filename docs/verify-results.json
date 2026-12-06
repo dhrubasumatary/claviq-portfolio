@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 963.8000000000466
+      "settledAt": 979.4000000003725
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 22 ms after click"
+    "detail": "first non-transparent canvas frame 25 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 747 ms"
+    "detail": "click to canvas hidden 741 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -89,7 +89,7 @@
       "margin": 88,
       "focus": "prototypes-title",
       "ok": true,
-      "scrollY": 813
+      "scrollY": 737
     }
   },
   {
@@ -102,7 +102,7 @@
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 688,
+      "totalMsFromFirstClick": 689,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.199999999953434,
+      "ms": 6.099999999627471,
       "shown": false
     }
   },
@@ -121,7 +121,7 @@
       "canvasEver": false,
       "anims": 0,
       "hidden": 0,
-      "y": 813,
+      "y": 737,
       "focus": "prototypes-title",
       "top": 88
     }
@@ -150,19 +150,19 @@
     "id": "A24 pointer tilt follows the pointer (rotation flips between right and left)",
     "pass": true,
     "detail": {
-      "on": "matrix(0.99644, 0.0843039, -0.0843039, 0.99644, 8.06, 2.072)",
-      "back": "matrix(0.995938, -0.0900416, 0.0900416, 0.995938, -8.61, -3.84)"
+      "on": "matrix(0.99644, 0.0843039, -0.0843039, 0.99644, 8.06, 3.112)",
+      "back": "matrix(0.995938, -0.0900416, 0.0900416, 0.995938, -8.61, -3.416)"
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 26 ms after click"
+    "detail": "first non-transparent canvas frame 25 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 643 ms"
+    "detail": "click to canvas hidden 641 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -177,20 +177,20 @@
       "margin": 68,
       "focus": "prototypes-title",
       "ok": true,
-      "scrollY": 782
+      "scrollY": 617
     }
   },
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 42 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 60 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 580,
+      "totalMsFromFirstClick": 591,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 5.5,
+      "ms": 6,
       "shown": false
     }
   },
@@ -209,23 +209,23 @@
       "canvasEver": false,
       "anims": 0,
       "hidden": 0,
-      "y": 782,
+      "y": 617,
       "focus": "prototypes-title",
       "top": 68
     }
   },
   {
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
-    "pass": true,
+    "pass": false,
     "detail": {
-      "frames": 44,
-      "mean_ms": 1.63,
-      "max_ms": 5.5,
-      "max_at_frame": 22,
-      "median_ms": 1.1,
+      "frames": 43,
+      "mean_ms": 2.11,
+      "max_ms": 4.9,
+      "max_at_frame": 21,
+      "median_ms": 2.1,
       "over_6ms": 0,
       "swap_frame_ms": [
-        9
+        8.6
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -234,21 +234,20 @@
     "id": "A17 tab order and 2 px outlines at 1440",
     "pass": true,
     "detail": {
-      "count": 16,
+      "count": 15,
       "stops": [
         "Skip to prototypes [2px solid (208, 236, 145)]",
         "Claviq, back to the top [2px solid (208, 236, 145)]",
-        "01 Intro [2px solid (208, 236, 145)]",
-        "02 Prototypes [2px solid (208, 236, 145)]",
-        "03 Method [2px solid (208, 236, 145)]",
-        "04 Contact [2px solid (208, 236, 145)]",
+        "Prototypes [2px solid (208, 236, 145)]",
+        "How it works [2px solid (208, 236, 145)]",
+        "Contact [2px solid (208, 236, 145)]",
         "sales@claviq.ai [2px solid (208, 236, 145)]",
         "See the prototypes [2px solid (208, 236, 145)]",
-        "01 /Healthcare [2px solid (208, 236, 145)]",
-        "02 /Real Estate [2px solid (208, 236, 145)]",
-        "03 /Consumer / D2C [2px solid (208, 236, 145)]",
-        "04 /Financial Services [2px solid (208, 236, 145)]",
-        "05 /Government Services [2px solid (208, 236, 145)]",
+        "Healthcare [2px solid (208, 236, 145)]",
+        "Real Estate [2px solid (208, 236, 145)]",
+        "Consumer / D2C [2px solid (208, 236, 145)]",
+        "Financial Services [2px solid (208, 236, 145)]",
+        "Government Services [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
         "sales@claviq.ai [2px solid (208, 236, 145)]",
         "Back to top [2px solid (208, 236, 145)]"
@@ -265,11 +264,11 @@
         "Claviq, back to the top [2px solid (208, 236, 145)]",
         "Menu [2px solid (208, 236, 145)]",
         "See the prototypes [2px solid (208, 236, 145)]",
-        "01 /Healthcare [2px solid (208, 236, 145)]",
-        "02 /Real Estate [2px solid (208, 236, 145)]",
-        "03 /Consumer / D2C [2px solid (208, 236, 145)]",
-        "04 /Financial Services [2px solid (208, 236, 145)]",
-        "05 /Government Services [2px solid (208, 236, 145)]",
+        "Healthcare [2px solid (208, 236, 145)]",
+        "Real Estate [2px solid (208, 236, 145)]",
+        "Consumer / D2C [2px solid (208, 236, 145)]",
+        "Financial Services [2px solid (208, 236, 145)]",
+        "Government Services [2px solid (208, 236, 145)]",
         "Prototypes, swipe for more [2px solid (17, 19, 15)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
         "sales@claviq.ai [2px solid (208, 236, 145)]",
@@ -281,7 +280,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 196.30000000004657,
+      "ms": 196.59999999962747,
       "col": "rgb(92,102,75)"
     }
   },
@@ -289,10 +288,10 @@
     "id": "A16 first-load JS for / (script tags in HTML, gzip)",
     "pass": true,
     "detail": {
-      "totalKB": 151.5,
+      "totalKB": 151.7,
       "chunks": 7,
       "containsGsap": [
-        "0cttevf2ck2_x.js 10.7KB"
+        "1o5df8bqle8li.js 10.7KB"
       ]
     }
   },
@@ -391,8 +390,8 @@
     "id": "A26 phone height budget at 390",
     "pass": true,
     "detail": {
-      "cards": 1069,
-      "hero": 781,
+      "cards": 1037,
+      "hero": 616,
       "cropped": false
     }
   },
@@ -400,30 +399,200 @@
     "id": "A26 phone height budget at 360",
     "pass": true,
     "detail": {
-      "cards": 1069,
-      "hero": 754,
+      "cards": 1080,
+      "hero": 594,
       "cropped": false
     }
   },
   {
-    "id": "A27 chip row, card sizes and Government status at 1440",
+    "id": "A27 chip row, card sizes, wide fifth card and Government status at 1440",
     "pass": true,
     "detail": {
       "chips": [
-        57,
-        57,
-        57,
-        57,
-        57
+        56,
+        56,
+        56,
+        56,
+        56
       ],
       "cards": [
-        716,
-        716,
-        716,
-        716,
-        716
+        649,
+        649,
+        649,
+        649,
+        1322
+      ],
+      "heights": [
+        726,
+        726,
+        726,
+        726
       ],
       "gov": "Routed toWater connections queueAwaiting receipt"
+    }
+  },
+  {
+    "id": "A29 hero composes at 980x2100",
+    "pass": true,
+    "detail": {
+      "heroH": 530,
+      "maxBand": 49,
+      "gapY": -359,
+      "gapX": 108,
+      "overlapY": 333,
+      "minChipGap": 29,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 980,
+      "iw": 980,
+      "keyW": 333,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 1024x1366",
+    "pass": true,
+    "detail": {
+      "heroH": 543,
+      "maxBand": 51,
+      "gapY": -371,
+      "gapX": 114,
+      "overlapY": 348,
+      "minChipGap": 31,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 1024,
+      "iw": 1024,
+      "keyW": 348,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 1280x800",
+    "pass": true,
+    "detail": {
+      "heroH": 712,
+      "maxBand": 108,
+      "gapY": -443,
+      "gapX": 148,
+      "overlapY": 435,
+      "minChipGap": 38,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 1280,
+      "iw": 1280,
+      "keyW": 435,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 1440x900",
+    "pass": true,
+    "detail": {
+      "heroH": 736,
+      "maxBand": 99,
+      "gapY": -489,
+      "gapX": 166,
+      "overlapY": 489,
+      "minChipGap": 43,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 1440,
+      "iw": 1440,
+      "keyW": 490,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 1920x1080",
+    "pass": true,
+    "detail": {
+      "heroH": 736,
+      "maxBand": 84,
+      "gapY": -515,
+      "gapX": 93,
+      "overlapY": 510,
+      "minChipGap": 44,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 1920,
+      "iw": 1920,
+      "keyW": 520,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 390x844",
+    "pass": true,
+    "detail": {
+      "heroH": 616,
+      "maxBand": 32,
+      "gapY": -41,
+      "gapX": -157,
+      "overlapY": 41,
+      "minChipGap": 20,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 390,
+      "iw": 390,
+      "keyW": 172,
+      "band": 140
+    }
+  },
+  {
+    "id": "A29 hero composes at 360x780",
+    "pass": true,
+    "detail": {
+      "heroH": 594,
+      "maxBand": 32,
+      "gapY": -37,
+      "gapX": -152,
+      "overlapY": 37,
+      "minChipGap": 20,
+      "touch": false,
+      "clipped": false,
+      "arrowHit": false,
+      "numbered": false,
+      "sw": 360,
+      "iw": 360,
+      "keyW": 158,
+      "band": 140
+    }
+  },
+  {
+    "id": "A30 fast full-page capture shows every section at 1440",
+    "pass": true,
+    "detail": {
+      "armed": 0,
+      "hidden": 0
+    }
+  },
+  {
+    "id": "A30 fast full-page capture shows every section at 980",
+    "pass": true,
+    "detail": {
+      "armed": 0,
+      "hidden": 0
+    }
+  },
+  {
+    "id": "A30 fast full-page capture shows every section at 390",
+    "pass": true,
+    "detail": {
+      "armed": 0,
+      "hidden": 0
     }
   },
   {
@@ -493,14 +662,14 @@
         649,
         649,
         649,
-        649
+        1322
       ],
       "chips": [
-        57,
-        57,
-        57,
-        57,
-        57
+        56,
+        56,
+        56,
+        56,
+        56
       ],
       "lines": [
         1,
@@ -517,15 +686,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 103,
+      "screencastFrames": 102,
       "picked": [
-        "0->0",
-        "100->100",
-        "200->200",
-        "320->317",
-        "450->450",
-        "600->600",
-        "720->717"
+        "0->-7",
+        "100->93",
+        "200->193",
+        "320->327",
+        "450->460",
+        "600->593",
+        "720->727"
       ]
     }
   },
@@ -533,15 +702,15 @@
     "id": "A21 CTA frame strip at 390",
     "pass": true,
     "detail": {
-      "screencastFrames": 122,
+      "screencastFrames": 106,
       "picked": [
-        "0->-1",
-        "100->99",
-        "200->199",
-        "320->315",
-        "450->449",
-        "600->599",
-        "720->715"
+        "0->3",
+        "100->103",
+        "200->203",
+        "320->319",
+        "450->453",
+        "600->603",
+        "720->719"
       ]
     }
   }

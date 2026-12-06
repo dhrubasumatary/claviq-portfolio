@@ -17,7 +17,16 @@ const areas = {
   footer: ['footer.site-footer', 'footer.site-footer'],
   header: ['header.site-header', 'header.site-header'],
 };
-const widths = { 1440: { viewport: { width: 1440, height: 900 } }, 390: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } };
+const widths = {
+  1440: { viewport: { width: 1440, height: 900 } },
+  390: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  // Extra shapes: the hero only, since that is the area that depends on the screen's aspect ratio.
+  980: { viewport: { width: 980, height: 2100 }, heroOnly: true },
+  1024: { viewport: { width: 1024, height: 1366 }, heroOnly: true },
+  1280: { viewport: { width: 1280, height: 800 }, heroOnly: true },
+  1920: { viewport: { width: 1920, height: 1080 }, heroOnly: true },
+  360: { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, heroOnly: true },
+};
 const only = process.env.AREAS ? process.env.AREAS.split(',').map((a) => a.trim()).filter(Boolean) : Object.keys(areas);
 const bad = only.filter((a) => !(a in areas));
 if (bad.length) throw new Error(`Unknown AREAS: ${bad.join(', ')}. Known: ${Object.keys(areas).join(', ')}`);
@@ -25,7 +34,8 @@ mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch();
 
 async function shoot(url, sel, w) {
-  const ctx = await b.newContext(widths[w]);
+  const { heroOnly, ...ctxOpts } = widths[w];
+  const ctx = await b.newContext(ctxOpts);
   const p = await ctx.newPage();
   await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await p.waitForTimeout(3000);
@@ -56,6 +66,7 @@ async function shoot(url, sel, w) {
 }
 
 for (const w of Object.keys(widths)) for (const name of only) {
+  if (widths[w].heroOnly && name !== 'hero') continue;
   const [o, f] = areas[name];
   const [a, c] = [await shoot(OURS, o, w), await shoot(FLAX, f, w)];
   const ctx = await b.newContext({ viewport: { width: Number(w) * 2 + 8, height: 400 } });
