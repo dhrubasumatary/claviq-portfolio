@@ -441,7 +441,9 @@ for (const w of [1440, 390]) {
   await sheet.setContent(html);
   await sheet.waitForTimeout(300);
   await sheet.screenshot({ path: `${SHOTS}/${w}-demo-enquiry-strip.jpg`, type: 'jpeg', quality: 78, fullPage: true });
-  rec(`A22 demo strip captured at ${w}`, shots.length === times.length, { frames: shots.length });
+  // The demo moves between the first and last frame, so a mock that never played would fail here.
+  const moved = shots[0].data !== shots[shots.length - 1].data;
+  rec(`A22 demo strip captured at ${w}, first and last frames differ`, shots.length === times.length && moved, { frames: shots.length, moved });
   await ctx.close();
 }
 for (const w of [1440, 390, 360]) {
@@ -453,6 +455,15 @@ for (const w of [1440, 390, 360]) {
   await stat.close();
   const { ctx, page } = await open(w, {}, '/');
   const heights = [];
+  // Cards in one row play together, so watch every mock for data-demo=run instead of sampling one at a time.
+  await page.evaluate(() => {
+    window.__ran = new Set();
+    const mocks = [...document.querySelectorAll('.mock')];
+    const note = (e) => { if (e.getAttribute('data-demo') === 'run') window.__ran.add(mocks.indexOf(e)); };
+    mocks.forEach(note);
+    const mo = new MutationObserver((list) => list.forEach((m) => note(m.target)));
+    mocks.forEach((e) => mo.observe(e, { attributes: true, attributeFilter: ['data-demo'] }));
+  });
   for (let i = 0; i < 5; i++) {
     await page.locator('.card').nth(i).scrollIntoViewIfNeeded();
     const m = page.locator('.mock').nth(i);
@@ -460,11 +471,13 @@ for (const w of [1440, 390, 360]) {
     for (let k = 0; k < 7; k++) { await page.waitForTimeout(1000); h.push(await m.evaluate((e) => Math.round(e.getBoundingClientRect().height))); }
     heights.push(h);
   }
+  const ran = await page.evaluate(() => [...window.__ran]);
+  const played = [0, 1, 2, 3, 4].map((i) => ran.includes(i));
   const finalHtml = await page.locator('.mock').evaluateAll((els) => els.map((e) => e.outerHTML));
   const same = finalHtml.map((h, i) => sorted(h) === sorted(staticHtml[i]));
   const stable = heights.map((h) => new Set(h).size === 1);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  rec(`A22 demos end in the static state, no height change while playing, no horizontal scroll at ${w}`, same.every(Boolean) && stable.every(Boolean) && !overflow, { same, stable, overflow });
+  rec(`A22 every demo plays (data-demo=run seen), ends in the static state, no height change while playing, no horizontal scroll at ${w}`, played.every(Boolean) && same.every(Boolean) && stable.every(Boolean) && !overflow, { played, same, stable, overflow });
   await ctx.close();
 }
 {
@@ -473,7 +486,7 @@ for (const w of [1440, 390, 360]) {
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForTimeout(1200);
   const armed = await page.locator('[data-demo]').count();
-  rec('A22 reduced motion: demos never arm, final state shown', armed === 0, { armed });
+  rec('A22 reduced motion: demos never arm', armed === 0, { armed });
   await ctx.close();
 }
 // A25: an anchor jump past mocks never leaves them armed and blank.
@@ -488,7 +501,7 @@ for (const w of [1440, 390, 360]) {
 // A26: phone height budget. Cards section under 1200 px (swipe row), no cropped mock and hero under 820 px at 390 and 360.
 for (const w of [390, 360]) {
   const { ctx, page } = await open(w, {}, '/');
-  const m = await page.evaluate(() => ({ cards: document.querySelector('.showcase').offsetHeight, hero: document.querySelector('.hero').offsetHeight, cropped: [...document.querySelectorAll('.preview')].some((p) => p.querySelector('.mock').scrollHeight > p.clientHeight + 1) }));
+  const m = await page.evaluate(() => ({ cards: document.querySelector('.showcase').offsetHeight, hero: document.querySelector('.hero').offsetHeight, cropped: [...document.querySelectorAll('.preview')].some((p) => p.querySelector('.mock')?.scrollHeight > p.clientHeight + 1) }));
   rec(`A26 phone height budget at ${w}`, m.cards <= 1200 && m.hero <= 820 && !m.cropped, m);
   await ctx.close();
 }

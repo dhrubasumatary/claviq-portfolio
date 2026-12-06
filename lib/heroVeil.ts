@@ -81,9 +81,11 @@ export function playVeil(box: HTMLElement, stage: HTMLElement, img: HTMLImageEle
   };
 
   const waitForCssVeil = () => {
+    // A veil that is display:none or whose animation was cancelled never fades, so give up after the hero timeline.
+    const t0 = performance.now();
     const poll = () => {
       if (dead) return;
-      if (Number(getComputedStyle(box, "::after").opacity) <= 0.01) onDone();
+      if (Number(getComputedStyle(box, "::after").opacity) <= 0.01 || performance.now() - t0 > HERO.failsafe) onDone();
       else raf = requestAnimationFrame(poll);
     };
     poll();

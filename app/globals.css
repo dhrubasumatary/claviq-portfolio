@@ -1457,7 +1457,7 @@ html[data-intro] .hero-mark::after {
 
 /* Card hover, pointer only and off under reduced motion: one state moves forward */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card:hover .flip-a {
+  .card:hover .flip .cs {
     opacity: 0;
   }
   .card:hover .flip-b {
@@ -1474,7 +1474,6 @@ html[data-intro] .hero-mark::after {
     color: var(--ink);
   }
 }
-.flip-a,
 .flip-b {
   transition: opacity var(--dur-2) var(--ease-ctl);
 }
@@ -1943,7 +1942,7 @@ html[data-intro] .hero-mark::after {
   .card,
   .chip,
   .q,
-  .flip-a,
+  .cs,
   .flip-b,
   .btn,
   .arrow {

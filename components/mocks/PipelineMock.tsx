@@ -3,7 +3,9 @@
 import { show, useDemo, type Beat } from "../motion/useDemo";
 import { MockWindow } from "./MockWindow";
 
-const COLS = [
+type Lead = { who: string; what: string; note: string; fly?: boolean };
+
+const COLS: { name: string; step: number; live?: boolean; cards: Lead[] }[] = [
   {
     name: "New",
     step: 1,
@@ -26,7 +28,7 @@ const COLS = [
     step: 3,
     live: true,
     cards: [
-      { who: "Dev R.", what: "Term life", note: "Tue 15:00" },
+      { who: "Dev R.", what: "Term life", note: "Tue 15:00", fly: true },
       { who: "Farah K.", what: "SIP review", note: "Thu 11:30" },
     ],
   },
@@ -69,7 +71,7 @@ export function PipelineMock() {
                   key={k.who}
                   className={`kcard${c.live ? " kcard-live" : ""}`}
                   data-s={c.step}
-                  data-fly={k.who === "Dev R." ? "" : undefined}
+                  data-fly={k.fly ? "" : undefined}
                 >
                   <span className="kcard-who">{k.who}</span>
                   <span className="kcard-what">{k.what}</span>

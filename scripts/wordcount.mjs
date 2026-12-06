@@ -1,7 +1,7 @@
 // Counts rendered visible words per section. Usage: node scripts/wordcount.mjs [url]
-import { pathToFileURL } from 'node:url';
-const PW = process.env.VERIFY_PW || 'playwright';
-const { chromium } = await import(PW.startsWith('/') ? pathToFileURL(PW).href : PW);
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
+const { chromium } = await import(PW);
 const BASE = process.argv[2] || 'http://localhost:3000/';
 const SEL = { header: '[data-header]', hero: '#intro', prototypes: '#prototypes', 'prototypes (card text only)': '#prototypes .card-body, #prototypes .section-head', method: '#method', contact: '#contact', footer: '.site-footer' };
 const words = (s) => (s.match(/\S+/g) || []).length;
@@ -14,7 +14,9 @@ for (const w of [1440, 390]) {
   for (const [k, sel] of Object.entries(SEL)) {
     row[k] = await page.$$eval(sel, (els) => els.map((e) => {
       const c = e.cloneNode(true);
-      c.querySelectorAll('.sr-only,[aria-hidden="true"]').forEach((n) => n.remove());
+      // SplitWords renders the visible words in aria-hidden .line spans and a duplicate in .sr-only, so drop .sr-only and keep aria-hidden .line spans.
+      c.querySelectorAll('.sr-only').forEach((n) => n.remove());
+      c.querySelectorAll('[aria-hidden="true"]').forEach((n) => { if (!n.closest('.line') && !n.classList.contains('line')) n.remove(); });
       return c.textContent || '';
     }).join(' '));
     row[k] = words(row[k].replace(/\s+/g, ' '));

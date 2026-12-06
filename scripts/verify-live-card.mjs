@@ -28,6 +28,8 @@ const poll = page.evaluate(() => new Promise((res) => {
   let t0 = 0;
   // Start the clock on the hover itself, not before the mouse move is dispatched.
   document.querySelector('.card-live').addEventListener('pointerenter', () => { t0 = performance.now(); requestAnimationFrame(tick); }, { once: true });
+  // If pointerenter never fires the clock never starts, so resolve anyway instead of hanging.
+  setTimeout(() => res({ ms: null, tf: null }), 3000);
   const tick = () => {
     const tf = getComputedStyle(ar).transform;
     if (tf === 'matrix(1, 0, 0, 1, 3, -3)') res({ ms: performance.now() - t0, tf });

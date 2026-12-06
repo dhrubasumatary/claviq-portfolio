@@ -38,7 +38,7 @@ export function StateChip({ id, states, final, live, next }: { id: string; state
       data-live={live.join(",")}
     >
       {states.map((s, i) => (
-        <span key={s} className={`cs${i === final ? " cs-on" : ""}${next && i === final ? " flip-a" : ""}`}>
+        <span key={s} className={`cs${i === final ? " cs-on" : ""}`}>
           {s}
         </span>
       ))}
