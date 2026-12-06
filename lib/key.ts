@@ -3,8 +3,8 @@
 
 /** Brand mark path "M8 24V8h16M8 16h8v8M16 8v8h8" (32 unit box, stroke 3) as polylines, engraved into the bow. */
 export const MARK = {
-  scale: 6.4,
-  stroke: 20,
+  scale: 7.6,
+  stroke: 24,
   polylines: [
     [[8, 24], [8, 8], [24, 8]],
     [[8, 16], [16, 16], [16, 24]],
@@ -16,13 +16,13 @@ export const KEY_GEOMETRY = {
   viewBox: 584,
   angleDeg: 35,
   /** Milled bow: rounded square plate carrying the engraved Claviq mark. */
-  plate: { cx: -178, cy: 0, half: 104, radius: 46 },
+  plate: { cx: -170, cy: 0, half: 118, radius: 50 },
   /** Eyelet punched through the plate corner, so it reads as a key and not a tile. */
-  eyelet: { cx: -250, cy: -62, r: 17 },
+  eyelet: { cx: -252, cy: -72, r: 17 },
   rects: [
-    { x1: -80, y1: -27, x2: 250, y2: 27 }, // shaft
-    { x1: -84, y1: -42, x2: -52, y2: 42 }, // collar
-    { x1: 120, y1: 27, x2: 168, y2: 108 }, // long tooth
-    { x1: 192, y1: 27, x2: 234, y2: 76 }, // short tooth
+    { x1: -60, y1: -40, x2: 250, y2: 40 }, // shaft
+    { x1: -66, y1: -58, x2: -30, y2: 58 }, // collar
+    { x1: 112, y1: 40, x2: 172, y2: 118 }, // long tooth
+    { x1: 192, y1: 40, x2: 250, y2: 88 }, // short tooth
   ],
 } as const;

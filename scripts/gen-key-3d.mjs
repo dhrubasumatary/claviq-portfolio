@@ -49,7 +49,7 @@ function sdMark(x, y) {
       d = Math.min(d, sdSeg(x, y, ox + pl[i][0] * MARK.scale, oy + pl[i][1] * MARK.scale, ox + pl[i + 1][0] * MARK.scale, oy + pl[i + 1][1] * MARK.scale));
   return d - MARK.stroke / 2;
 }
-const BEV = 20, DEPTH = 14;
+const BEV = 30, DEPTH = 22;
 const smooth = (e0, e1, x) => { const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1); return t * t * (3 - 2 * t); };
 function height(x, y) {
   const d = sdf(x, y);
@@ -77,8 +77,10 @@ for (let y = 0; y < GRID; y++)
     const gx = gxl * ca - gyl * sa, gy = gxl * sa + gyl * ca;
     const nl = Math.hypot(gx, gy, 1);
     const diff = Math.max(0, (-gx * L[0] - gy * L[1] + L[2]) / nl);
-    const floor = lx < G.plate.cx + G.plate.half + 4 ? 1 - 0.6 * (1 - smooth(-2, 2, sdMark(lx, ly))) : 1; // engraved floor sits in shadow
-    const tone = Math.min(1, (diff / L[2]) * 0.82) * floor;
+    const floor = lx < G.plate.cx + G.plate.half + 4 ? 1 - 0.97 * (1 - smooth(-2, 2, sdMark(lx, ly))) : 1; // engraved floor sits in shadow
+    if (lx < G.plate.cx + G.plate.half + 4 && sdMark(lx, ly) < -1) continue; // the mark is cut clean through the bow
+    const fall = 1.0 - 0.7 * ((x + y) / (2 * GRID)); // dense at the lit top left, sparser toward the bit
+    const tone = Math.min(1, Math.pow(diff / L[2], 1.6) * 0.9 * fall) * floor;
     const th = thr(x, y);
     cells[y * GRID + x] = tone > th ? 2 : tone + 0.45 > th ? 1 : 0;
   }
