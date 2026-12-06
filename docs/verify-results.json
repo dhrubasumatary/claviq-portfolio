@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 972.1000000005588
+      "settledAt": 971.5
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 23 ms after click"
+    "detail": "first non-transparent canvas frame 25 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 756 ms"
+    "detail": "click to canvas hidden 741 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -95,14 +95,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 57 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 58 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 676,
+      "totalMsFromFirstClick": 688,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.599999999627471,
+      "ms": 5.400000000372529,
       "shown": false
     }
   },
@@ -157,7 +157,7 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 27 ms after click"
+    "detail": "first non-transparent canvas frame 26 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
@@ -183,14 +183,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 57 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 43 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 590,
+      "totalMsFromFirstClick": 582,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 7.5,
+      "ms": 5,
       "shown": false
     }
   },
@@ -218,14 +218,14 @@
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
     "pass": true,
     "detail": {
-      "frames": 43,
-      "mean_ms": 1.94,
-      "max_ms": 3.7,
-      "max_at_frame": 22,
-      "median_ms": 2,
+      "frames": 44,
+      "mean_ms": 1.93,
+      "max_ms": 4.3,
+      "max_at_frame": 21,
+      "median_ms": 2.1,
       "over_6ms": 0,
       "swap_frame_ms": [
-        8.3
+        8.6
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -280,7 +280,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 196.70000000018626,
+      "ms": 195.7000000011176,
       "col": "rgb(92,102,75)"
     }
   },
@@ -390,7 +390,7 @@
     "id": "A26 phone height budget at 390",
     "pass": true,
     "detail": {
-      "cards": 1037,
+      "cards": 1021,
       "hero": 616,
       "cropped": false
     }
@@ -399,7 +399,7 @@
     "id": "A26 phone height budget at 360",
     "pass": true,
     "detail": {
-      "cards": 1080,
+      "cards": 1043,
       "hero": 594,
       "cropped": false
     }
@@ -423,10 +423,10 @@
         1322
       ],
       "heights": [
-        726,
-        726,
-        726,
-        726
+        690,
+        690,
+        690,
+        690
       ],
       "gov": "Routed toWater connections queueAwaiting receipt"
     }
@@ -480,7 +480,7 @@
       "gapY": -443,
       "gapX": 148,
       "overlapY": 435,
-      "minChipGap": 38,
+      "minChipGap": 99,
       "touch": false,
       "clipped": false,
       "arrowHit": false,
@@ -500,7 +500,7 @@
       "gapY": -489,
       "gapX": 166,
       "overlapY": 489,
-      "minChipGap": 43,
+      "minChipGap": 136,
       "touch": false,
       "clipped": false,
       "arrowHit": false,
@@ -520,7 +520,7 @@
       "gapY": -515,
       "gapX": 93,
       "overlapY": 510,
-      "minChipGap": 44,
+      "minChipGap": 126,
       "touch": false,
       "clipped": false,
       "arrowHit": false,
@@ -686,15 +686,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 106,
+      "screencastFrames": 102,
       "picked": [
-        "0->3",
-        "100->103",
-        "200->203",
-        "320->320",
-        "450->436",
-        "600->586",
-        "720->720"
+        "0->-2",
+        "100->98",
+        "200->198",
+        "320->315",
+        "450->448",
+        "600->598",
+        "720->715"
       ]
     }
   },
@@ -704,13 +704,13 @@
     "detail": {
       "screencastFrames": 105,
       "picked": [
-        "0->-1",
-        "100->99",
-        "200->199",
-        "320->315",
-        "450->449",
-        "600->599",
-        "720->715"
+        "0->-3",
+        "100->97",
+        "200->197",
+        "320->314",
+        "450->447",
+        "600->597",
+        "720->714"
       ]
     }
   }
