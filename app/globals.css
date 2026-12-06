@@ -2045,7 +2045,7 @@ html.js:not([data-motion]) [data-reveal="mask"] .footer-word-in {
   .chip-name {
     font-size: 16px;
     line-height: 1.15;
-    white-space: normal;
+    white-space: nowrap;
   }
   .chip-arrow {
     display: none;
@@ -2278,6 +2278,7 @@ html[data-transition] .hero-mark-float {
   }
   .cards > li {
     flex: 0 0 min(84%, 420px);
+    min-width: 0;
     scroll-snap-align: start;
   }
   .preview {
@@ -2309,6 +2310,17 @@ html[data-transition] .hero-mark-float {
 @media (max-width: 599px) {
   .step {
     padding: 20px 0 12px;
+  }
+}
+
+/* Narrow phones: the longest names ("Financial Services") stay on one line. */
+@media (max-width: 399px) {
+  .chip-link {
+    gap: 4px;
+  }
+  .chip-name {
+    font-size: 14px;
+    letter-spacing: -0.03em;
   }
 }
 
