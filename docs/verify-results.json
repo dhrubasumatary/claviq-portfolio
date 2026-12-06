@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 951.3000000007451
+      "settledAt": 957.3000000007451
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 26 ms after click"
+    "detail": "first non-transparent canvas frame 24 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 742 ms"
+    "detail": "click to canvas hidden 756 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -95,14 +95,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 57 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 48 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 688,
+      "totalMsFromFirstClick": 675,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 6.199999999254942,
+      "ms": 5.699999999254942,
       "shown": false
     }
   },
@@ -157,12 +157,12 @@
   {
     "id": "A4 first transition paint within 100 ms at 390",
     "pass": true,
-    "detail": "first non-transparent canvas frame 26 ms after click"
+    "detail": "first non-transparent canvas frame 25 ms after click"
   },
   {
     "id": "A5 transition total <= 650 ms at 390",
     "pass": true,
-    "detail": "click to canvas hidden 643 ms"
+    "detail": "click to canvas hidden 642 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 390",
@@ -183,7 +183,7 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 57 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 43 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 4.600000001490116,
+      "ms": 4.699999999254942,
       "shown": false
     }
   },
@@ -219,10 +219,10 @@
     "pass": true,
     "detail": {
       "frames": 45,
-      "mean_ms": 1.81,
-      "max_ms": 5,
+      "mean_ms": 1.66,
+      "max_ms": 4,
       "max_at_frame": 23,
-      "median_ms": 1.5,
+      "median_ms": 1.1,
       "over_6ms": 0,
       "swap_frame_ms": [
         7.6
@@ -249,9 +249,9 @@
         "02 /Real Estate [2px solid (208, 236, 145)]",
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
-        "Email sales@claviq.ai [2px solid (17, 19, 15)]",
-        "Healthcare [2px solid (208, 236, 145)]",
-        "Real Estate [2px solid (208, 236, 145)]"
+        "See the four prototypes [2px solid (208, 236, 145)]",
+        "Talk about your business [2px solid (208, 236, 145)]",
+        "Email sales@claviq.ai [2px solid (17, 19, 15)]"
       ]
     }
   },
@@ -263,20 +263,20 @@
       "stops": [
         "Skip to prototypes [2px solid (208, 236, 145)]",
         "Claviq, back to the top [2px solid (208, 236, 145)]",
-        "sales@claviq.ai [2px solid (208, 236, 145)]",
+        "Menu [2px solid (208, 236, 145)]",
         "See the prototypes [2px solid (208, 236, 145)]",
         "How the Revenue Engine works [2px solid (208, 236, 145)]",
         "01 /Healthcare [2px solid (208, 236, 145)]",
         "02 /Real Estate [2px solid (208, 236, 145)]",
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
+        "See the four prototypes [2px solid (208, 236, 145)]",
+        "Talk about your business [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai [2px solid (17, 19, 15)]",
         "Healthcare [2px solid (208, 236, 145)]",
         "Real Estate [2px solid (208, 236, 145)]",
         "Consumer / D2C [2px solid (208, 236, 145)]",
-        "Financial Services [2px solid (208, 236, 145)]",
-        "Ask for a walkthroughsales@claviq.ai [2px solid (208, 236, 145)]",
-        "Back to top [2px solid (208, 236, 145)]"
+        "Financial Services [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -284,7 +284,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 189.09999999776483,
+      "ms": 188.09999999776483,
       "col": "rgb(92,102,75)"
     }
   },
@@ -292,10 +292,10 @@
     "id": "A16 first-load JS for / (script tags in HTML, gzip)",
     "pass": true,
     "detail": {
-      "totalKB": 147.6,
-      "chunks": 6,
+      "totalKB": 148.4,
+      "chunks": 7,
       "containsGsap": [
-        "3j7bziu6q9d7u.js 10.1KB"
+        "2_h1q9rp86fw7.js 10.9KB"
       ]
     }
   },
@@ -303,15 +303,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 102,
+      "screencastFrames": 105,
       "picked": [
-        "0->-10",
-        "100->107",
-        "200->207",
-        "320->324",
-        "450->457",
-        "600->607",
-        "720->724"
+        "0->6",
+        "100->106",
+        "200->206",
+        "320->306",
+        "450->456",
+        "600->606",
+        "720->722"
       ]
     }
   },
@@ -319,15 +319,15 @@
     "id": "A21 CTA frame strip at 390",
     "pass": true,
     "detail": {
-      "screencastFrames": 119,
+      "screencastFrames": 118,
       "picked": [
-        "0->4",
-        "100->104",
-        "200->204",
-        "320->320",
-        "450->454",
-        "600->604",
-        "720->720"
+        "0->6",
+        "100->106",
+        "200->206",
+        "320->322",
+        "450->456",
+        "600->606",
+        "720->722"
       ]
     }
   }

@@ -1,57 +1,119 @@
-# Before, after and the flax reference
+# Comparison with claviq-flax.vercel.app
 
-Screenshots are first-viewport captures from Playwright Chromium (headless, software rendering) after a 4.5 s settle, taken in one run by `scripts/capture-compare.mjs`. "Before" is commit `747cce4` (start of the polish pass, unchanged). "After" is the current `feat/claviq-nextjs` build served by `next start`. "Flax" is [claviq-flax.vercel.app](https://claviq-flax.vercel.app), captured in the same run. The 390 captures use a touch, mobile viewport at 2x scale.
+Each image pair shows our build on the left and flax on the right, captured in one run by `npm run compare` (`scripts/compare.mjs`, Playwright Chromium, headless, software rendering). Widths are 1440 and 390. Flax is [claviq-flax.vercel.app](https://claviq-flax.vercel.app). The older before/after capture is kept at the end.
 
-## 1440 x 900
+## Scores
+
+| Area | Independent review v2 (1440 / 390) | After fixes in FEAT-007 (1440 / 390) |
+| --- | --- | --- |
+| Hero | BETTER / BETTER | BETTER / BETTER |
+| Cards and mocks | BETTER / BETTER | BETTER / BETTER |
+| Method | EQUAL / EQUAL | EQUAL / EQUAL |
+| Close | BETTER / EQUAL | BETTER / EQUAL |
+| Footer | EQUAL / EQUAL | BETTER / EQUAL |
+| Header | EQUAL / EQUAL | EQUAL / EQUAL |
+| Copy | EQUAL | EQUAL |
+
+The v2 column is from `.agents/tasks/task-claviq-visual-redo/2026-12-06-022556-review.md` (verdict APPROVED, no area WORSE). The right column is our own read after the FEAT-007 changes, which no independent reviewer has seen yet. Treat footer BETTER at 1440 as unconfirmed.
+
+Changes after the v2 review: Method action row and tighter mobile steps, Close h2 at 52px and full-width button at 390, a Menu toggle in the header below 900px, `tabindex="-1"` on `#prototypes` so the skip link moves focus there, and the dither key beside the footer wordmark at 900px and wider.
+
+## Hero
+
+**1440**
+
+![Hero at 1440, ours then flax](screenshots/compare-hero-1440.jpg)
+
+**390**
+
+![Hero at 390, ours then flax](screenshots/compare-hero-390.jpg)
+
+**Verdict: BETTER at 1440, BETTER at 390.** Our key is 560px at 1440 (256px at 390) with the Claviq mark cut into the bow, inside the size cap. The h1 is three lines against flax's four, so the hero is about 77px shorter and the button sits higher at 390. Weak spot: a grey checkerboard fringe on the key's lower-left head.
+
+## Cards and mocks
+
+**1440**
+
+![Cards and mocks at 1440, ours then flax](screenshots/compare-cards-1440.jpg)
+
+**390**
+
+![Cards and mocks at 390, ours then flax](screenshots/compare-cards-390.jpg)
+
+**Verdict: BETTER at 1440, BETTER at 390.** Each industry gets a product screen that matches its category, in 500px wells with titles aligned across rows. Flax shows four text rows in that slot. Cost: the card section is about 3077px tall at 390 against flax's 802px. The four cards still end in the honest label 'Demo link to follow'. We kept it because no demo URLs exist yet, and the hover state still changes the border and the marker.
+
+## Method
+
+**1440**
+
+![Method at 1440, ours then flax](screenshots/compare-method-1440.jpg)
+
+**390**
+
+![Method at 390, ours then flax](screenshots/compare-method-390.jpg)
+
+**Verdict: EQUAL at 1440, EQUAL at 390.** Same structure as flax (three columns, hairlines, lime mono labels, ~33px titles, 16px copy). After review v2 we added a row of two links under the steps ('See the four prototypes', 'Talk about your business'), which removes the dead space and matches flax's 'See the method and commitments' row. At 390 the step titles are 34px and the padding is tighter. It stays EQUAL: flax's paper ground gives better rhythm after the dark cards, and ours is still dark.
+
+## Close
+
+**1440**
+
+![Close at 1440, ours then flax](screenshots/compare-close-1440.jpg)
+
+**390**
+
+![Close at 390, ours then flax](screenshots/compare-close-390.jpg)
+
+**Verdict: BETTER at 1440, EQUAL at 390.** 1440: BETTER. The h2 is 92px on two lines, the band is 444px against 506px, and the lede and button sit in their own columns. 390: EQUAL. The h2 is now 52px (flax 52px) and the button is full width. Flax's copy is longer; ours is shorter and stays in Claviq's voice.
+
+## Footer
+
+**1440**
+
+![Footer at 1440, ours then flax](screenshots/compare-footer-1440.jpg)
+
+**390**
+
+![Footer at 390, ours then flax](screenshots/compare-footer-390.jpg)
+
+**Verdict: BETTER at 1440, EQUAL at 390.** 1440: BETTER, by our own read. Wordmark, rule and lockup line up, the directory links to our own cards, the CTA fills the top right, and the dither key (made from our hero asset) sits beside the wordmark where flax leaves the area empty. 390: EQUAL. The key is hidden on phones, and flax has Privacy, Terms and Sitemap links that we omit because those pages do not exist.
+
+## Header
+
+**1440**
+
+![Header at 1440, ours then flax](screenshots/compare-header-1440.jpg)
+
+**390**
+
+![Header at 390, ours then flax](screenshots/compare-header-390.jpg)
+
+**Verdict: EQUAL at 1440, EQUAL at 390.** 1440: EQUAL (89px both, section labels and email against flax's six nav items). 390: EQUAL. After review v2 the header has a Menu toggle that opens the four section links and the email, closes on Escape and returns focus to the button. It has a text label only; flax adds a hamburger icon.
+
+## Copy
+
+No image pair. `npm run antislop` passes, there are no em or en dashes in `app`, `components` or `lib`, and the page has no invented metrics, clients or testimonials. The copy uses Claviq's own lines: "Find. Win. Keep.", "A better conversation", "Talk about your business". Flax has far more narrative (page height 8087px against 4991px at 1440). We chose not to add a problem narrative with claims we cannot back. Verdict: EQUAL on voice and honesty, shorter on depth.
+
+**Open items.** Method still sits on a dark ground, the four cards have no demo link yet, and the footer has no legal links.
+
+## Lighthouse
+
+`npm run lighthouse` (Lighthouse 12.8.2, simulated throttling), compared with the earlier committed `docs/lighthouse-*.json`.
+
+| Preset | Performance | Accessibility | Best practices | SEO | LCP (simulated) |
+| --- | --- | --- | --- | --- | --- |
+| Mobile before | 99 | 100 | 100 | 60 | 2.1 s |
+| Mobile now | 97 | 100 | 100 | 60 | 2.5 s |
+| Desktop before | 100 | 100 | 100 | 60 | 0.5 s |
+| Desktop now | 100 | 100 | 100 | 60 | 0.5 s |
+
+Mobile performance dropped two points and simulated LCP rose 0.4 s. Observed LCP is 95 ms, and TBT is 30 ms (was 20 ms). Lighthouse now also lists "modern-image-formats" and "image-delivery-insight", probably from the new footer key PNG (`public/key-m.png`, below the fold). We did not investigate further. SEO stays at 60 on purpose: the page is `noindex` for a private client link. CLS is 0.
+
+## Earlier capture (polish pass)
 
 | Before | After | Flax |
 | --- | --- | --- |
 | ![Before at 1440](screenshots/before-1440.jpg) | ![After at 1440](screenshots/after-1440.jpg) | ![Flax at 1440](screenshots/flax-1440.jpg) |
-
-## 390 x 844
-
-| Before | After | Flax |
-| --- | --- | --- |
 | ![Before at 390](screenshots/before-390.jpg) | ![After at 390](screenshots/after-390.jpg) | ![Flax at 390](screenshots/flax-390.jpg) |
 
-## Key, zoomed (640 x 640 px crop at 2x)
-
-| After | Flax |
-| --- | --- |
-| ![After key close-up](screenshots/after-1440-close.jpg) | ![Flax key close-up](screenshots/flax-1440-close.jpg) |
-
-The flax key is a live WebGL object that turns, so its angle differs between captures. The after crop is a static raster with idle pointer tilt.
-
-## What changed in this pass
-
-- Key depth. The flat banded SVG was replaced by a pre-rendered lit raster (`public/key.png`, `public/key-m.png` for phones, made by `npm run gen:key`): bevelled ring and bow, highlight edges, a cast shadow, and fine Bayer dither on the shading. It tilts slightly with the pointer on fine pointers.
-- Opening sequence. A dither veil clears over the hero, then the key, words and chips come in. Measured over three runs: settled at 1233 to 1271 ms (1440) and 1231 to 1265 ms (390), veil gone at about 1066 to 1082 ms. Frame strips: `screenshots/1440-opening-strip.jpg`, `390-opening-strip.jpg`.
-- Grain and marks. Film grain raised to a visible level over the hero, and small "+" registration marks in the hero corners and rules.
-- Headline. Larger, tighter type so the two lines fill more of the left column.
-- Tab, wheel and touch scrolling all work during the opening (see `docs/VERIFICATION.md`).
-
-## Where the after build is stronger than flax
-
-- Honest scope. Flax is a full agency homepage ("Book an AI Revenue Audit", Services, Industries, Insights). This page is a private pitch link for four concepts, and its copy says so: sample data, links shared on request, no invented metrics or clients.
-- Mobile first viewport. At 390 the headline, lead and CTA fit above the fold in our build (`screenshots/after-390.jpg`). Compare `screenshots/flax-390.jpg` for flax.
-- Opening length. Ours settles in about 1.2 s. The flax sequence is about 3.3 s (earlier observation, not re-timed in this pass).
-- Key finish at close range. In the crops above, our key has a clean silhouette, dithered bevels in four palette tones and a dithered cast shadow. The flax key is coarse square cells.
-- Measured lab performance. First-load JS 147.6 KB gzip, CLS 0, Lighthouse mobile Performance 99 and Accessibility 100. Lighthouse was not run on flax, so this is not a head-to-head number.
-- Reduced motion and keyboard paths are verified (A10, A11, A17).
-
-## Where flax is still stronger
-
-- Real 3D. The flax key is a WebGL object that rotates and is dithered live, so it has true parallax and changing light. Ours is a single pre-rendered image with a small pointer tilt. It looks dimensional but it is not 3D, and it will read as a picture to anyone who moves the mouse a lot.
-- Sequence. Flax runs a 3.3 s sequence with a keyhole fill. Ours is a 1.2 to 1.5 s dither veil. That is a deliberate choice for a pitch link, but it is less theatrical.
-- Headline scale. Flax uses four very large lines. Ours is two lines, still with empty space below the CTA at 1440.
-- Texture. Both have visible grain and "+" marks in the hero. I did not measure grain strength on flax, so I do not rank them.
-- Navigation. Flax has dropdown menus and a mobile menu button. Ours is a mono index (hidden at 390) and an email link.
-- Style match. Flax's coarse dither is the look the reference brief points to. Ours has finer cells and is more like a rendered object, which some viewers will prefer and others will find less on brand.
-
-## Remaining weaknesses in the after build
-
-- Lighthouse mobile LCP 2.11 s under simulated throttling (gate 1.7 s). With throttling applied for real (`LH_THROTTLING=devtools`) it is 1.60 s. See A15 in `docs/VERIFICATION.md`.
-- Dither transition worst frame 9.7 ms against a 6 ms gate (mean 1.72 ms passes).
-- SEO score 60 because the page is `noindex` on purpose.
-- All timings are headless software rendering. Nothing is deployed and no real phone or laptop GPU was tested.
-- Cards have no live links yet. They show "Demo link shared on request" until the client sends URLs.
+These are from commit `747cce4` and the polish pass, and predate the visual redo. The current site is the left side of the compare images above.

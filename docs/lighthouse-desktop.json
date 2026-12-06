@@ -1,7 +1,7 @@
 {
   "preset": "desktop",
   "throttling": "simulate",
-  "fetchTime": "2026-12-06T00:12:12.907Z",
+  "fetchTime": "2026-12-06T02:33:48.638Z",
   "lighthouseVersion": "12.8.2",
   "scores": {
     "performance": 100,
@@ -17,13 +17,13 @@
     "speed-index": "0.3 s"
   },
   "numeric": {
-    "lcpMs": 538,
-    "observedLcpMs": 87,
+    "lcpMs": 537,
+    "observedLcpMs": 114,
     "cls": 0
   },
   "failedAudits": [
     "unused-javascript: Reduce unused JavaScript",
-    "uses-responsive-images: Properly size images",
+    "modern-image-formats: Serve images in next-gen formats",
     "legacy-javascript: Avoid serving legacy JavaScript to modern browsers",
     "is-crawlable: Page is blocked from indexing",
     "image-delivery-insight: Improve image delivery",
