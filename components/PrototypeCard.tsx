@@ -14,7 +14,6 @@ export function PrototypeCard({ p }: { p: Prototype }) {
   const body = (
     <>
       <div className="preview" data-preview>
-        <span className="mono preview-tag">Illustrative</span>
         {p.preview && p.previewSize ? (
           <Image src={p.preview} alt="" width={p.previewSize.width} height={p.previewSize.height} className="preview-img" />
         ) : (
@@ -38,7 +37,7 @@ export function PrototypeCard({ p }: { p: Prototype }) {
         ) : (
           <span className="mono-ui card-soon">
             <span className="card-soon-mark" aria-hidden="true" />
-            Demo link shared on request
+            Demo link to follow
           </span>
         )}
       </div>
