@@ -1,6 +1,7 @@
 // Captures after/flax first-viewport shots (4.5 s settle) and key close crops into docs/screenshots.
 // Usage: VERIFY_PW=... node scripts/capture-compare.mjs  (needs `next start` on :3100; flax needs network)
-const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const OUT = 'docs/screenshots';
 const b = await chromium.launch();

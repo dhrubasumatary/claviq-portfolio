@@ -1,7 +1,8 @@
 // A18 and A20 (arrow): needs a build where the first card has a url. Usage:
 //   set `url` of the first entry in lib/prototypes.ts, `npm run build`, `node scripts/verify-live-card.mjs`, then revert and rebuild.
 import { spawn } from 'node:child_process';
-const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const server = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', '3101'], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, stdio: 'ignore' });

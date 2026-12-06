@@ -1,12 +1,13 @@
 // Real-browser verification of PLAN.md section 12 (A2 to A13, A17, A18, A20, A21).
 // Usage: npm run build && node scripts/verify.mjs
 // Starts `next start` on port 3100 itself, runs Playwright Chromium, writes docs/verify-results.json
-// and docs/screenshots/. Playwright is resolved from VERIFY_PW or the sandbox scratch dir.
+// and docs/screenshots/. Playwright is resolved from VERIFY_PW.
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
-const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const PORT = process.env.VERIFY_PORT || '3100';
 const BASE = `http://localhost:${PORT}`;
@@ -23,6 +24,8 @@ const server = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', 
   env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
   stdio: 'ignore',
 });
+// Any exception below still ends the process, so this frees the port for the next run.
+process.on('exit', () => server.kill());
 for (let i = 0; i < 60; i++) {
   try { if ((await fetch(BASE)).ok) break; } catch {}
   await sleep(500);
@@ -286,6 +289,7 @@ for (const w of [1440, 390]) {
     window.__paint = [];
     let cur = 0;
     let inRaf = false;
+    window.__lastY = scrollY;
     const raf = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = (cb) => raf((t) => { cur = performance.now(); inRaf = true; try { cb(t); } finally { inRaf = false; } });
     const orig = CanvasRenderingContext2D.prototype.putImageData;
@@ -320,7 +324,7 @@ for (const w of [1440, 390]) {
   const mean = a.reduce((x, y) => x + y, 0) / (n || 1);
   const max = Math.max(...a, 0);
   rec('A9 dither paint cost at 4x CPU throttle (1440x900)', n >= 20 && mean <= 2 && max <= 6,
-    { frames: paintOnly.length, mean_ms: +mean.toFixed(2), max_ms: +max.toFixed(2), max_at_frame: a.indexOf(max), median_ms: +[...a].sort((x, y) => x - y)[n >> 1].toFixed(2), over_6ms: a.filter((v) => v > 6).length, swap_frame_ms: swapFrames, note: 'measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering' });
+    { frames: paintOnly.length, mean_ms: +mean.toFixed(2), max_ms: +max.toFixed(2), max_at_frame: a.indexOf(max), median_ms: +([...a].sort((x, y) => x - y)[n >> 1] ?? 0).toFixed(2), over_6ms: a.filter((v) => v > 6).length, swap_frame_ms: swapFrames, note: 'measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering' });
   await ctx.close();
 }
 

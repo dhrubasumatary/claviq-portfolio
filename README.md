@@ -22,7 +22,7 @@ npm run dev        # http://localhost:3000
 npm run build && npm run start
 npm run verify     # lint + typecheck + antislop copy/style checks
 # Browser checks need Playwright (not a dependency): VERIFY_PW=/path/to/playwright/index.mjs npm run verify:browser
-# Lighthouse: VERIFY_PW=/path/to/pw-dir npm run lighthouse  (add LH_THROTTLING=devtools for applied throttling)
+# Lighthouse: VERIFY_PW=/path/to/playwright/index.mjs npm run lighthouse  (also needs the lighthouse CLI beside it in node_modules/.bin)  (add LH_THROTTLING=devtools for applied throttling)
 ```
 
 ## Fill in a card

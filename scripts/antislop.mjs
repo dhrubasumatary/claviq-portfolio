@@ -14,15 +14,16 @@ for (const r of roots) (function walk(d) {
 
 const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
 const checks = [
-  ['gradient', /(linear|radial|conic)-gradient/i],
+  ['gradient', /(linear|radial|conic)-gradient|\bbg-(linear|radial|conic|gradient)\b/i],
   ['box-shadow', /box-shadow\s*:(?!\s*none)[^;}]+/i],
+  ['tailwind shadow utility', /className=["'`][^"'`]*\bshadow(?!-none)\b/],
   ['backdrop-filter', /backdrop-filter/i],
   ['non-zero border-radius', /border-radius\s*:(?!\s*0(px)?\s*[;}!])[^;}]+/i],
   ['em dash', /\u2014/],
   ['emoji', emoji],
   ['href="#"', /href=["']#["']/],
   ['GovTech', /govtech/i],
-  ['tailwind rounded utility', /className=["'`][^"'`]*\brounded(-|\b)/],
+  ['tailwind rounded utility', /className=["'`][^"'`]*\brounded(?!-none\b)(-|\b)/],
   ['drop-shadow', /drop-shadow/i],
   ['overclaim phrase', /working (demo|prototype|claviq)|opens as a|fully functional|production[- ]ready|proven|guaranteed|exclusively/i],
   ['invented metric (percent or multiplier)', />\s*[^<>{}]*\b\d+(\.\d+)?\s?(%|x)\s*[^<>]*</],

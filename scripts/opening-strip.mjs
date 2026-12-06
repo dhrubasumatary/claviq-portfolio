@@ -1,7 +1,8 @@
 // Captures the hero opening as a frame strip and measures time to settled.
 // Usage: VERIFY_PW=... node scripts/opening-strip.mjs   (needs `next start` on VERIFY_PORT, default 3100)
 import { writeFile } from 'node:fs/promises';
-const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const BASE = `http://localhost:${process.env.VERIFY_PORT || '3100'}`;
 const VP = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };

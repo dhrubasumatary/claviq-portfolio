@@ -2,7 +2,8 @@
 // Usage: next start -p 3000, then `npm run compare` (flax needs network).
 // Env: OURS (default http://localhost:3000), OUT (default docs/screenshots), AREAS (comma list), VERIFY_PW.
 import { mkdirSync } from 'node:fs';
-const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const PW = process.env.VERIFY_PW;
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
 const { chromium } = await import(PW);
 const OURS = process.env.OURS || 'http://localhost:3000/';
 const FLAX = 'https://claviq-flax.vercel.app/';
@@ -17,7 +18,9 @@ const areas = {
   header: ['header.site-header', 'header.site-header'],
 };
 const widths = { 1440: { viewport: { width: 1440, height: 900 } }, 390: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } };
-const only = process.env.AREAS ? process.env.AREAS.split(',') : Object.keys(areas);
+const only = process.env.AREAS ? process.env.AREAS.split(',').map((a) => a.trim()).filter(Boolean) : Object.keys(areas);
+const bad = only.filter((a) => !(a in areas));
+if (bad.length) throw new Error(`Unknown AREAS: ${bad.join(', ')}. Known: ${Object.keys(areas).join(', ')}`);
 mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch();
 

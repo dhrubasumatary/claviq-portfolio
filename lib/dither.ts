@@ -59,7 +59,6 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
       for (let x = 0; x < w; x++) {
         const i = y * w + x;
         base[i] = 0.5 * BAYER8[(y & 7) * 8 + (x & 7)] + (0.5 * Math.hypot(x - ox, y - oy)) / maxDist;
-        spr[i] = ((x * 73856093) ^ (y * 19349663)) % 24 === 0 ? 1 : 0;
       }
     }
   }
@@ -73,6 +72,7 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
     px = new Uint32Array(img.data.buffer);
     base = new Float32Array(w * h);
     spr = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) spr[y * w + x] = ((x * 73856093) ^ (y * 19349663)) % 24 === 0 ? 1 : 0;
     build();
   }
 
@@ -98,7 +98,7 @@ export function createDither(canvas: HTMLCanvasElement): Dither | null {
         const q = 1 - p;
         for (let i = 0; i < n; i++) {
           const g = base[i];
-          px[i] = g >= q ? (spr[i] && g - LIME_SHIFT >= q ? b : a) : 0;
+          px[i] = g >= q ? a : 0; // lime sprinkle shows on the cover only
         }
       }
       ctx.putImageData(img, 0, 0);

@@ -3,15 +3,20 @@
 // so Playwright launches Chromium with a debugging port and Lighthouse attaches with --port.
 import { spawn } from 'node:child_process';
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
 import { homedir } from 'node:os';
 
-const PWDIR = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw';
-const { chromium } = await import(join(PWDIR, 'node_modules/playwright/index.mjs'));
+const PW = process.env.VERIFY_PW; // path to playwright/index.mjs, same as the other scripts
+if (!PW) throw new Error('Set VERIFY_PW to the path of playwright/index.mjs');
+const PWDIR = resolve(dirname(PW), '../..'); // the install dir that also holds node_modules/.bin/lighthouse
+const { chromium } = await import(PW);
 const PORT = '3100';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const server = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', PORT], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, stdio: 'ignore' });
-for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${PORT}`)).ok) break; } catch {} await sleep(500); }
+const server = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', PORT], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }, stdio: 'inherit' });
+process.on('exit', () => server.kill()); // free the port even if a later step throws
+let ready = false;
+for (let i = 0; i < 60 && !ready; i++) { try { ready = (await fetch(`http://localhost:${PORT}`)).ok; } catch {} if (!ready) await sleep(500); }
+if (!ready) throw new Error(`next start did not become reachable on :${PORT} within 30 s`);
 
 const base = join(homedir(), '.cache/ms-playwright');
 const dir = (await readdir(base)).find((d) => /^chromium-\d+$/.test(d));
