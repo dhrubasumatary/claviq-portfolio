@@ -1,9 +1,9 @@
 import { SplitWords } from "./SplitWords";
 
 const STEPS = [
-  { n: "/01 Find", h: "Be the answer.", t: "Show up when the right buyer asks." },
-  { n: "/02 Win", h: "Reply and follow up.", t: "Every enquiry gets a reply and a next step." },
-  { n: "/03 Keep", h: "Bring them back.", t: "Give past customers a reason to return." },
+  { n: "/01 Find", h: "Be the answer.", t: "Show up when the right buyer asks.", a: "Dentist open Saturday?", b: "Your clinic is the answer" },
+  { n: "/02 Win", h: "Reply and follow up.", t: "Every enquiry gets a reply and a next step.", a: "Is the flat still available?", b: "Reply sent, viewing offered" },
+  { n: "/03 Keep", h: "Bring them back.", t: "Give past customers a reason to return.", a: "Last visit in March", b: "Reminder sent, slot held" },
 ];
 
 export function Method() {
@@ -22,6 +22,12 @@ export function Method() {
               <span className="mono step-n">{s.n}</span>
               <h3 className="step-h">{s.h}</h3>
               <p className="step-t">{s.t}</p>
+              <dl className="step-ex mono">
+                <dt>Sample in</dt>
+                <dd>{s.a}</dd>
+                <dt>Sample out</dt>
+                <dd className="step-out">{s.b}</dd>
+              </dl>
             </li>
           ))}
         </ol>
