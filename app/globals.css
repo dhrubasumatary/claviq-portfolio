@@ -688,9 +688,16 @@ html[data-intro] .hero-mark::after {
   border-top: 1px solid var(--rule);
 }
 
+.chips li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 900px) {
   .chips ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .chips li:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
@@ -1362,6 +1369,78 @@ html[data-intro] .hero-mark::after {
   margin-top: 4px;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
+}
+
+/* Service desk (Government) */
+.docs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--ink);
+}
+
+.doc {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc:last-child {
+  border-bottom: 0;
+}
+
+.doc-box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--muted);
+}
+
+.doc-box-on {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.doc-name {
+  color: var(--paper);
+}
+
+.doc-state {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Five cards: two columns, and the fifth spans both as a wide card (well left, copy right) so no card is orphaned */
+@media (min-width: 900px) {
+  .cards > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .cards > li:last-child:nth-child(odd) .card:not(.card-live),
+  .cards > li:last-child:nth-child(odd) .card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(24px, 3vw, 48px);
+  }
+  .cards > li:last-child:nth-child(odd) .preview {
+    grid-row: 1 / span 2;
+  }
+  .cards > li:last-child:nth-child(odd) .card-body {
+    align-self: end;
+    padding: 0 0 24px;
+  }
+  .cards > li:last-child:nth-child(odd) .card-action {
+    margin-top: 0;
+  }
 }
 
 /* Card hover, pointer only and off under reduced motion: one state moves forward */

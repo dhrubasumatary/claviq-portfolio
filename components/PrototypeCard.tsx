@@ -5,8 +5,9 @@ import { RecallMock } from "./mocks/RecallMock";
 import { EnquiryMock } from "./mocks/EnquiryMock";
 import { ReorderMock } from "./mocks/ReorderMock";
 import { PipelineMock } from "./mocks/PipelineMock";
+import { ServiceDeskMock } from "./mocks/ServiceDeskMock";
 
-const MOCKS = { recall: RecallMock, enquiry: EnquiryMock, reorder: ReorderMock, pipeline: PipelineMock };
+const MOCKS = { recall: RecallMock, enquiry: EnquiryMock, reorder: ReorderMock, pipeline: PipelineMock, desk: ServiceDeskMock };
 
 export function PrototypeCard({ p }: { p: Prototype }) {
   const Mock = MOCKS[p.mock];

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** App window chrome shared by the four sample mocks. Decorative: the card title and copy carry the meaning. */
+/** App window chrome shared by the sample mocks. Decorative: the card title and copy carry the meaning. */
 export function MockWindow({ app, children }: { app: string; children: ReactNode }) {
   return (
     <div className="win">

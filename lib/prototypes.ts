@@ -1,16 +1,16 @@
 /**
- * The four prototype cards. Edit this file to go live:
+ * The five prototype cards. Edit this file to go live:
  *   url:     "" until the demo is live, then an absolute https:// URL. The card becomes a link.
  *   preview: "" to show the built-in sample mock, or "/previews/<file>.png" (file in public/previews/).
  * Everything else on the page reads from here. The order below is the order on the page.
  */
 
-export type PrototypeId = "healthcare" | "real-estate" | "consumer-d2c" | "financial-services";
-export type MockKind = "recall" | "enquiry" | "reorder" | "pipeline";
+export type PrototypeId = "healthcare" | "real-estate" | "consumer-d2c" | "financial-services" | "government";
+export type MockKind = "recall" | "enquiry" | "reorder" | "pipeline" | "desk";
 
 export interface Prototype {
   id: PrototypeId;
-  index: "01" | "02" | "03" | "04";
+  index: "01" | "02" | "03" | "04" | "05";
   industry: string;
   valueProp: string;
   url: string;
@@ -57,13 +57,22 @@ export const prototypes: Prototype[] = [
     preview: "",
     mock: "pipeline",
   },
+  {
+    id: "government",
+    index: "05",
+    industry: "Government",
+    valueProp: "Answers service requests and lists the documents needed.",
+    url: "",
+    preview: "",
+    mock: "desk",
+  },
 ];
 
-const IDS: PrototypeId[] = ["healthcare", "real-estate", "consumer-d2c", "financial-services"];
+const IDS: PrototypeId[] = ["healthcare", "real-estate", "consumer-d2c", "financial-services", "government"];
 
 /** Fails `next build` if the data drifts from the contract. */
 function validate(list: Prototype[]) {
-  if (list.length !== 4) throw new Error(`Expected exactly 4 prototypes, got ${list.length}`);
+  if (list.length !== 5) throw new Error(`Expected exactly 5 prototypes, got ${list.length}`);
   list.forEach((p, i) => {
     if (p.id !== IDS[i]) throw new Error(`Prototype ${i + 1} must be "${IDS[i]}", got "${p.id}"`);
     if (p.index !== String(i + 1).padStart(2, "0")) throw new Error(`${p.id}: index must match position, expected "${String(i + 1).padStart(2, "0")}"`);

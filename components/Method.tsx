@@ -29,7 +29,7 @@ export function Method() {
         </ol>
         <div className="method-actions" data-reveal="up">
           <TransitionLink className="method-link" href="/#prototypes" short>
-            <span>See the four prototypes</span>
+            <span>See the prototypes</span>
             <Arrow />
           </TransitionLink>
           <a className="method-link" href="mailto:sales@claviq.ai">

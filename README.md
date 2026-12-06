@@ -27,12 +27,12 @@ npm run verify     # lint + typecheck + antislop copy/style checks
 
 ## Fill in a card
 
-Everything on the page reads from one file: [`lib/prototypes.ts`](lib/prototypes.ts). Each of the four entries has:
+Everything on the page reads from one file: [`lib/prototypes.ts`](lib/prototypes.ts). Each of the five entries has:
 
 - `url`: leave `""` until the demo is live. Set an absolute `https://` URL and the whole card becomes a link that opens in a new tab.
 - `preview`: leave `""` to show the built-in sample mock. To use a screenshot, put the file in `public/previews/` (for example `public/previews/healthcare.png`), set `preview: "/previews/healthcare.png"` and set `previewSize: { width, height }` to the image's pixel size (16:10 works best).
 
-The build fails if there are not exactly four cards, if the order changes, if a `url` is not `https://`, or if a `preview` is not under `/previews/`.
+The build fails if there are not exactly five cards, if the order changes, if a `url` is not `https://`, or if a `preview` is not under `/previews/`.
 
 ## Motion
 

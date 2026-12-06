@@ -15,7 +15,7 @@ export function Hero() {
             </h1>
             <HeroMark />
             <p className="lead hero-lead">
-              Four early builds of the Claviq Revenue Engine, one per industry. Each one answers, follows up or brings a
+              Five early builds of the Claviq Revenue Engine, one per industry. Each one answers, follows up or brings a
               customer back. Shown with sample data.
             </p>
             <div className="hero-actions">

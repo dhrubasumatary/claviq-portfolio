@@ -23,7 +23,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Claviq | Find. Win. Keep.",
-  description: "Early Claviq Revenue Engine prototypes for four industries, shown with sample data. AI for revenue growth.",
+  description: "Early Claviq Revenue Engine prototypes for five industries, shown with sample data. AI for revenue growth.",
   robots: { index: false, follow: false },
 };
 
