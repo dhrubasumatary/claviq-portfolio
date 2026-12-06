@@ -63,18 +63,18 @@
     "detail": {
       "inHtml": true,
       "minOpacity": 1,
-      "settledAt": 993.3999999985099
+      "settledAt": 950.4000000022352
     }
   },
   {
     "id": "A4 first transition paint within 100 ms at 1440",
     "pass": true,
-    "detail": "first non-transparent canvas frame 23 ms after click"
+    "detail": "first non-transparent canvas frame 24 ms after click"
   },
   {
     "id": "A5 transition total <= 800 ms at 1440",
     "pass": true,
-    "detail": "click to canvas hidden 756 ms"
+    "detail": "click to canvas hidden 740 ms"
   },
   {
     "id": "A6 html never overflow:hidden at 1440",
@@ -95,7 +95,7 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 1440",
     "pass": true,
-    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 59 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 1440",
@@ -110,7 +110,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 1440",
     "pass": true,
     "detail": {
-      "ms": 5.100000001490116,
+      "ms": 5.200000002980232,
       "shown": false
     }
   },
@@ -183,14 +183,14 @@
   {
     "id": "A6 wheel at 150 ms changes scroll or skips within 100 ms at 390",
     "pass": true,
-    "detail": "response 56 ms after wheel dispatch (includes Playwright round trip)"
+    "detail": "response 59 ms after wheel dispatch (includes Playwright round trip)"
   },
   {
     "id": "A8 second click does not queue at 390",
     "pass": true,
     "detail": {
       "completed": "1",
-      "totalMsFromFirstClick": 575,
+      "totalMsFromFirstClick": 606,
       "note": "total includes the 80 ms click gap and Playwright round trips"
     }
   },
@@ -198,7 +198,7 @@
     "id": "A10 keyboard Enter lands with focus in <= 200 ms, no canvas at 390",
     "pass": true,
     "detail": {
-      "ms": 7.5,
+      "ms": 4.5,
       "shown": false
     }
   },
@@ -216,16 +216,16 @@
   },
   {
     "id": "A9 dither paint cost at 4x CPU throttle (1440x900)",
-    "pass": true,
+    "pass": false,
     "detail": {
       "frames": 44,
-      "mean_ms": 1.84,
-      "max_ms": 5.6,
-      "max_at_frame": 36,
-      "median_ms": 1.9,
-      "over_6ms": 0,
+      "mean_ms": 1.92,
+      "max_ms": 9.1,
+      "max_at_frame": 23,
+      "median_ms": 1.2,
+      "over_6ms": 1,
       "swap_frame_ms": [
-        7.6
+        7.5
       ],
       "note": "measured from rAF callback start to end of putImageData (includes GSAP tick overhead); the frame that also scrolls the page is reported separately; headless software rendering"
     }
@@ -234,7 +234,7 @@
     "id": "A17 tab order and 2 px outlines at 1440",
     "pass": true,
     "detail": {
-      "count": 15,
+      "count": 16,
       "stops": [
         "Skip to prototypes [2px solid (208, 236, 145)]",
         "Claviq, back to the top [2px solid (208, 236, 145)]",
@@ -250,7 +250,8 @@
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai↗ [2px solid (17, 19, 15)]",
-        "sales@claviq.ai [2px solid (208, 236, 145)]"
+        "Healthcare [2px solid (208, 236, 145)]",
+        "Real Estate [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -258,7 +259,7 @@
     "id": "A17 tab order and 2 px outlines at 390",
     "pass": true,
     "detail": {
-      "count": 11,
+      "count": 16,
       "stops": [
         "Skip to prototypes [2px solid (208, 236, 145)]",
         "Claviq, back to the top [2px solid (208, 236, 145)]",
@@ -270,7 +271,12 @@
         "03 /Consumer / D2C [2px solid (208, 236, 145)]",
         "04 /Financial Services [2px solid (208, 236, 145)]",
         "Email sales@claviq.ai↗ [2px solid (17, 19, 15)]",
-        "sales@claviq.ai [2px solid (208, 236, 145)]"
+        "Healthcare [2px solid (208, 236, 145)]",
+        "Real Estate [2px solid (208, 236, 145)]",
+        "Consumer / D2C [2px solid (208, 236, 145)]",
+        "Financial Services [2px solid (208, 236, 145)]",
+        "Email sales@claviq.ai [2px solid (208, 236, 145)]",
+        "Back to top ↑ [2px solid (208, 236, 145)]"
       ]
     }
   },
@@ -278,7 +284,7 @@
     "id": "A20 card border reaches rgb(92,102,75) within 250 ms (real pointer, 1440)",
     "pass": true,
     "detail": {
-      "ms": 196.69999999925494,
+      "ms": 186.30000000074506,
       "col": "rgb(92,102,75)"
     }
   },
@@ -297,15 +303,15 @@
     "id": "A21 CTA frame strip at 1440",
     "pass": true,
     "detail": {
-      "screencastFrames": 122,
+      "screencastFrames": 101,
       "picked": [
-        "0->6",
-        "100->106",
-        "200->206",
-        "320->323",
-        "450->456",
-        "600->606",
-        "720->723"
+        "0->8",
+        "100->108",
+        "200->208",
+        "320->308",
+        "450->458",
+        "600->608",
+        "720->725"
       ]
     }
   },
@@ -315,13 +321,13 @@
     "detail": {
       "screencastFrames": 118,
       "picked": [
-        "0->6",
-        "100->106",
-        "200->206",
-        "320->323",
-        "450->456",
-        "600->606",
-        "720->723"
+        "0->-5",
+        "100->95",
+        "200->195",
+        "320->328",
+        "450->445",
+        "600->594",
+        "720->728"
       ]
     }
   }
