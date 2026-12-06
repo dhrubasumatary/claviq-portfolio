@@ -1,0 +1,65 @@
+// Side-by-side compare: ours (left) vs claviq-flax (right), per area and width.
+// Usage: next start -p 3000, then `npm run compare` (flax needs network).
+// Env: OURS (default http://localhost:3000), OUT (default docs/screenshots), AREAS (comma list), VERIFY_PW.
+import { mkdirSync } from 'node:fs';
+const PW = process.env.VERIFY_PW || '/projects/sandbox/.scratch/pw/node_modules/playwright/index.mjs';
+const { chromium } = await import(PW);
+const OURS = process.env.OURS || 'http://localhost:3000/';
+const FLAX = 'https://claviq-flax.vercel.app/';
+const OUT = process.env.OUT || 'docs/screenshots';
+const MAX_H = 1400; // css px, caps tall regions so the JPEG stays readable
+const areas = {
+  hero: ['#intro', '.hero'],
+  cards: ['#prototypes', '#industries'],
+  method: ['#method', '#how-we-work'],
+  close: ['#contact', '.closing-band'],
+  footer: ['footer.site-footer', 'footer.site-footer'],
+  header: ['header.site-header', 'header.site-header'],
+};
+const widths = { 1440: { viewport: { width: 1440, height: 900 } }, 390: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } };
+const only = process.env.AREAS ? process.env.AREAS.split(',') : Object.keys(areas);
+mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch();
+
+async function shoot(url, sel, w) {
+  const ctx = await b.newContext(widths[w]);
+  const p = await ctx.newPage();
+  await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await p.waitForTimeout(3000);
+  // walk the page so scroll-triggered reveals fire, then return to the target
+  const total = await p.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < total; y += 500) { await p.evaluate((v) => window.scrollTo(0, v), y); await p.waitForTimeout(90); }
+  if (!sel.includes('header')) await p.addStyleTag({ content: 'header.site-header{visibility:hidden!important}a[href^="#"][class*="skip"],.skip,.skip-link{display:none!important}' });
+  const loc = p.locator(sel).first();
+  await loc.scrollIntoViewIfNeeded();
+  await p.waitForTimeout(1500);
+  const box = await loc.boundingBox();
+  let buf;
+  if (sel.includes('header')) {
+    await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(800);
+    buf = await p.screenshot({ type: 'png', clip: { x: 0, y: 0, width: widths[w].viewport.width, height: Math.round((await loc.boundingBox()).height) } });
+  } else {
+    const abs = await p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { y: r.top + scrollY, h: r.height }; }, sel);
+    buf = await p.screenshot({ type: 'png', fullPage: true, clip: { x: 0, y: abs.y, width: widths[w].viewport.width, height: Math.min(abs.h, MAX_H) } });
+  }
+  await ctx.close();
+  return { src: 'data:image/png;base64,' + buf.toString('base64'), h: box.height };
+}
+
+for (const w of Object.keys(widths)) for (const name of only) {
+  const [o, f] = areas[name];
+  const [a, c] = [await shoot(OURS, o, w), await shoot(FLAX, f, w)];
+  const ctx = await b.newContext({ viewport: { width: Number(w) * 2 + 8, height: 400 } });
+  const p = await ctx.newPage();
+  await p.setContent(`<style>body{margin:0;background:#444;display:flex;gap:8px;align-items:flex-start}
+  figure{margin:0;position:relative;width:${w}px}img{display:block;width:${w}px}
+  figcaption{position:absolute;bottom:6px;right:6px;background:#11130f;color:#d0ec91;outline:1px solid #d0ec91;font:11px/1 monospace;padding:4px 6px;z-index:2}</style>
+  <figure><figcaption>OURS ${name} ${w} (${Math.round(a.h)}px)</figcaption><img src="${a.src}"></figure>
+  <figure><figcaption>FLAX ${name} ${w} (${Math.round(c.h)}px)</figcaption><img src="${c.src}"></figure>`);
+  await p.waitForLoadState('load');
+  await p.waitForTimeout(200);
+  await p.screenshot({ path: `${OUT}/compare-${name}-${w}.jpg`, type: 'jpeg', quality: 80, fullPage: true });
+  await ctx.close();
+  console.log('wrote', `${OUT}/compare-${name}-${w}.jpg`);
+}
+await b.close();
