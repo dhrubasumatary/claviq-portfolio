@@ -745,18 +745,9 @@ html[data-intro] .hero-mark::after {
   grid-column: 1 / -1;
 }
 
-.section-note {
-  grid-column: 1 / -1;
-  max-width: 340px;
-}
-
 @media (min-width: 900px) {
   .section-head .h2 {
     grid-column: 1 / 6;
-  }
-  .section-note {
-    grid-column: 6 / -1;
-    justify-self: end;
   }
 }
 
@@ -771,12 +762,6 @@ html[data-intro] .hero-mark::after {
 
 .showcase .mono {
   color: var(--mono-paper);
-}
-
-.section-note {
-  color: var(--mono-paper);
-  font-size: 15px;
-  line-height: 1.5;
 }
 
 .cards {
@@ -2036,9 +2021,6 @@ html[data-intro] .hero-mark::after {
 @media (min-width: 900px) {
   .section-head .h2 {
     grid-column: 1 / 9;
-  }
-  .section-note {
-    grid-column: 9 / -1;
   }
 }
 

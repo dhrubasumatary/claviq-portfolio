@@ -11,9 +11,6 @@ export function Showcase() {
           <h2 id="prototypes-title" className="h2" data-reveal="words">
             <SplitWords text="See it in your industry." />
           </h2>
-          <p className="section-note" data-reveal="up">
-            Sample data throughout. Live demos to follow.
-          </p>
         </header>
         <CardsRow>
           {prototypes.map((p) => (
