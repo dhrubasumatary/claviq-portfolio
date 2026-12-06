@@ -40,7 +40,9 @@ Changes after the v2 review: Method action row and tighter mobile steps, Close h
 
 ![Cards and mocks at 390, ours then flax](screenshots/compare-cards-390.jpg)
 
-**Verdict: BETTER at 1440, BETTER at 390.** Each industry gets a product screen that matches its category, in 500px wells with titles aligned across rows. Flax shows four text rows in that slot. Cost: the card section is about 3077px tall at 390 against flax's 802px. The four cards still end in the label 'Demo on request'. We kept it because no demo URLs exist yet, and the hover state still changes the border and the marker.
+**Verdict: BETTER at 1440, BETTER at 390.** Each of the five industries gets a product screen that matches its category, in 500px wells with titles aligned across rows, and each plays a 4 to 5.5 s live demo on first scroll-in from its own sample data (recall sent, patient replies, slot booked; enquiry, typed reply, viewing requested; WhatsApp reorder; card moves to Meeting set; request answered, documents checked, routed). Flax shows text rows in that slot. The demo plays once, ends in the exact static markup (checked at 1440, 390 and 360), keeps its height while playing, and is skipped under reduced motion and without JS. A six-frame sequence is in `screenshots/1440-demo-enquiry-strip.jpg` and `screenshots/390-demo-enquiry-strip.jpg`.
+
+**Where we are not better than flax.** The cards section is about 3734px tall at 390 against flax's 802px, so a visitor scrolls far more to reach the close. Flax's industry list is faster to scan. The cards still end in 'Demo on request' because no demo URLs exist, and a demo that plays inside a sample window is still not a working product. The animation is one more moving thing while reading. If a scroll jumps straight to a card (anchor or transition), the mock is visible for about one frame in its final state before the demo arms and restarts it.
 
 ## Method
 

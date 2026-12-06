@@ -35,6 +35,12 @@ async function shoot(url, sel, w) {
   if (!sel.includes('header')) await p.addStyleTag({ content: 'header.site-header{visibility:hidden!important}a[href^="#"][class*="skip"],.skip,.skip-link{display:none!important}' });
   const loc = p.locator(sel).first();
   await loc.scrollIntoViewIfNeeded();
+  if (sel === '#prototypes') {
+    // Our card mocks play a live demo of about 5.5 s on first scroll-in. Bring each card into view, then wait for the settled state.
+    for (let i = 0; i < 5; i++) { await p.locator('.mock').nth(i).evaluate((e) => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(700); }
+    await p.waitForTimeout(6500);
+    await loc.scrollIntoViewIfNeeded();
+  }
   await p.waitForTimeout(1500);
   const box = await loc.boundingBox();
   let buf;

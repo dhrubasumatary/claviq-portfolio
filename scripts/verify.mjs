@@ -32,7 +32,7 @@ for (let i = 0; i < 60; i++) {
 }
 
 const browser = await chromium.launch();
-const VP = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
+const VP = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 }, 360: { width: 360, height: 780 } };
 
 async function open(w, opts = {}, url = '/') {
   const ctx = await browser.newContext({ viewport: VP[w], ...opts });
@@ -217,7 +217,7 @@ for (const w of [1440, 390]) {
   await page.waitForTimeout(700);
   const a11 = await page.evaluate(() => {
     const hidden = [...document.querySelectorAll('main *, footer *')].filter((el) => {
-      if (!el.textContent.trim() || el.closest('.sr-only') || el.classList.contains('sr-only') || el.closest('.flip-b')) return false; // .flip-b is the hover-only state of a chip, shown on card hover
+      if (!el.textContent.trim() || el.closest('.sr-only') || el.classList.contains('sr-only') || el.closest('.flip-b, .cs:not(.cs-on)')) return false; // .flip-b is the hover-only state of a chip; .cs states are the stacked inactive states of a chip
       let n = el;
       while (n && n !== document.body) { if (parseFloat(getComputedStyle(n).opacity) === 0) return true; n = n.parentElement; }
       return false;
@@ -404,9 +404,65 @@ for (const w of [1440, 390]) {
   for (const [name, sel] of targets) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(1300);
+    // Card mocks play a live demo of up to about 5.5 s on first scroll-in; capture the settled final state.
+    await page.waitForTimeout(name.startsWith('card-') ? 6500 : 1300);
     await el.screenshot({ path: `${SHOTS}/${w}-${name}.jpg`, type: 'jpeg', quality: 72 });
   }
+  await ctx.close();
+}
+
+// ---------------- A22: live demo sequence, one mock mid-demo (enquiry), plus final equals static ----------------
+for (const w of [1440, 390]) {
+  const { ctx, page } = await open(w);
+  const mock = page.locator('.mock').nth(1);
+  await page.locator('.card').nth(1).scrollIntoViewIfNeeded();
+  const t0 = Date.now();
+  const times = [500, 1300, 2100, 2900, 3500, 4400];
+  const shots = [];
+  for (const t of times) {
+    await page.waitForTimeout(Math.max(0, t - (Date.now() - t0)));
+    shots.push({ t: Date.now() - t0, data: (await mock.screenshot({ type: 'jpeg', quality: 78 })).toString('base64') });
+  }
+  const cw = w === 1440 ? 340 : 280;
+  const html = `<body style="margin:0;background:#000;display:flex;flex-wrap:wrap;gap:4px;width:${(cw + 4) * 3}px;font:12px monospace;color:#fff">${shots.map((p) => `<div><img width="${cw}" src="data:image/jpeg;base64,${p.data}"><div>t=${p.t} ms</div></div>`).join('')}</body>`;
+  const sheet = await ctx.newPage();
+  await sheet.setViewportSize({ width: (cw + 4) * 3, height: 700 });
+  await sheet.setContent(html);
+  await sheet.waitForTimeout(300);
+  await sheet.screenshot({ path: `${SHOTS}/${w}-demo-enquiry-strip.jpg`, type: 'jpeg', quality: 78, fullPage: true });
+  rec(`A22 demo strip captured at ${w}`, shots.length === times.length, { frames: shots.length });
+  await ctx.close();
+}
+for (const w of [1440, 390, 360]) {
+  const stat = await browser.newContext({ viewport: { width: w, height: 800 }, javaScriptEnabled: false });
+  const sp = await stat.newPage();
+  await sp.goto(BASE, { waitUntil: 'load' });
+  const staticHtml = await sp.locator('.mock').evaluateAll((els) => els.map((e) => e.outerHTML));
+  const sorted = (h) => h.replace(/ class="([^"]*)"/g, (_, c) => ` class="${c.split(' ').sort().join(' ')}"`);
+  await stat.close();
+  const { ctx, page } = await open(w, {}, '/');
+  const heights = [];
+  for (let i = 0; i < 5; i++) {
+    await page.locator('.card').nth(i).scrollIntoViewIfNeeded();
+    const m = page.locator('.mock').nth(i);
+    const h = [];
+    for (let k = 0; k < 7; k++) { await page.waitForTimeout(1000); h.push(await m.evaluate((e) => Math.round(e.getBoundingClientRect().height))); }
+    heights.push(h);
+  }
+  const finalHtml = await page.locator('.mock').evaluateAll((els) => els.map((e) => e.outerHTML));
+  const same = finalHtml.map((h, i) => sorted(h) === sorted(staticHtml[i]));
+  const stable = heights.map((h) => new Set(h).size === 1);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  rec(`A22 demos end in the static state, no height change while playing, no horizontal scroll at ${w}`, same.every(Boolean) && stable.every(Boolean) && !overflow, { same, stable, overflow });
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ viewport: VP[1440], reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  const armed = await page.locator('[data-demo]').count();
+  rec('A22 reduced motion: demos never arm, final state shown', armed === 0, { armed });
   await ctx.close();
 }
 
